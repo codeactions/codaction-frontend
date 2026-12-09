@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="کداکشن؛ طراحی و توسعه وب‌سایت‌های اختصاصی، سریع و قابل توسعه برای کسب‌وکارهای جدی.">
+    <meta name="theme-color" content="#F7F8FF">
+    <link rel="stylesheet" href="src/output.css">
+    <title>کداکشن | طراحی و توسعه وب برای کسب‌وکارهای جدی</title>
+</head>
+<body class="bg-[#F7F8FF] text-[#0B1026] antialiased">
+    <header data-header class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out">
+        <div class="mobile-header-row mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:h-[82px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8 xl:px-10">
+            <button
+                type="button"
+                class="mobile-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors duration-200 ease-out hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24] lg:hidden"
+                aria-label="باز کردن منو"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                data-mobile-toggle
+            >
+                <span class="sr-only">باز کردن منو</span>
+                <span class="relative block h-[18px] w-[22px]" aria-hidden="true">
+                    <span class="menu-line absolute right-0 h-[2px] w-full rounded-full bg-current transition-all duration-250 ease-out"></span>
+                    <span class="menu-line absolute right-0 top-[8px] h-[2px] w-full rounded-full bg-current transition-all duration-250 ease-out"></span>
+                    <span class="menu-line absolute right-0 top-[16px] h-[2px] w-full rounded-full bg-current transition-all duration-250 ease-out"></span>
+                </span>
+            </button>
+
+            <img src="src/img/logo2.png" alt="CodeAction" class="brand-wordmark h-4 w-auto object-contain sm:h-[18px]" />
+
+            <nav class="hidden items-center gap-8 lg:flex" aria-label="منو اصلی">
+                <a href="#" class="header-link nav-link active">خانه</a>
+                <a href="portfolio.html" class="header-link nav-link">پروژه‌ها</a>
+                <a href="#" class="header-link nav-link">درباره ما</a>
+                <a href="articles.html" class="header-link nav-link">مقالات</a>
+            </nav>
+
+            <div class="hidden items-center justify-self-end gap-3 lg:flex">
+                <a href="login.html" class="auth-link">ورود</a>
+                <a href="register.html" class="auth-register">ثبت‌نام</a>
+                <a href="#" class="project-cta group">
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true" class="project-arrow">←</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true" data-mobile-menu>
+        <div class="mobile-menu-panel">
+            <div class="flex items-center justify-between border-b border-white/10 px-5 pb-4 pt-5">
+                <img src="src/img/logo2.png" alt="CodeAction" class="mobile-brand-wordmark h-4 w-auto object-contain" />
+                <button type="button" class="close-menu-button inline-flex h-11 w-11 items-center justify-center text-white/80 transition-colors duration-200 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" aria-label="بستن منو" data-mobile-close>
+                    <span aria-hidden="true" class="relative block h-5 w-5">
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 rotate-45 rounded-full bg-current"></span>
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 -rotate-45 rounded-full bg-current"></span>
+                    </span>
+                </button>
+            </div>
+
+            <nav class="px-6 pb-5 pt-12" aria-label="منو موبایل">
+                <ul class="space-y-2">
+                    <li><a href="#" class="mobile-nav-link active" data-mobile-link>خانه</a></li>
+                    <li><a href="portfolio.html" class="mobile-nav-link" data-mobile-link>پروژه‌ها</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-mobile-link>درباره ما</a></li>
+                    <li><a href="articles.html" class="mobile-nav-link" data-mobile-link>مقالات</a></li>
+                </ul>
+            </nav>
+
+            <div class="px-6 pb-3">
+                <div class="flex items-center gap-3">
+                    <a href="login.html" class="mobile-auth-link" data-mobile-link>ورود</a>
+                    <a href="register.html" class="mobile-auth-register" data-mobile-link>ثبت‌نام</a>
+                </div>
+            </div>
+
+            <div class="mt-auto px-6 pb-8 pt-4">
+                <a href="#" class="mobile-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-3 text-[14px] font-medium text-white transition-all duration-250 ease-out hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" data-mobile-link>
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true" class="text-base transition-transform duration-200 ease-out">←</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero-editorial" aria-labelledby="hero-editorial-title" data-growth-scroll-story>
+            <div class="hero-editorial__backdrop" aria-hidden="true">
+                <span class="hero-editorial__aurora hero-editorial__aurora--primary"></span>
+                <span class="hero-editorial__aurora hero-editorial__aurora--secondary"></span>
+                <span class="hero-editorial__grid"></span>
+                <span class="hero-editorial__orbit hero-editorial__orbit--one"></span>
+                <span class="hero-editorial__orbit hero-editorial__orbit--two"></span>
+                <span class="hero-editorial__beam"></span>
+            </div>
+
+            <div class="hero-editorial__inner">
+                <div class="hero-editorial__content">
+                    <div class="hero-editorial__meta">
+                        <span class="hero-editorial__meta-dot"></span>
+                        <span>استودیو طراحی و توسعه دیجیتال</span>
+                    </div>
+
+                    <h1 id="hero-editorial-title" class="hero-editorial__headline">
+                        <span class="hero-editorial__line">وب‌سایت‌هایی</span>
+                        <span class="hero-editorial__line hero-editorial__line--muted">که فقط دیده</span>
+                        <span class="hero-editorial__line hero-editorial__line--accent">نمی‌شوند؛</span>
+                        <span class="hero-editorial__line hero-editorial__line--result"><span>نتیجه</span> می‌سازند.</span>
+                    </h1>
+
+                    <p class="hero-editorial__description">
+                        برای کسب‌وکارهایی که به یک وب‌سایت معمولی قانع نیستند؛ طراحی، توسعه و تجربه‌ای دیجیتال می‌سازیم که به رشد واقعی برند شما کمک می‌کند.
+                    </p>
+
+                    <div class="hero-editorial__actions">
+                        <a href="#" class="hero-editorial__button hero-editorial__button--primary">
+                            <span>شروع یک پروژه</span>
+                            <span aria-hidden="true" class="hero-editorial__button-arrow">←</span>
+                        </a>
+                        <a href="portfolio.html" class="hero-editorial__button hero-editorial__button--secondary">مشاهده پروژه‌ها</a>
+                    </div>
+                </div>
+
+                <div class="hero-editorial__visual hero-growth-visual" data-growth-visual aria-hidden="true">
+                    <div class="hero-editorial__scene hero-growth-scene" data-hero-scene>
+                        <div class="hero-growth-frame" data-hero-object>
+                            <div class="hero-growth-ambient"></div>
+                            <div class="hero-growth-header">
+                                <div>
+                                    <span class="hero-growth-kicker">مسیر رشد</span>
+                                    <strong>رشد کسب‌وکار</strong>
+                                </div>
+                                <span class="hero-growth-result">+۳۸٪</span>
+                            </div>
+
+                            <div class="hero-growth-chart" data-growth-chart>
+                                <svg viewBox="0 0 640 300" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="growth-line-gradient" x1="0" y1="1" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#4F7CFF"></stop>
+                                            <stop offset="100%" stop-color="#A78BFA"></stop>
+                                        </linearGradient>
+                                        <linearGradient id="growth-area-gradient" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#4F7CFF" stop-opacity="0.18"></stop>
+                                            <stop offset="100%" stop-color="#4F7CFF" stop-opacity="0"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="hero-growth-grid-line" d="M28 62 H612 M28 132 H612 M28 202 H612 M28 272 H612"></path>
+                                    <path class="hero-growth-chart-area" d="M28 244 C108 237 125 215 184 218 C246 220 272 167 338 178 C404 188 430 114 492 124 C535 131 563 72 612 42 L612 272 L28 272 Z"></path>
+                                    <path class="hero-growth-chart-line" pathLength="1" d="M28 244 C108 237 125 215 184 218 C246 220 272 167 338 178 C404 188 430 114 492 124 C535 131 563 72 612 42"></path>
+                                    <path class="hero-growth-connection" d="M612 42 C500 62 300 82 160 102"></path>
+                                    <circle class="hero-growth-point hero-growth-point--start" cx="28" cy="244" r="5"></circle>
+                                    <circle class="hero-growth-point" cx="184" cy="218" r="5"></circle>
+                                    <circle class="hero-growth-point" cx="338" cy="178" r="5"></circle>
+                                    <circle class="hero-growth-point hero-growth-point--final" cx="612" cy="42" r="6"></circle>
+                                    <circle class="hero-growth-final-ring" cx="612" cy="42" r="15"></circle>
+                                </svg>
+                                <div class="hero-growth-labels">
+                                    <span class="hero-growth-stage hero-growth-stage--design">طراحی</span>
+                                    <span class="hero-growth-stage hero-growth-stage--visibility">دیده‌شدن</span>
+                                    <span class="hero-growth-stage hero-growth-stage--conversion">تبدیل</span>
+                                    <span class="hero-growth-stage hero-growth-stage--growth">رشد</span>
+                                </div>
+                            </div>
+
+                            <div class="hero-growth-outcome" data-growth-outcome aria-hidden="true">
+                                <span class="hero-growth-outcome-label">نتیجه نهایی</span>
+                                <strong>رشد بهتر کسب‌وکار</strong>
+                            </div>
+
+                            <div class="hero-growth-footer">
+                                <span>یک مسیر، نتیجه‌ای بهتر</span>
+                                <span class="hero-growth-footnote">GROWTH</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust / Social Proof Section -->
+        <section class="trust-section" aria-labelledby="trust-heading">
+            <div class="trust-grid-bg" aria-hidden="true"></div>
+
+            <div class="trust-container">
+                <div class="trust-header">
+                    <div class="trust-eyebrow">
+                        <span class="trust-eyebrow-dot"></span>
+                        <span>کداکشن / تجربه‌ای که قابل اندازه‌گیری است</span>
+                    </div>
+
+                    <div class="trust-heading-wrap">
+                        <span class="trust-index">01 / TRUST</span>
+
+                        <h2 id="trust-heading" class="trust-heading">
+                            اعتماد،<br>
+                            <span class="trust-heading-accent">با نتیجه ساخته می‌شود.</span>
+                        </h2>
+
+                        <p class="trust-description">
+                            هر پروژه برای ما فقط یک خروجی بصری نیست؛ ترکیبی از طراحی، توسعه و تجربه‌ای است که باید به رشد واقعی کسب‌وکار کمک کند.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trust-divider" aria-hidden="true"></div>
+
+                <div class="trust-stats">
+                    <article class="trust-stat">
+                        <strong class="trust-stat-value"><span class="trust-stat-prefix">+</span><span class="trust-stat-number" data-count="70">70</span></strong>
+                        <span class="trust-stat-label">پروژه موفق</span>
+                    </article>
+
+                    <article class="trust-stat">
+                        <strong class="trust-stat-value"><span class="trust-stat-number" data-count="45">45</span><span class="trust-stat-suffix">+</span></strong>
+                        <span class="trust-stat-label">برند و کسب‌وکار</span>
+                    </article>
+
+                    <article class="trust-stat trust-stat-featured">
+                        <strong class="trust-stat-value"><span class="trust-stat-number" data-count="96">96</span><span class="trust-stat-suffix">%</span></strong>
+                        <span class="trust-stat-label">رضایت مشتری</span>
+                    </article>
+
+                    <article class="trust-stat">
+                        <strong class="trust-stat-value"><span class="trust-stat-number" data-count="5">5</span><span class="trust-stat-suffix">+</span></strong>
+                        <span class="trust-stat-label">سال تجربه</span>
+                    </article>
+                </div>
+
+                <div class="trust-meta">
+                    <span class="trust-meta-item">طراحی اختصاصی</span>
+                    <span class="trust-meta-divider">•</span>
+                    <span class="trust-meta-item">توسعه حرفه‌ای</span>
+                    <span class="trust-meta-divider">•</span>
+                    <span class="trust-meta-item">تجربه کاربری</span>
+                    <span class="trust-meta-divider">•</span>
+                    <span class="trust-meta-item">رشد دیجیتال</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section" aria-labelledby="services-heading">
+            <div class="services-bg" aria-hidden="true"></div>
+            <div class="services-glow services-glow--left" aria-hidden="true"></div>
+            <div class="services-glow services-glow--right" aria-hidden="true"></div>
+
+            <div class="services-shell">
+                <div class="services-header">
+                    <div class="services-kicker">
+                        <span class="services-kicker-dot"></span>
+                        <span>خدمات / راهکارهای دیجیتال</span>
+                    </div>
+
+                    <div class="services-title-wrap">
+                        <span class="services-index">02 / SERVICES</span>
+                        <h2 id="services-heading" class="services-title">
+                            راهکارهای <span class="services-title-accent">دیجیتال</span> برای ساخت و رشد برندهای مدرن
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card service-card--design" aria-labelledby="service-custom-title">
+                        <div class="service-visual service-visual--design" aria-hidden="true">
+                            <div class="browser-window">
+                                <div class="browser-header">
+                                    <span class="browser-dot browser-dot--red"></span>
+                                    <span class="browser-dot browser-dot--amber"></span>
+                                    <span class="browser-dot browser-dot--green"></span>
+                                    <span class="browser-url">system / studio</span>
+                                </div>
+
+                                <div class="browser-body">
+                                    <div class="browser-sidebar">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="browser-canvas">
+                                        <div class="canvas-panel canvas-panel--large">
+                                            <div class="canvas-panel__label">خانه</div>
+                                            <div class="canvas-panel__bars">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="canvas-panel canvas-panel--small">
+                                            <div class="panel-pill"></div>
+                                            <div class="panel-lines">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="floating-chip floating-chip--blue">رابط</div>
+                                        <div class="floating-chip floating-chip--violet">تجربه</div>
+                                        <div class="floating-chip floating-chip--soft">پلتفرم</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-content">
+                            <h3 id="service-custom-title" class="service-title">طراحی سایت اختصاصی</h3>
+                            <p class="service-description">
+                                طراحی و توسعه وب‌سایت‌های اختصاصی با تمرکز بر تجربه کاربری، سرعت، ساختار حرفه‌ای و تبدیل بازدیدکننده به مشتری واقعی. هر پروژه بر اساس نیاز برند شما طراحی می‌شود تا یک حضور دیجیتال متمایز و اثرگذار در بازار ایجاد کند.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="service-card service-card--growth" aria-labelledby="service-growth-title">
+                        <div class="service-visual service-visual--growth" aria-hidden="true">
+                            <div class="growth-window">
+                                <div class="growth-header">
+                                    <span class="growth-search">دیده‌شدن</span>
+                                    <span class="growth-badge">+42%</span>
+                                </div>
+
+                                <div class="growth-chart-card">
+                                    <div class="chart-grid"></div>
+                                    <svg viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true">
+                                        <path d="M0 82 C30 72, 52 64, 75 68 S120 30, 146 40 S194 18, 214 22 S240 10, 260 16 L260 120 L0 120 Z" class="chart-area"></path>
+                                        <path d="M0 82 C30 72, 52 64, 75 68 S120 30, 146 40 S194 18, 214 22 S240 10, 260 16" class="chart-line"></path>
+                                    </svg>
+                                </div>
+
+                                <div class="growth-flow">
+                                    <span class="flow-node flow-node--one"></span>
+                                    <span class="flow-node flow-node--two"></span>
+                                    <span class="flow-node flow-node--three"></span>
+                                    <span class="flow-line flow-line--one"></span>
+                                    <span class="flow-line flow-line--two"></span>
+                                    <span class="flow-line flow-line--three"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-content">
+                            <h3 id="service-growth-title" class="service-title">سئو و رشد دیجیتال</h3>
+                            <p class="service-description">
+                                ساخت یک مسیر پایدار برای دیده‌شدن در فضای دیجیتال؛ از بهینه‌سازی فنی و ساختار محتوا تا افزایش اعتبار، جذب مخاطب هدفمند و ایجاد رشد واقعی برای کسب‌وکار شما.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="portfolio-section" aria-labelledby="portfolio-heading">
+            <div class="portfolio-shell">
+                <div class="portfolio-header">
+                    <div class="portfolio-kicker">
+                        <span class="portfolio-kicker-dot"></span>
+                        <span>نمونه پروژه‌ها</span>
+                    </div>
+
+                    <h2 id="portfolio-heading" class="portfolio-title">
+                        پروژه‌هایی که تبدیل به تجربه دیجیتال شدند.
+                    </h2>
+
+                    <p class="portfolio-description">
+                        هر پروژه ترکیبی از طراحی اختصاصی، توسعه حرفه‌ای و استراتژی دیجیتال است که با هدف ایجاد نتیجه واقعی برای برندها ساخته شده است.
+                    </p>
+
+                    <a href="portfolio.html" class="portfolio-view-all group inline-flex items-center gap-3 rounded-full border px-5 py-3 text-sm font-bold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2">
+                        <span>مشاهده همه نمونه‌کارها</span>
+                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                    </a>
+                </div>
+
+                <div class="portfolio-slider" data-portfolio-slider>
+  <button class="portfolio-nav portfolio-nav--next" type="button" aria-label="پروژه بعدی" data-slide="next">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8.5 18.5L15 12l-6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+
+                    <div class="portfolio-viewport">
+                        <article class="portfolio-project is-active" data-project="0" aria-label="پروژه اول">
+                            <div class="portfolio-visual portfolio-visual--commerce" aria-label="پیش‌نمایش پروژه فروشگاه آنلاین مدرن">
+                                <div class="project-visual-frame">
+                                    <img src="src/img/hero.png" alt="پیش‌نمایش پروژه فروشگاه آنلاین مدرن" class="h-full w-full object-cover" loading="eager">
+                                </div>
+                            </div>
+
+                            <div class="portfolio-meta">
+                                <div class="portfolio-tags">
+                                    <span>طراحی UI/UX</span>
+                                    <span>توسعه اختصاصی</span>
+                                    <span>بهینه‌سازی SEO</span>
+                                </div>
+                                <h3>فروشگاه آنلاین مدرن</h3>
+                                <p>
+                                    طراحی و توسعه یک تجربه خرید دیجیتال سریع و مدرن با تمرکز بر افزایش تعامل کاربران، بهبود تجربه خرید و ایجاد مسیر ساده‌تر برای تبدیل بازدیدکننده به مشتری.
+                                </p>
+
+                                <a
+                                    href="#"
+                                    aria-label="مشاهده نمونه‌کار فروشگاه آنلاین مدرن"
+                                    class="group mt-6 inline-flex h-11 w-fit items-center gap-2 self-start whitespace-nowrap rounded-xl border border-[#C7D2FE] bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-2.5 text-sm font-medium leading-none text-white shadow-[0_8px_20px_rgba(81,70,229,0.14)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(81,70,229,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                >
+                                    <span>مشاهده نمونه‌کار</span>
+                                    <span aria-hidden="true" class="text-base transition-transform duration-300 ease-out group-hover:translate-x-[-2px]">←</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="portfolio-project is-next" data-project="1">
+                            <div class="portfolio-visual portfolio-visual--saas" aria-label="پیش‌نمایش پروژه پلتفرم مدیریت مشتریان">
+                                <div class="project-visual-frame">
+                                    <img src="src/img/hero-architecture.svg" alt="پیش‌نمایش پروژه پلتفرم مدیریت مشتریان" class="h-full w-full object-cover" loading="lazy">
+                                </div>
+                            </div>
+
+                            <div class="portfolio-meta">
+                                <div class="portfolio-tags">
+                                    <span>سیستم SaaS</span>
+                                    <span>داشبورد مدیریتی</span>
+                                    <span>تجربه کاربری</span>
+                                </div>
+                                <h3>پلتفرم مدیریت مشتریان</h3>
+                                <p>
+                                    ساخت یک داشبورد مدیریتی حرفه‌ای برای ساده‌سازی فرآیندهای فروش و ارتباط با مشتریان، به‌صورت یک تجربه دیجیتال قابل اعتماد و سریع برای تیم‌های رشد.
+                                </p>
+
+                                <a
+                                    href="#"
+                                    aria-label="مشاهده نمونه‌کار پلتفرم مدیریت مشتریان"
+                                    class="group mt-6 inline-flex h-11 w-fit items-center gap-2 self-start whitespace-nowrap rounded-xl border border-[#C7D2FE] bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-2.5 text-sm font-medium leading-none text-white shadow-[0_8px_20px_rgba(81,70,229,0.14)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(81,70,229,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                >
+                                    <span>مشاهده نمونه‌کار</span>
+                                    <span aria-hidden="true" class="text-base transition-transform duration-300 ease-out group-hover:translate-x-[-2px]">←</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="portfolio-project is-prev" data-project="2">
+                            <div class="portfolio-visual portfolio-visual--brand" aria-label="پیش‌نمایش پروژه هویت دیجیتال برند">
+                                <div class="project-visual-frame">
+                                    <img src="src/img/logo.jpg" alt="پیش‌نمایش پروژه هویت دیجیتال برند" class="h-full w-full object-contain" loading="lazy">
+                                </div>
+                            </div>
+
+                            <div class="portfolio-meta">
+                                <div class="portfolio-tags">
+                                    <span>برندینگ</span>
+                                    <span>وب‌سایت برند</span>
+                                    <span>رشد دیجیتال</span>
+                                </div>
+                                <h3>هویت دیجیتال برند</h3>
+                                <p>
+                                    طراحی و اجرای یک هویت دیجیتال یکپارچه برای برندهای مدرن، همراه با صفحات اصلی، تجربه کاربری منسجم و ساختار محتوایی برای افزایش اعتبار و متمایز شدن.
+                                </p>
+
+                                <a
+                                    href="#"
+                                    aria-label="مشاهده نمونه‌کار هویت دیجیتال برند"
+                                    class="group mt-6 inline-flex h-11 w-fit items-center gap-2 self-start whitespace-nowrap rounded-xl border border-[#C7D2FE] bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-2.5 text-sm font-medium leading-none text-white shadow-[0_8px_20px_rgba(81,70,229,0.14)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(81,70,229,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                >
+                                    <span>مشاهده نمونه‌کار</span>
+                                    <span aria-hidden="true" class="text-base transition-transform duration-300 ease-out group-hover:translate-x-[-2px]">←</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                    <button class="portfolio-nav portfolio-nav--prev" type="button" aria-label="پروژه قبلی" data-slide="prev">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15.5 5.5L9 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                   
+                </div>
+
+                <div class="portfolio-footer">
+                    <div class="portfolio-progress" aria-label="ناوبری پروژه‌ها">
+                        <button class="portfolio-progress-item is-active" type="button" data-step="0" aria-label="برو به پروژه اول"><span>01</span></button>
+                        <button class="portfolio-progress-item" type="button" data-step="1" aria-label="برو به پروژه دوم"><span>02</span></button>
+                        <button class="portfolio-progress-item" type="button" data-step="2" aria-label="برو به پروژه سوم"><span>03</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="process-section" aria-labelledby="process-heading">
+            <div class="process-bg" aria-hidden="true"></div>
+            <div class="process-glow process-glow--left" aria-hidden="true"></div>
+            <div class="process-glow process-glow--right" aria-hidden="true"></div>
+
+            <div class="process-shell">
+                <div class="process-header">
+                    <div class="process-kicker">
+                        <span class="process-kicker-dot"></span>
+                        <span>PROCESS</span>
+                    </div>
+
+                    <div class="process-title-wrap">
+                        <span class="process-index">04 / PROCESS</span>
+                        <h2 id="process-heading" class="process-title">
+                            مسیر تبدیل ایده به یک محصول دیجیتال موفق
+                        </h2>
+                    </div>
+
+                    <p class="process-description">
+                        هر پروژه با تحلیل دقیق، طراحی هدفمند و توسعه حرفه‌ای ساخته می‌شود تا یک تجربه دیجیتال قدرتمند ایجاد کند.
+                    </p>
+                </div>
+
+                <div class="process-flow" aria-label="مسیر همکاری کداکشن">
+                    <div class="process-line" aria-hidden="true"></div>
+
+                    <article class="process-step process-step--01" aria-labelledby="step-01-title">
+                        <div class="process-step__node" aria-hidden="true"></div>
+                        <div class="process-card">
+                            <div class="process-card__head">
+                                <span class="process-card__index">01</span>
+                                <span class="process-card__label">تحلیل</span>
+                            </div>
+
+                            <div class="process-visual process-visual--strategy" aria-hidden="true">
+                                <div class="strategy-canvas">
+                                    <span class="visual-caption">STRATEGY CANVAS</span>
+                                    <div class="strategy-route" aria-hidden="true"><span></span><span></span><span></span></div>
+                                    <div class="strategy-node strategy-node--goal"><small>هدف</small><strong>رشد برند</strong></div>
+                                    <div class="strategy-node strategy-node--audience"><small>مخاطب</small><strong>مشتری ایده‌آل</strong></div>
+                                    <div class="strategy-node strategy-node--insight"><small>تحلیل</small><strong>نیاز واقعی</strong></div>
+                                    <div class="strategy-node strategy-node--plan"><small>مسیر اجرا</small><strong>استراتژی</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="process-card__content">
+                                <h3 id="step-01-title">تحلیل و استراتژی</h3>
+                                <p>
+                                    ابتدا اهداف کسب‌وکار، مخاطبان و نیازهای پروژه بررسی می‌شوند تا مسیر درست برای ساخت یک محصول دیجیتال موفق مشخص شود.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="process-step process-step--02" aria-labelledby="step-02-title">
+                        <div class="process-step__node" aria-hidden="true"></div>
+                        <div class="process-card">
+                            <div class="process-card__head">
+                                <span class="process-card__index">02</span>
+                                <span class="process-card__label">UX</span>
+                            </div>
+
+                            <div class="process-visual process-visual--ux" aria-hidden="true">
+                                <div class="ux-flow">
+                                    <span class="visual-caption">USER FLOW</span>
+                                    <svg class="ux-flow__line" viewBox="0 0 360 100" preserveAspectRatio="none"><path d="M70 50 H118 M178 50 H206 M266 50 H300"></path></svg>
+                                    <div class="ux-screen ux-screen--entry"><i></i><b></b><em></em><small>ورود</small></div>
+                                    <div class="ux-screen ux-screen--home"><i></i><b></b><em></em><small>خانه</small></div>
+                                    <div class="ux-screen ux-screen--action"><i></i><b></b><em></em><small>اقدام</small></div>
+                                    <div class="ux-flow__result">✓</div>
+                                </div>
+                            </div>
+
+                            <div class="process-card__content">
+                                <h3 id="step-02-title">طراحی تجربه کاربری</h3>
+                                <p>
+                                    ساختار، ظاهر و تجربه کاربر طراحی می‌شود تا محصولی ساده، جذاب و کاربردی ایجاد شود.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="process-step process-step--03" aria-labelledby="step-03-title">
+                        <div class="process-step__node" aria-hidden="true"></div>
+                        <div class="process-card">
+                            <div class="process-card__head">
+                                <span class="process-card__index">03</span>
+                                <span class="process-card__label">UI</span>
+                            </div>
+
+                            <div class="process-visual process-visual--ui" aria-hidden="true">
+                                <div class="ui-preview">
+                                    <div class="ui-browser-bar"><span></span><span></span><span></span><small>custom interface</small></div>
+                                    <div class="ui-preview__body"><div class="ui-preview__nav"><b></b><i></i><i></i><i></i></div><div class="ui-preview__hero"><small>راهکار دیجیتال شما</small><strong>طراحی با هدف</strong><button>شروع کنید</button></div><div class="ui-preview__cards"><span></span><span></span><span></span></div></div>
+                                    <div class="ui-system"><small>DESIGN SYSTEM</small><b></b><i></i><em></em></div>
+                                </div>
+                            </div>
+
+                            <div class="process-card__content">
+                                <h3 id="step-03-title">طراحی رابط اختصاصی</h3>
+                                <p>
+                                    هویت بصری برند به یک رابط کاربری مدرن تبدیل می‌شود که هم زیبا و هم هدفمند باشد.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="process-step process-step--04" aria-labelledby="step-04-title">
+                        <div class="process-step__node" aria-hidden="true"></div>
+                        <div class="process-card">
+                            <div class="process-card__head">
+                                <span class="process-card__index">04</span>
+                                <span class="process-card__label">Development</span>
+                            </div>
+
+                            <div class="process-visual process-visual--dev" aria-hidden="true">
+                                <div class="dev-workspace">
+                                    <div class="dev-editor"><div class="dev-tabs"><span>HTML</span><span>CSS</span><span>JS</span></div><code><i>&lt;main&gt;</i><i>  &lt;h1&gt;Result&lt;/h1&gt;</i><i>  &lt;button&gt;Start&lt;/button&gt;</i><i>&lt;/main&gt;</i></code></div>
+                                    <div class="dev-divider">→</div>
+                                    <div class="dev-browser"><div class="dev-browser__bar"><span></span><span></span><span></span></div><div class="dev-browser__page"><b></b><strong></strong><i></i><em></em><small>live preview</small></div></div>
+                                </div>
+                            </div>
+
+                            <div class="process-card__content">
+                                <h3 id="step-04-title">توسعه اختصاصی</h3>
+                                <p>
+                                    طراحی‌ها به یک محصول واقعی تبدیل می‌شوند؛ سریع، امن و مطابق با نیازهای پروژه.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="process-step process-step--05" aria-labelledby="step-05-title">
+                        <div class="process-step__node" aria-hidden="true"></div>
+                        <div class="process-card">
+                            <div class="process-card__head">
+                                <span class="process-card__index">05</span>
+                                <span class="process-card__label">QA</span>
+                            </div>
+
+                            <div class="process-visual process-visual--qa" aria-hidden="true">
+                                <div class="qa-console"><div class="qa-preview"><div class="qa-preview__bar"></div><div class="qa-preview__content"><b></b><i></i><em></em></div></div><div class="qa-results"><small>LAUNCH CHECK</small><span><b>✓</b> عملکرد</span><span><b>✓</b> واکنش‌گرا</span><span><b>✓</b> قابلیت‌ها</span><strong>آماده انتشار</strong></div></div>
+                            </div>
+
+                            <div class="process-card__content">
+                                <h3 id="step-05-title">تست و انتشار</h3>
+                                <p>
+                                    قبل از انتشار، تمام بخش‌ها بررسی می‌شوند تا محصول نهایی با بهترین کیفیت ارائه شود.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="process-step process-step--06" aria-labelledby="step-06-title">
+                        <div class="process-step__node" aria-hidden="true"></div>
+                        <div class="process-card">
+                            <div class="process-card__head">
+                                <span class="process-card__index">06</span>
+                                <span class="process-card__label">Growth</span>
+                            </div>
+
+                            <div class="process-visual process-visual--growth" aria-hidden="true">
+                                <div class="growth-analytics"><div class="growth-analytics__top"><span class="visual-caption">GROWTH ANALYTICS</span><strong>نمونه بصری</strong></div><div class="growth-chart"><svg viewBox="0 0 360 120" preserveAspectRatio="none"><path class="growth-chart__grid" d="M0 30H360 M0 70H360 M0 110H360"></path><path class="growth-chart__area" d="M0 102 C48 99 60 87 98 91 S145 72 181 78 S227 49 260 58 S309 27 360 14 V120 H0Z"></path><path class="growth-chart__line" pathLength="1" d="M0 102 C48 99 60 87 98 91 S145 72 181 78 S227 49 260 58 S309 27 360 14"></path><circle cx="360" cy="14" r="5"></circle></svg></div><div class="growth-analytics__metrics"><span><small>ترافیک</small><b>↑</b></span><span><small>تبدیل</small><b>↑</b></span><span class="growth-analytics__point">نقطه بهبود</span></div></div>
+                            </div>
+
+                            <div class="process-card__content">
+                                <h3 id="step-06-title">رشد و بهینه‌سازی</h3>
+                                <p>
+                                    پس از انتشار، مسیر رشد با تحلیل داده‌ها، بهبود عملکرد و استراتژی‌های دیجیتال ادامه پیدا می‌کند.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-section" aria-labelledby="why-heading">
+            <div class="why-shell">
+                <div class="why-header">
+                    <div class="why-kicker">
+                        <span class="why-kicker-dot"></span>
+                        <span>WHY CODEACTION</span>
+                    </div>
+
+                    <h2 id="why-heading" class="why-title">
+                        ما فقط سایت نمی‌سازیم؛<br>
+                        سیستم‌های دیجیتال می‌سازیم.
+                    </h2>
+
+                    <p class="why-description">
+                        ترکیبی از طراحی، تکنولوژی و استراتژی برای ساخت تجربه‌هایی که باعث رشد واقعی برندها می‌شوند.
+                    </p>
+                </div>
+
+                <div class="why-layout">
+                    <div class="why-visual" aria-hidden="true">
+                        <div class="brand-core">
+                            <div class="brand-core__ring brand-core__ring--one"></div>
+                            <div class="brand-core__ring brand-core__ring--two"></div>
+                            <div class="brand-core__core brand-core__core--logo-only">
+                                <div class="brand-mark" aria-label="لوگوی CodeAction">
+                                    <img src="src/img/logo.jpg" alt="CodeAction" class="brand-mark__image" />
+                                </div>
+                            </div>
+
+                            <div class="brand-layer brand-layer--design">
+                                <span>Design</span>
+                            </div>
+                            <div class="brand-layer brand-layer--code">
+                                <span>Code</span>
+                            </div>
+                            <div class="brand-layer brand-layer--growth">
+                                <span>Growth</span>
+                            </div>
+
+                            <div class="brand-node brand-node--one"></div>
+                            <div class="brand-node brand-node--two"></div>
+                            <div class="brand-node brand-node--three"></div>
+                            <div class="brand-connector brand-connector--one"></div>
+                            <div class="brand-connector brand-connector--two"></div>
+                            <div class="brand-connector brand-connector--three"></div>
+                        </div>
+                    </div>
+
+                    <div class="why-content">
+                        <div class="why-content__head">
+                            <span class="why-mini-label">چرا CodeAction؟</span>
+                            <p>
+                                در CodeAction، هر پروژه از یک ایده شروع می‌شود و با ترکیب طراحی اختصاصی، توسعه حرفه‌ای و استراتژی دیجیتال به یک محصول واقعی تبدیل می‌شود.
+                            </p>
+                        </div>
+
+                        <div class="why-principles">
+                            <article class="principle-item" aria-labelledby="principle-design-title">
+                                <div class="principle-index">01</div>
+                                <div class="principle-body">
+                                    <h3 id="principle-design-title">طراحی هدفمند</h3>
+                                    <p>
+                                        هر بخش از تجربه کاربر با هدف مشخص طراحی می‌شود؛ از ظاهر رابط کاربری تا مسیر تبدیل بازدیدکننده به مشتری.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="principle-item" aria-labelledby="principle-code-title">
+                                <div class="principle-index">02</div>
+                                <div class="principle-body">
+                                    <h3 id="principle-code-title">توسعه اختصاصی</h3>
+                                    <p>
+                                        راهکارهای دیجیتال متناسب با نیاز هر برند ساخته می‌شوند؛ سریع، امن و قابل توسعه.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="principle-item" aria-labelledby="principle-growth-title">
+                                <div class="principle-index">03</div>
+                                <div class="principle-body">
+                                    <h3 id="principle-growth-title">تمرکز روی رشد</h3>
+                                    <p>
+                                        هدف ما فقط ساخت یک وب‌سایت نیست؛ ساخت یک ابزار دیجیتال برای رشد بلندمدت کسب‌وکار است.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonials-section" aria-labelledby="testimonials-heading" data-testimonials>
+            <div class="testimonials-shell">
+                <div class="testimonials-header">
+                    <div class="testimonials-kicker"><span class="testimonials-kicker-dot"></span><span>نظرات مشتریان / تجربه همکاری</span></div>
+                    <div class="testimonials-title-wrap"><span class="testimonials-index">04 / VOICES</span><h2 id="testimonials-heading" class="testimonials-title">تجربه‌ای که<br><span>مشتریان روایت می‌کنند.</span></h2></div>
+                    <p class="testimonials-description">بهترین معیار موفقیت یک پروژه، تاثیری است که بعد از تحویل در مسیر رشد کسب‌وکار باقی می‌ماند.</p>
+                </div>
+                <div class="testimonials-controls">
+                    <span class="testimonials-count" aria-live="polite"><strong data-testimonial-current>01</strong><span>/ <span data-testimonial-total>06</span></span></span>
+                    <div class="testimonials-arrows"><button class="testimonials-nav" type="button" aria-label="نظر قبلی" data-testimonial-prev><span aria-hidden="true">←</span></button><button class="testimonials-nav" type="button" aria-label="نظر بعدی" data-testimonial-next><span aria-hidden="true">→</span></button></div>
+                </div>
+                <div class="testimonials-viewport" tabindex="0" aria-label="نظرات مشتریان" data-testimonial-viewport>
+                    <div class="testimonials-track" data-testimonial-track>
+                        <article class="testimonial-card is-active" data-testimonial-slide="0"><div class="testimonial-card__top"><span class="testimonial-quote">“</span><span class="testimonial-project">NOVASTORE / E-COMMERCE</span></div><blockquote>«کداکشن فقط یک فروشگاه آنلاین برای ما نساخت؛ مسیر خرید را از نو فکر کرد. نتیجه، تجربه‌ای بود که هم مشتری دوستش داشت و هم تیم ما می‌توانست با آن رشد کند.»</blockquote><div class="testimonial-card__footer"><div class="testimonial-avatar">ن</div><div><strong>نگار احمدی</strong><span>مدیر برند نووا</span></div><span class="testimonial-rating" aria-label="امتیاز 5 از 5">★★★★★</span></div></article>
+                        <article class="testimonial-card" data-testimonial-slide="1"><div class="testimonial-card__top"><span class="testimonial-quote">“</span><span class="testimonial-project">ATLAS / SAAS PLATFORM</span></div><blockquote>«از جلسه اول، تیم پروژه به جای ارائه راه‌حل‌های آماده، سوال‌های درست پرسید. داشبوردی که ساختند حالا بخشی از تصمیم‌گیری روزانه ماست.»</blockquote><div class="testimonial-card__footer"><div class="testimonial-avatar">م</div><div><strong>مهدی رضایی</strong><span>هم‌بنیان‌گذار اطلس</span></div><span class="testimonial-rating" aria-label="امتیاز 5 از 5">★★★★★</span></div></article>
+                        <article class="testimonial-card" data-testimonial-slide="2"><div class="testimonial-card__top"><span class="testimonial-quote">“</span><span class="testimonial-project">LUMINORA / BRAND SYSTEM</span></div><blockquote>«هویت برند ما بالاخره در فضای دیجیتال همان چیزی شد که همیشه در ذهن داشتیم؛ دقیق، منسجم و متفاوت، بدون اینکه کاربردی بودن را قربانی کند.»</blockquote><div class="testimonial-card__footer"><div class="testimonial-avatar">س</div><div><strong>سارا نادری</strong><span>مدیر مارکتینگ لومینورا</span></div><span class="testimonial-rating" aria-label="امتیاز 5 از 5">★★★★★</span></div></article>
+                        <article class="testimonial-card" data-testimonial-slide="3"><div class="testimonial-card__top"><span class="testimonial-quote">“</span><span class="testimonial-project">ARVAN / DIGITAL GROWTH</span></div><blockquote>«چیزی که برای ما ارزشمند بود، همراهی بعد از انتشار بود. هر بهبود بر اساس داده و هدف مشخص انجام شد و سایت به یک ابزار زنده تبدیل شد.»</blockquote><div class="testimonial-card__footer"><div class="testimonial-avatar">ع</div><div><strong>علی کیانی</strong><span>مدیرعامل آروان</span></div><span class="testimonial-rating" aria-label="امتیاز 5 از 5">★★★★★</span></div></article>
+                        <article class="testimonial-card" data-testimonial-slide="4"><div class="testimonial-card__top"><span class="testimonial-quote">“</span><span class="testimonial-project">VIRA / PRODUCT DESIGN</span></div><blockquote>«تفاوت اصلی در جزئیات بود؛ از سرعت پاسخ‌گویی تا تصمیم‌های کوچک طراحی. محصول نهایی ساده به نظر می‌رسد، چون پشت آن فکر زیادی وجود دارد.»</blockquote><div class="testimonial-card__footer"><div class="testimonial-avatar">ر</div><div><strong>رها محمدی</strong><span>مدیر محصول ویرا</span></div><span class="testimonial-rating" aria-label="امتیاز 5 از 5">★★★★★</span></div></article>
+                        <article class="testimonial-card" data-testimonial-slide="5"><div class="testimonial-card__top"><span class="testimonial-quote">“</span><span class="testimonial-project">DANA / DIGITAL EXPERIENCE</span></div><blockquote>«همکاری با کداکشن برای ما یعنی یک تیم هم‌فکر در کنارمان داشتیم؛ تیمی که هم به تصویر بزرگ نگاه می‌کرد و هم هیچ جزئیاتی را رها نمی‌کرد.»</blockquote><div class="testimonial-card__footer"><div class="testimonial-avatar">ک</div><div><strong>کیوان مرادی</strong><span>مدیر توسعه دانا</span></div><span class="testimonial-rating" aria-label="امتیاز 5 از 5">★★★★★</span></div></article>
+                    </div>
+                </div>
+                <div class="testimonials-progress" aria-label="ناوبری نظرات مشتریان"><button type="button" class="is-active" aria-label="برو به نظر اول" aria-current="true" data-testimonial-step="0"><span>01</span></button><button type="button" aria-label="برو به نظر دوم" data-testimonial-step="1"><span>02</span></button><button type="button" aria-label="برو به نظر سوم" data-testimonial-step="2"><span>03</span></button><button type="button" aria-label="برو به نظر چهارم" data-testimonial-step="3"><span>04</span></button><button type="button" aria-label="برو به نظر پنجم" data-testimonial-step="4"><span>05</span></button><button type="button" aria-label="برو به نظر ششم" data-testimonial-step="5"><span>06</span></button></div>
+            </div>
+        </section>
+
+       
+
+        <section id="contact" class="relative overflow-hidden bg-slate-50 px-5 py-20 text-slate-900 sm:px-8 sm:py-24 lg:px-12 lg:py-32" dir="rtl" aria-labelledby="contact-heading" data-contact-section>
+            <div class="pointer-events-none absolute inset-0 opacity-60" aria-hidden="true">
+                <div class="absolute -right-32 top-20 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl"></div>
+                <div class="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-violet-100/50 blur-3xl"></div>
+                <div class="contact-grid absolute inset-0 opacity-40"></div>
+            </div>
+
+            <header class="relative mx-auto max-w-3xl text-center">
+                <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-blue-600"><span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>شروع همکاری / START A PROJECT</span>
+                <h2 id="contact-heading" class="mt-5 font-[Morabba] text-4xl font-bold leading-tight text-slate-950 sm:text-5xl lg:text-6xl">بیایید پروژه بعدی را شروع کنیم.</h2>
+                <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">اگر ایده‌ای برای یک وب‌سایت، محصول دیجیتال یا مسیر رشد آنلاین دارید، جزئیات پروژه را با ما در میان بگذارید تا درباره بهترین مسیر اجرا صحبت کنیم.</p>
+            </header>
+
+            <div class="relative mx-auto mt-14 grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-16" dir="ltr">
+                <div class="group relative order-1 mx-auto w-full max-w-xl" aria-label="نمایش هویت دیجیتال CodeAction">
+                    <div class="absolute -inset-5 rounded-[2rem] bg-linear-to-br from-blue-100/60 via-transparent to-violet-100/60 blur-2xl transition duration-500 group-hover:opacity-90"></div>
+                    <div class="relative rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_20px_55px_rgba(15,23,42,0.09)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_25px_65px_rgba(37,99,235,0.14)]">
+                        <div class="relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-100 bg-slate-950">
+                            <img class="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.02]" src="src/img/hero-architecture.svg" alt="چشم‌انداز انتزاعی معماری دیجیتال CodeAction" loading="lazy">
+                            <div class="absolute inset-0 bg-linear-to-t from-slate-950/85 via-slate-950/10 to-transparent"></div>
+                            <div class="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white sm:inset-x-7 sm:bottom-7"><div><span class="block text-[10px] font-bold tracking-[0.2em] text-blue-200">DESIGN / CODE / GROWTH</span><span class="mt-2 block font-[Morabba] text-3xl font-bold">CodeAction</span></div><span class="rounded-full border border-white/20 px-3 py-1 text-[10px] font-medium text-slate-200">DIGITAL STUDIO</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="order-2 flex flex-col py-2" dir="rtl" aria-labelledby="contact-info-heading">
+                    <div>
+                        <span class="text-xs font-bold tracking-[0.16em] text-blue-600">CONTACT / CODEACTION</span>
+                        <h3 id="contact-info-heading" class="mt-4 max-w-lg font-[Morabba] text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">مسیر ارتباط، از اینجا شروع می‌شود.</h3>
+                        <p class="mt-5 max-w-lg text-base leading-8 text-slate-600">برای آشنایی بیشتر با CodeAction، بررسی یک همکاری یا دریافت اطلاعات بیشتر، از طریق یکی از راه‌های ارتباطی زیر با ما همراه شوید.</p>
+                    </div>
+
+                    <div class="mt-9 border-y border-slate-200 py-6">
+                        <p class="text-sm font-medium text-slate-500">راه‌های ارتباطی</p>
+                        <div class="mt-5 space-y-4">
+                            <a class="group flex items-center gap-4 border-b border-slate-100 pb-4 text-slate-800 transition-colors duration-200 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4" href="mailto:ایمیل تماس" aria-label="ارسال ایمیل به CodeAction"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><span class="block text-xs text-slate-400">ایمیل</span><span class="mt-1 block text-sm font-medium">ایمیل تماس</span></span><span class="mr-auto text-xs text-slate-400 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true">↗</span></a>
+                            <a class="group flex items-center gap-4 text-slate-800 transition-colors duration-200 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4" href="tel:شماره تماس" aria-label="تماس با CodeAction"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-violet-50 text-violet-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a13 13 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-1 1.5-2 1.5C11.4 19 5 12.6 5 5.5 5 4.5 5.5 4 6.5 4Z"/></svg></span><span><span class="block text-xs text-slate-400">تلفن</span><span class="mt-1 block text-sm font-medium">شماره تماس</span></span><span class="mr-auto text-xs text-slate-400 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+
+                    <div class="mt-7">
+                        <p class="text-sm font-medium text-slate-500">در شبکه‌های اجتماعی همراه ما باشید</p>
+                        <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                            <a class="group flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-pink-200 hover:text-pink-600 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="صفحه اینستاگرام CodeAction"><svg class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg><span dir="ltr">Instagram</span></a>
+                            <a class="group flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="صفحه لینکدین CodeAction"><svg class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 8.3H2.8V21h2.4V8.3ZM4 3A1.5 1.5 0 1 0 4 6a1.5 1.5 0 0 0 0-3ZM8.2 8.3H11v1.7h.1c.4-.8 1.4-2 3.6-2 3.8 0 4.5 2.5 4.5 5.8V21h-2.8v-6.4c0-1.5 0-3.5-2.1-3.5s-2.4 1.7-2.4 3.4V21H8.2V8.3Z"/></svg><span dir="ltr">LinkedIn</span></a>
+                            <a class="group flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-950 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="صفحه گیت‌هاب CodeAction"><svg class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.8 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.7-2.3 4.5-4.5 4.8.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.7 9.7 0 0 0 12 2.5Z"/></svg><span dir="ltr">GitHub</span></a>
+                            <a class="group flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:text-emerald-700 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در واتساپ با CodeAction"><svg class="h-5 w-5 shrink-0 text-slate-700 transition duration-200 group-hover:scale-110 group-hover:text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.5.5 1.2 1.2 2.2 1.7l.6-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3-.1.5-.4.7-.4.3-1 .4-1.5.2-2.9-.8-5-2.9-5.8-5.8-.1-.5-.1-1.1.2-1.5Z"/></svg><span dir="ltr">WhatsApp</span></a>
+                            <a class="group col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:text-sky-600 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:col-span-1" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="صفحه تلگرام CodeAction"><svg class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m20.6 4.1-3 14.2c-.2 1-.8 1.2-1.6.7l-4.4-3.3-2.1 2c-.2.2-.4.4-.8.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.6-.2L6.5 12.3l-4.3-1.4c-.9-.3-.9-.9.2-1.3L19.2 3.7c.8-.3 1.6.2 1.4.4Z"/></svg><span dir="ltr">Telegram</span></a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Legacy project inquiry form removed: contact is now link-first. -->
+                    <!--
+                    <div class="mb-7 flex items-end justify-between gap-4 border-b border-slate-100 pb-5"><div><span class="text-xs font-bold tracking-[0.16em] text-blue-600">PROJECT DETAILS</span><h3 class="mt-2 font-[Morabba] text-2xl font-bold text-slate-950">جزئیات پروژه</h3></div><span class="text-xs text-slate-400">مرحله ۰۱ / ۰۱</span></div>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div><label class="mb-2 block text-sm font-bold text-slate-700" for="contact-name">نام و نام خانوادگی <span class="text-blue-600" aria-hidden="true">*</span></label><input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10" id="contact-name" name="name" type="text" placeholder="مثلاً: علی رضایی" autocomplete="name" required aria-describedby="contact-name-error"><span class="mt-2 hidden text-xs text-red-600" id="contact-name-error">لطفاً نام و نام خانوادگی را وارد کنید.</span></div>
+                        <div><label class="mb-2 block text-sm font-bold text-slate-700" for="contact-phone">شماره تماس</label><input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm text-slate-900 outline-none transition duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10" id="contact-phone" name="phone" type="tel" placeholder="مثلاً: ۰۹۱۲۱۲۳۴۵۶۷" autocomplete="tel" pattern="[0-9۰-۹+()\s-]{8,}" aria-describedby="contact-phone-error"><span class="mt-2 hidden text-xs text-red-600" id="contact-phone-error">شماره تماس را با فرمت معتبر وارد کنید.</span></div>
+                        <div><label class="mb-2 block text-sm font-bold text-slate-700" for="contact-email">ایمیل <span class="text-blue-600" aria-hidden="true">*</span></label><input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm text-slate-900 outline-none transition duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10" id="contact-email" name="email" type="email" placeholder="example@email.com" autocomplete="email" required aria-describedby="contact-email-error"><span class="mt-2 hidden text-xs text-red-600" id="contact-email-error">لطفاً یک ایمیل معتبر وارد کنید.</span></div>
+                        <fieldset class="sm:col-span-2"><legend class="mb-3 text-sm font-bold text-slate-700">نوع پروژه <span class="text-blue-600" aria-hidden="true">*</span></legend><div class="flex flex-wrap gap-2"><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="website" required><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">طراحی سایت اختصاصی</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="seo"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">سئو و رشد دیجیتال</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="redesign"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">طراحی مجدد وب‌سایت</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="ecommerce"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">فروشگاه اینترنتی</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="platform"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">محصول یا پلتفرم دیجیتال</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="strategy"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">مشاوره و استراتژی دیجیتال</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="project_type" value="other"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500">سایر</span></label></div><span class="mt-2 hidden text-xs text-red-600" data-project-error>یک نوع پروژه را انتخاب کنید.</span></fieldset>
+                        <fieldset class="sm:col-span-2"><legend class="mb-3 text-sm font-bold text-slate-700">بازه تقریبی سرمایه‌گذاری</legend><div class="flex flex-wrap gap-2"><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="budget" value="under-50m"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700">کمتر از ۵۰ میلیون تومان</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="budget" value="50-100m"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700">۵۰ تا ۱۰۰ میلیون تومان</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="budget" value="100-200m"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700">۱۰۰ تا ۲۰۰ میلیون تومان</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="budget" value="200-500m"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700">۲۰۰ تا ۵۰۰ میلیون تومان</span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="budget" value="over-500m"><span class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 transition duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700">بیش از ۵۰۰ میلیون تومان</span></label></div></fieldset>
+                        <div class="sm:col-span-2"><label class="mb-2 block text-sm font-bold text-slate-700" for="contact-message">درباره پروژه توضیح دهید</label><textarea class="min-h-[140px] w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-7 text-slate-900 outline-none transition duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10" id="contact-message" name="message" placeholder="هدف پروژه، نیازهای اصلی، امکانات موردنظر یا هر اطلاعاتی که برای درک بهتر پروژه مفید است را بنویسید."></textarea></div>
+                    </div>
+                    <div class="mt-7 flex flex-col gap-4 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between"><p class="max-w-xs text-xs leading-6 text-slate-500">اطلاعات پروژه شما پس از ارسال برای بررسی اولیه آماده خواهد بود.</p><button class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/15 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/25 disabled:cursor-not-allowed disabled:opacity-70" type="submit"><span data-submit-label>شروع گفتگو</span><span class="transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true">←</span></button></div>
+                    <div class="mt-4 hidden rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-800" role="status" aria-live="polite" data-contact-success>درخواست شما برای بررسی اولیه آماده شد. این فرم در حال حاضر به سرویس ارسال متصل نیست.</div>
+                    <div class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert" data-contact-error>ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.</div>
+                    <div class="mt-4 hidden items-center gap-2 text-xs text-slate-500" aria-live="polite" data-contact-loading><span class="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600"></span>در حال آماده‌سازی...</div>
+                    -->
+            </div>
+        </section>
+
+        <section id="articles" class="relative overflow-hidden bg-[#080B24] px-5 py-16 text-slate-100 sm:px-8 sm:py-20 lg:px-12 lg:py-24" dir="rtl" aria-labelledby="articles-heading" data-articles-section tabindex="0">
+            <div class="pointer-events-none absolute inset-0 opacity-90" aria-hidden="true">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.12),transparent_48%),linear-gradient(rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[length:100%_100%,42px_42px,42px_42px] opacity-60"></div>
+            </div>
+
+            <div class="relative mx-auto max-w-7xl">
+                <header class="mx-auto max-w-3xl text-center">
+                    <span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.22em] text-blue-600">ARTICLES / INSIGHTS</span>
+                    <h2 id="articles-heading" class="mt-5 font-[Morabba] text-4xl font-bold leading-[1.2] text-slate-950 sm:text-5xl lg:text-[3.5rem]">دانش، مسیر رشد را روشن‌تر می‌کند.</h2>
+                    <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">در CodeAction درباره طراحی، توسعه وب، سئو و مسیرهای رشد دیجیتال می‌نویسیم؛ برای تصمیم‌هایی که باید آگاهانه گرفته شوند.</p>
+                </header>
+
+                <div class="articles-toolbar mt-10 flex items-center justify-between gap-4 sm:mt-12">
+                    <a href="articles.html" class="articles-view-all group inline-flex min-h-11 items-center gap-3 rounded-full border border-blue-300/30 bg-blue-500/10 px-5 text-sm font-bold text-blue-100 transition duration-300 hover:-translate-y-0.5 hover:border-blue-300/60 hover:bg-blue-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]">
+                        <span>مشاهده همه مقالات</span>
+                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                    </a>
+
+                    <div class="flex items-center gap-3 sm:gap-4 lg:mr-auto">
+                        <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/85 text-lg text-slate-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] motion-reduce:transition-none" aria-label="مقاله قبلی" data-article-prev>
+                            <span aria-hidden="true">  →</span>
+                        </button>
+                        <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/85 text-lg text-slate-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] motion-reduce:transition-none" aria-label="مقاله بعدی" data-article-next>
+                            <span aria-hidden="true">←</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm font-bold tracking-[0.18em] text-slate-500" aria-live="polite">
+                        <span class="text-slate-950" data-article-current>01</span>
+                        <span class="h-px w-8 bg-slate-300"></span>
+                        <span data-article-total>06</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 overflow-hidden" data-article-viewport>
+                    <div class="flex items-stretch gap-4 md:gap-5 lg:gap-6" data-article-track>
+                        <article class="article-card group relative flex min-w-0 shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white/80 p-3 shadow-[0_18px_45px_rgba(15,23,42,0.05)] md:basis-[55%] lg:basis-[46%] xl:basis-[42%]" data-article-slide="1">
+                            <div class="w-full overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50">
+                                <div class="relative overflow-hidden">
+                                    <img class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" src="src/img/hero-architecture.svg" alt="تصویر انتزاعی وب‌سایت حرفه‌ای" loading="eager" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent"></div>
+                                </div>
+                                <div class="p-5 sm:p-6">
+                                    <span class="inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-blue-600">WEB DESIGN</span>
+                                    <h3 class="mt-4 font-[Morabba] text-2xl font-bold leading-tight text-slate-950 sm:text-[2rem]">چرا یک وب‌سایت حرفه‌ای فقط یک ویترین نیست؟</h3>
+                                    <p class="mt-3 text-sm leading-7 text-slate-600 sm:text-[15px]">یک تجربه دیجیتال خوب فقط ظاهر جذاب ندارد؛ باید مسیر کاربر را ساده کند، اعتماد بسازد و به هدف کسب‌وکار نزدیک شود.</p>
+                                    <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+                                        <span class="text-xs text-slate-500">۸ دقیقه مطالعه</span>
+                                        <a href="#article-01" class="inline-flex items-center gap-2 text-sm font-bold text-slate-950 transition-colors duration-200 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">مطالعه مقاله <span aria-hidden="true">←</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card group relative flex min-w-0 shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white/80 p-3 shadow-[0_18px_45px_rgba(15,23,42,0.05)] md:basis-[25%] lg:basis-[22%] xl:basis-[19%]" data-article-slide="2">
+                            <div class="w-full overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50">
+                                <img class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" src="src/img/hero.png" alt="تصویر تجربه کاربری برای طراحی دیجیتال" loading="lazy" />
+                                <div class="p-4 sm:p-5">
+                                    <span class="inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-violet-600">UX / UI</span>
+                                    <h3 class="mt-3 font-[Morabba] text-xl font-bold leading-tight text-slate-950">راهنمای طراحی تجربه کاربری برای برندهای مدرن</h3>
+                                    <p class="mt-2.5 text-sm leading-6 text-slate-600">چطور می‌توان تجربه‌ای ساده و شفاف ساخت که کاربر را بدون پیچیدگی از اولین تعامل تا تصمیم نهایی همراهی کند.</p>
+                                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                                        <span class="text-[11px] text-slate-500">۶ دقیقه مطالعه</span>
+                                        <a href="#article-02" class="inline-flex items-center gap-2 text-xs font-bold text-slate-950 transition-colors duration-200 hover:text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">مطالعه مقاله <span aria-hidden="true">←</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card group relative flex min-w-0 shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white/80 p-3 shadow-[0_18px_45px_rgba(15,23,42,0.05)] md:basis-[25%] lg:basis-[22%] xl:basis-[19%]" data-article-slide="3">
+                            <div class="w-full overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50">
+                                <img class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" src="src/img/hero-architecture.svg" alt="تصویر مرتبط با سرعت و عملکرد وب‌سایت" loading="lazy" />
+                                <div class="p-4 sm:p-5">
+                                    <span class="inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-blue-600">PERFORMANCE</span>
+                                    <h3 class="mt-3 font-[Morabba] text-xl font-bold leading-tight text-slate-950">چرا سرعت وب‌سایت بخشی از تجربه برند است؟</h3>
+                                    <p class="mt-2.5 text-sm leading-6 text-slate-600">سرعت فقط یک معیار فنی نیست؛ بخشی از تجربه کاربر و تصویری است که برند شما در اولین برخورد ایجاد می‌کند.</p>
+                                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                                        <span class="text-[11px] text-slate-500">۷ دقیقه مطالعه</span>
+                                        <a href="#article-03" class="inline-flex items-center gap-2 text-xs font-bold text-slate-950 transition-colors duration-200 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">مطالعه مقاله <span aria-hidden="true">←</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card group relative flex min-w-0 shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white/80 p-3 shadow-[0_18px_45px_rgba(15,23,42,0.05)] md:basis-[25%] lg:basis-[22%] xl:basis-[19%]" data-article-slide="4">
+                            <div class="w-full overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50">
+                                <img class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" src="src/img/hero.png" alt="تصویر مرتبط با سئو و رشد ارگانیک" loading="lazy" />
+                                <div class="p-4 sm:p-5">
+                                    <span class="inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-emerald-600">SEO</span>
+                                    <h3 class="mt-3 font-[Morabba] text-xl font-bold leading-tight text-slate-950">سئو از کجا شروع می‌شود؟</h3>
+                                    <p class="mt-2.5 text-sm leading-6 text-slate-600">رشد ارگانیک زمانی پایدار می‌شود که ساختار فنی، محتوا و نیاز واقعی کاربران در یک مسیر مشخص قرار بگیرند.</p>
+                                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                                        <span class="text-[11px] text-slate-500">۹ دقیقه مطالعه</span>
+                                        <a href="#article-04" class="inline-flex items-center gap-2 text-xs font-bold text-slate-950 transition-colors duration-200 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">مطالعه مقاله <span aria-hidden="true">←</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card group relative flex min-w-0 shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white/80 p-3 shadow-[0_18px_45px_rgba(15,23,42,0.05)] md:basis-[25%] lg:basis-[22%] xl:basis-[19%]" data-article-slide="5">
+                            <div class="w-full overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50">
+                                <img class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" src="src/img/hero-architecture.svg" alt="تصویر تیم توسعه و طراحی اختصاصی" loading="lazy" />
+                                <div class="p-4 sm:p-5">
+                                    <span class="inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-sky-600">DEVELOPMENT</span>
+                                    <h3 class="mt-3 font-[Morabba] text-xl font-bold leading-tight text-slate-950">تفاوت طراحی سایت اختصاصی با قالب‌های آماده چیست؟</h3>
+                                    <p class="mt-2.5 text-sm leading-6 text-slate-600">انتخاب تکنولوژی و معماری مناسب می‌تواند روی تجربه کاربر، سرعت توسعه و مسیر رشد آینده یک وب‌سایت تأثیر بگذارد.</p>
+                                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                                        <span class="text-[11px] text-slate-500">۸ دقیقه مطالعه</span>
+                                        <a href="#article-05" class="inline-flex items-center gap-2 text-xs font-bold text-slate-950 transition-colors duration-200 hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">مطالعه مقاله <span aria-hidden="true">←</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card group relative flex min-w-0 shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white/80 p-3 shadow-[0_18px_45px_rgba(15,23,42,0.05)] md:basis-[25%] lg:basis-[22%] xl:basis-[19%]" data-article-slide="6">
+                            <div class="w-full overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50">
+                                <img class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" src="src/img/hero.png" alt="تصویر مدیریت رشد دیجیتال و محصول" loading="lazy" />
+                                <div class="p-4 sm:p-5">
+                                    <span class="inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-violet-600">DIGITAL GROWTH</span>
+                                    <h3 class="mt-3 font-[Morabba] text-xl font-bold leading-tight text-slate-950">چطور یک محصول دیجیتال برای رشد ساخته می‌شود؟</h3>
+                                    <p class="mt-2.5 text-sm leading-6 text-slate-600">یک محصول دیجیتال موفق از ابتدا با نگاه به نیاز کاربر، اهداف کسب‌وکار و امکان توسعه آینده طراحی می‌شود.</p>
+                                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                                        <span class="text-[11px] text-slate-500">۷ دقیقه مطالعه</span>
+                                        <a href="#article-06" class="inline-flex items-center gap-2 text-xs font-bold text-slate-950 transition-colors duration-200 hover:text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">مطالعه مقاله <span aria-hidden="true">←</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>    
+     <section id="faq" class="relative overflow-hidden bg-[#F8FAFC] px-5 py-20 text-slate-900 sm:px-8 sm:py-24 lg:px-12 lg:py-28" dir="rtl" aria-labelledby="faq-heading">
+            <div class="pointer-events-none absolute inset-0 opacity-80" aria-hidden="true">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(96,165,250,0.08),transparent_45%)]"></div>
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]"></div>
+            </div>
+
+            <div class="relative mx-auto max-w-7xl">
+                <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                    <div class="relative">
+                        <span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.22em] text-blue-600">
+                            <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+                            FAQ / سؤالات متداول
+                        </span>
+
+                        <h2 id="faq-heading" class="mt-6 max-w-xl font-[Morabba] text-3xl font-bold leading-[1.2] text-slate-950 sm:text-4xl lg:text-[3.2rem]">
+                            قبل از شروع، همه‌چیز را شفاف بدانید.
+                        </h2>
+
+                        <p class="mt-5 max-w-md text-base leading-8 text-slate-600">
+                            در این بخش به مهم‌ترین سوال‌های درباره طراحی سایت، روند همکاری و ساخت پروژه‌های دیجیتال پاسخ می‌دهیم تا با دیدی روشن‌تر وارد مسیر همکاری شوید.
+                        </p>
+
+                        <div class="mt-8 flex items-center justify-start gap-3">
+                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-white/80 text-xl font-bold leading-none text-slate-950 shadow-[0_18px_45px_rgba(15,23,42,0.04)]">
+                                ?
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 shadow-[0_12px_30px_rgba(15,23,42,0.03)]">
+                                <div class="flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-slate-500">
+                                    <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                                    CLARITY
+                                </div>
+                                <p class="mt-2 text-sm leading-6 text-slate-700">روشن، دقیق و بدون ابهام.</p>
+                            </div>
+                        </div>
+
+                        <figure class="group relative mt-8 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
+                            <img class="aspect-[4/3] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" src="src/img/faq-clarity.svg" alt="نمایش مسیر روشن از ایده تا رشد دیجیتال">
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-white/10" aria-hidden="true"></div>
+                        </figure>
+                    </div>
+
+                    <div class="space-y-3">
+                        <article class="faq-accordion-item is-open rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="true" aria-controls="faq-panel-01" id="faq-button-01">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">01</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">طراحی سایت اختصاصی CodeAction برای چه کسب‌وکارهایی مناسب است؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-01" class="faq-answer is-open grid max-h-[260px] overflow-hidden opacity-100 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-01">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        اگر به یک وب‌سایت متناسب با نیازهای واقعی کسب‌وکارتان، هویت برند و مسیر رشد آینده نیاز دارید، طراحی اختصاصی انتخاب مناسبی است. ساختار پروژه بر اساس اهداف، مخاطبان و نیازهای هر کسب‌وکار شکل می‌گیرد.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-02" id="faq-button-02">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">02</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">هزینه طراحی سایت چگونه مشخص می‌شود؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-02" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-02">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        هزینه پروژه بر اساس عواملی مانند امکانات موردنیاز، سطح طراحی اختصاصی، پیچیدگی فنی، تعداد صفحات و نیازهای ویژه کسب‌وکار مشخص می‌شود. پس از بررسی نیازها، برآورد دقیق‌تری ارائه می‌شود.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-03" id="faq-button-03">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">03</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">طراحی و توسعه یک وب‌سایت چقدر زمان می‌برد؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-03" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-03">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        مدت زمان اجرای پروژه به ابعاد و پیچیدگی آن بستگی دارد. پس از مشخص شدن نیازمندی‌ها، ساختار صفحات و امکانات موردنظر، زمان‌بندی دقیق مراحل طراحی و توسعه پروژه تعیین می‌شود.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-04" id="faq-button-04">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">04</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">آیا امکان طراحی رابط کاربری کاملاً اختصاصی وجود دارد؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-04" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-04">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        بله. رابط کاربری پروژه می‌تواند بر اساس هویت بصری برند، رفتار کاربران و اهداف کسب‌وکار به‌صورت اختصاصی طراحی شود تا تجربه‌ای متفاوت و متناسب با برند ایجاد شود.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-05" id="faq-button-05">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">05</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">آیا بعد از طراحی سایت، خدمات سئو هم ارائه می‌شود؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-05" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-05">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        بله. سئو می‌تواند در کنار توسعه سایت به‌عنوان بخشی از مسیر رشد دیجیتال پروژه در نظر گرفته شود. هدف، ایجاد ساختاری مناسب برای دیده‌شدن بهتر، جذب کاربران هدفمند و رشد پایدار است.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-06" id="faq-button-06">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">06</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">آیا سایت بعداً قابلیت توسعه دارد؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-06" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-06">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        ساختار پروژه‌های اختصاصی به شکلی طراحی می‌شود که در آینده امکان اضافه کردن امکانات، صفحات و قابلیت‌های جدید وجود داشته باشد و رشد کسب‌وکار باعث محدود شدن محصول دیجیتال نشود.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-07" id="faq-button-07">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">07</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">فرآیند همکاری با CodeAction چگونه است؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-07" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-07">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        فرآیند همکاری از شناخت نیازها و اهداف پروژه آغاز می‌شود و پس از تحلیل و طراحی، وارد مرحله توسعه، تست و انتشار می‌شود. پس از انتشار نیز می‌توان مسیر بهینه‌سازی و رشد پروژه را ادامه داد.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-accordion-item rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-[0_16px_34px_rgba(15,23,42,0.03)] transition-all duration-200 ease-out">
+                            <button type="button" class="faq-trigger flex w-full items-center gap-4 rounded-[1rem] px-2 py-2 text-right transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" aria-expanded="false" aria-controls="faq-panel-08" id="faq-button-08">
+                                <span class="faq-number flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.18em] text-slate-400">08</span>
+                                <span class="flex-1 text-right text-base font-medium leading-8 text-slate-900 sm:text-lg">آیا امکان مشاهده نمونه‌کارهای قبلی وجود دارد؟</span>
+                                <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-700 transition-all duration-300 ease-out">+</span>
+                            </button>
+                            <div id="faq-panel-08" class="faq-answer grid max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out" role="region" aria-labelledby="faq-button-08">
+                                <div class="px-2 pb-2 pt-1">
+                                    <p class="max-w-2xl text-base leading-8 text-slate-600">
+                                        بله. برای آشنایی بیشتر با نوع طراحی، تجربه کاربری و رویکرد اجرایی CodeAction می‌توانید نمونه‌کارهای موجود در بخش پروژه‌ها را مشاهده کنید.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-start">
+                    <a href="#contact" class="group inline-flex items-center gap-2 text-sm font-bold tracking-[0.16em] text-slate-900 transition-colors duration-200 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+                        <span>سؤال دیگری دارید؟</span>
+                        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">←</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="codeaction-footer" dir="rtl" aria-labelledby="codeaction-footer-title">
+            <div class="codeaction-footer__ambient" aria-hidden="true"></div>
+            <div class="codeaction-footer__signature" aria-hidden="true">CODEACTION</div>
+
+            <div class="codeaction-footer__container">
+                <section class="codeaction-footer__cta" aria-labelledby="codeaction-footer-title">
+                    <div class="codeaction-footer__cta-copy">
+                        <span class="codeaction-footer__eyebrow"><span></span> شروع یک همکاری تازه</span>
+                        <h2 id="codeaction-footer-title">آماده‌اید ایده‌تان را به یک محصول دیجیتال واقعی تبدیل کنید؟</h2>
+                        <p>از طراحی یک وب‌سایت اختصاصی تا ساخت مسیر رشد دیجیتال، CodeAction کنار شماست تا ایده‌تان را به یک تجربه دیجیتال حرفه‌ای و نتیجه‌محور تبدیل کند.</p>
+                    </div>
+                    <a class="codeaction-footer__cta-button" href="#contact">
+                        <span>شروع یک پروژه</span>
+                        <span aria-hidden="true">←</span>
+                    </a>
+                </section>
+
+                <div class="codeaction-footer__divider" aria-hidden="true"></div>
+
+                <div class="codeaction-footer__main">
+                    <div class="codeaction-footer__brand">
+                        <a href="#" class="codeaction-footer__logo-link" aria-label="CodeAction، بازگشت به ابتدای صفحه">
+                            <img src="src/img/logo2.png" alt="لوگوی CodeAction" class="codeaction-footer__logo" loading="lazy">
+                        </a>
+                        <p>استودیو طراحی و توسعه محصولات دیجیتال با تمرکز بر طراحی اختصاصی، توسعه حرفه‌ای و رشد دیجیتال.</p>
+                    </div>
+
+                    <nav class="codeaction-footer__nav" aria-label="دسترسی سریع">
+                        <h3>دسترسی سریع</h3>
+                        <ul>
+                            <li><a href="#hero-editorial-title">خانه</a></li>
+                            <li><a href="#portfolio-heading">پروژه‌ها</a></li>
+                            <li><a href="#process-heading">فرآیند همکاری</a></li>
+                            <li><a href="#faq">سؤالات متداول</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="codeaction-footer__nav" aria-label="خدمات CodeAction">
+                        <h3>خدمات</h3>
+                        <ul>
+                            <li><a href="#service-custom-title">طراحی سایت اختصاصی</a></li>
+                            <li><a href="#service-growth-title">سئو و رشد دیجیتال</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="codeaction-footer__contact">
+                        <h3>در ارتباط باشیم</h3>
+                        <p>برای شروع یک پروژه جدید یا گفتگو درباره ایده‌تان، با ما در ارتباط باشید.</p>
+                        <div class="codeaction-footer__socials" aria-label="شبکه‌های اجتماعی CodeAction">
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام CodeAction">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"></circle></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="لینکدین CodeAction">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 8.3H2.8V21h2.4V8.3ZM4 3A1.5 1.5 0 1 0 4 6a1.5 1.5 0 0 0 0-3ZM8.2 8.3H11v1.7h.1c.4-.8 1.4-2 3.6-2 3.8 0 4.5 2.5 4.5 5.8V21h-2.8v-6.4c0-1.5 0-3.5-2.1-3.5s-2.4 1.7-2.4 3.4V21H8.2V8.3Z"></path></svg>
+                            </a>
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب CodeAction">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.8 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.7-2.3 4.5-4.5 4.8.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.7 9.7 0 0 0 12 2.5Z"></path></svg>
+                            </a>
+                            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="واتساپ CodeAction">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"></path><path d="M9 8.5c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.5.5 1.2 1.2 2.2 1.7l.6-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3-.1.5-.4.7-.4.3-1 .4-1.5.2-2.9-.8-5-2.9-5.8-5.8-.1-.5-.1-1.1.2-1.5Z"></path></svg>
+                            </a>
+                            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="تلگرام CodeAction">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m20.6 4.1-3 14.2c-.2 1-.8 1.2-1.6.7l-4.4-3.3-2.1 2c-.2.2-.4.4-.8.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.6-.2L6.5 12.3l-4.3-1.4c-.9-.3-.9-.9.2-1.3L19.2 3.7c.8-.3 1.6.2 1.4.4Z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="codeaction-footer__divider" aria-hidden="true"></div>
+
+                <div class="codeaction-footer__bottom">
+                    <p>© ۱۴۰۵ CodeAction — تمامی حقوق محفوظ است.</p>
+                    <span>طراحی و توسعه با CodeAction</span>
+                    <button type="button" class="codeaction-footer__top" data-back-to-top aria-label="بازگشت به بالای صفحه">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 8v9"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script src="src/index.js"></script>
+</body>
+</html>

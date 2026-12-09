@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ثبت درخواست پروژه | CodeAction. ایده یا نیاز خود را با ما در میان بگذارید تا برای بررسی پروژه و ادامه همکاری با شما تماس بگیریم.">
+    <meta name="theme-color" content="#050B16">
+    <link rel="stylesheet" href="src/output.css">
+    <title>ثبت درخواست پروژه | CodeAction</title>
+</head>
+<body class="request-page antialiased">
+    <header data-header class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out">
+        <div class="mobile-header-row mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:h-[82px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8 xl:px-10">
+            <button type="button" class="mobile-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors duration-200 ease-out hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24] lg:hidden" aria-label="باز کردن منو" aria-expanded="false" aria-controls="project-request-mobile-menu" data-mobile-toggle>
+                <span class="sr-only">باز کردن منو</span>
+                <span class="relative block h-[18px] w-[22px]" aria-hidden="true">
+                    <span class="menu-line absolute right-0 h-[2px] w-full rounded-full bg-current"></span>
+                    <span class="menu-line absolute right-0 top-[8px] h-[2px] w-full rounded-full bg-current"></span>
+                    <span class="menu-line absolute right-0 top-[16px] h-[2px] w-full rounded-full bg-current"></span>
+                </span>
+            </button>
+
+            <a href="index.html" aria-label="بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="CodeAction" class="brand-wordmark h-4 w-auto object-contain sm:h-[18px]"></a>
+
+            <nav class="hidden items-center gap-8 lg:flex" aria-label="منو اصلی">
+                <a href="index.html" class="header-link nav-link">خانه</a>
+                <a href="portfolio.html" class="header-link nav-link">پروژه‌ها</a>
+                <a href="#" class="header-link nav-link">درباره ما</a>
+                <a href="articles.html" class="header-link nav-link">مقالات</a>
+            </nav>
+
+            <div class="hidden items-center justify-self-end gap-3 lg:flex">
+                <a href="login.html" class="auth-link">ورود</a>
+                <a href="register.html" class="auth-register">ثبت‌نام</a>
+                <a href="project-request.html" class="project-cta group">
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true" class="project-arrow">←</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div id="project-request-mobile-menu" class="mobile-menu" aria-hidden="true" data-mobile-menu>
+        <div class="mobile-menu-panel">
+            <div class="flex items-center justify-between border-b border-white/10 px-5 pb-4 pt-5">
+                <a href="index.html"><img src="src/img/logo2.png" alt="CodeAction" class="mobile-brand-wordmark h-4 w-auto object-contain"></a>
+                <button type="button" class="close-menu-button inline-flex h-11 w-11 items-center justify-center text-white/80 transition-colors duration-200 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" aria-label="بستن منو" data-mobile-close>
+                    <span aria-hidden="true" class="relative block h-5 w-5">
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 rotate-45 rounded-full bg-current"></span>
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 -rotate-45 rounded-full bg-current"></span>
+                    </span>
+                </button>
+            </div>
+
+            <nav class="px-6 pb-5 pt-12" aria-label="منوی موبایل">
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="mobile-nav-link" data-mobile-link>خانه</a></li>
+                    <li><a href="portfolio.html" class="mobile-nav-link" data-mobile-link>پروژه‌ها</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-mobile-link>درباره ما</a></li>
+                    <li><a href="articles.html" class="mobile-nav-link" data-mobile-link>مقالات</a></li>
+                </ul>
+            </nav>
+
+            <div class="mt-auto px-6 pb-8 pt-4">
+                <a href="project-request.html" class="mobile-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-3 text-[14px] font-medium text-white transition-all duration-250 ease-out hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" data-mobile-link>
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true" class="text-base transition-transform duration-200 ease-out">←</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="request-hero" aria-labelledby="request-hero-title">
+            <div class="request-hero__background" aria-hidden="true">
+                <span class="request-hero__glow request-hero__glow--primary"></span>
+                <span class="request-hero__glow request-hero__glow--secondary"></span>
+                <span class="request-hero__grid"></span>
+            </div>
+
+            <div class="request-hero__inner">
+                <div class="request-hero__content">
+                    <span class="request-hero__eyebrow">شروع یک همکاری جدید</span>
+                    <h1 id="request-hero-title">هر پروژه از شناخت کسب‌وکار شما شروع می‌شود.</h1>
+                    <p>قبل از طراحی و توسعه، تلاش می‌کنیم اهداف، مخاطبان و چالش‌های کسب‌وکار شما را بهتر بشناسیم تا راهکاری بسازیم که فقط زیبا نباشد؛ بلکه در مسیر رشد کسب‌وکار شما نقش داشته باشد.</p>
+                </div>
+
+                <div class="request-hero__visual" aria-hidden="true">
+                    <div class="request-business-visual">
+                        <div class="request-business-visual__grid"></div>
+                        <div class="request-business-visual__signal request-business-visual__signal--goals">اهداف کسب‌وکار</div>
+                        <div class="request-business-visual__signal request-business-visual__signal--audience">مخاطبان</div>
+                        <div class="request-business-visual__signal request-business-visual__signal--needs">نیازها</div>
+                        <div class="request-business-visual__signal request-business-visual__signal--challenges">چالش‌ها</div>
+                        <div class="request-business-visual__orbit request-business-visual__orbit--outer"></div>
+                        <div class="request-business-visual__orbit request-business-visual__orbit--inner"></div>
+                        <div class="request-business-visual__core">
+                            <span class="request-business-visual__core-kicker">Business first</span>
+                            <strong>کسب‌وکار شما</strong>
+                            <span class="request-business-visual__core-caption">نقطه شروع ما</span>
+                        </div>
+                        <div class="request-business-visual__path request-business-visual__path--strategy">
+                            <span>استراتژی</span>
+                        </div>
+                        <div class="request-business-visual__path request-business-visual__path--solution">
+                            <span>راهکار دیجیتال</span>
+                        </div>
+                        <div class="request-business-visual__growth">
+                            <span>رشد کسب‌وکار</span>
+                            <svg viewBox="0 0 116 36" preserveAspectRatio="none">
+                                <path d="M2 31 C18 30 19 23 34 25 S51 22 62 20 S78 15 87 16 S99 8 114 4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="request-main" aria-labelledby="project-request-title">
+            <div class="request-shell">
+                <div class="request-layout">
+                    <div class="request-form-panel">
+                        <div class="request-header-block">
+                            <span class="request-header-block__eyebrow">ثبت درخواست پروژه</span>
+                            <h2 id="project-request-title">درخواست خود را ثبت کنید</h2>
+                            <p>برای بررسی نیازها و شروع یک گفتگو دقیق، این فرم را تکمیل کنید. شما فقط در چند دقیقه، ایده‌ی پروژه را با ما به اشتراک می‌گذارید.</p>
+                        </div>
+
+                        <div class="request-progress" aria-label="پیشرفت درخواست">
+                            <div class="request-progress__item is-active" data-step-indicator="0">
+                                <span class="request-progress__number">01</span>
+                                <span class="request-progress__label">اطلاعات اولیه</span>
+                            </div>
+                            <div class="request-progress__item" data-step-indicator="1">
+                                <span class="request-progress__number">02</span>
+                                <span class="request-progress__label">پروژه</span>
+                            </div>
+                            <div class="request-progress__item" data-step-indicator="2">
+                                <span class="request-progress__number">03</span>
+                                <span class="request-progress__label">نیازها</span>
+                            </div>
+                            <div class="request-progress__item" data-step-indicator="3">
+                                <span class="request-progress__number">04</span>
+                                <span class="request-progress__label">تماس</span>
+                            </div>
+                        </div>
+
+                        <form class="request-form" data-project-request-form novalidate>
+                            <div class="request-step is-active" data-step="0">
+                                <div class="request-step__header">
+                                    <h3>کمی درباره خودتان بگویید</h3>
+                                    <p>اطلاعات اولیه را وارد کنید تا بدانیم درخواست از طرف چه شخص یا مجموعه‌ای ثبت شده است.</p>
+                                </div>
+
+                                <div class="request-grid request-grid--two">
+                                    <div class="request-field">
+                                        <label for="full-name">نام و نام خانوادگی</label>
+                                        <input id="full-name" name="full_name" type="text" placeholder="مثلاً علی رضایی" aria-invalid="false" required>
+                                        <small class="request-field__error">لطفاً نام و نام خانوادگی را وارد کنید.</small>
+                                    </div>
+
+                                    <div class="request-field">
+                                        <label for="company-name">نام شرکت / برند</label>
+                                        <input id="company-name" name="company_name" type="text" placeholder="نام شرکت یا برند شما">
+                                    </div>
+                                </div>
+
+                                <div class="request-grid request-grid--two">
+                                    <div class="request-field">
+                                        <label for="job-title">سمت یا نقش</label>
+                                        <input id="job-title" name="job_title" type="text" placeholder="مثلاً مدیرعامل، مدیر مارکتینگ، بنیان‌گذار">
+                                    </div>
+
+                                    <div class="request-field request-field--group">
+                                        <legend>نوع درخواست</legend>
+                                        <div class="request-option-grid" data-group-required="request_type">
+                                            <label class="request-card request-card--check">
+                                                <input type="checkbox" name="request_type" value="طراحی سایت اختصاصی">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>طراحی سایت اختصاصی</span>
+                                            </label>
+                                            <label class="request-card request-card--check">
+                                                <input type="checkbox" name="request_type" value="سئو و رشد دیجیتال">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>سئو و رشد دیجیتال</span>
+                                            </label>
+                                            <label class="request-card request-card--check">
+                                                <input type="checkbox" name="request_type" value="طراحی و توسعه محصول دیجیتال">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>طراحی و توسعه محصول دیجیتال</span>
+                                            </label>
+                                            <label class="request-card request-card--check">
+                                                <input type="checkbox" name="request_type" value="بازطراحی و بهینه‌سازی">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>بازطراحی و بهینه‌سازی</span>
+                                            </label>
+                                            <label class="request-card request-card--check">
+                                                <input type="checkbox" name="request_type" value="مشاوره و استراتژی">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>مشاوره و استراتژی</span>
+                                            </label>
+                                            <label class="request-card request-card--check">
+                                                <input type="checkbox" name="request_type" value="سایر">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>سایر</span>
+                                            </label>
+                                        </div>
+                                        <small class="request-field__error">لطفاً حداقل یک نوع درخواست را انتخاب کنید.</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="request-step" data-step="1" hidden>
+                                <div class="request-step__header">
+                                    <h3>درباره پروژه‌تان بگویید</h3>
+                                    <p>لازم نیست فنی توضیح دهید؛ فقط در چند جمله بگویید چه چیزی می‌خواهید بسازید یا چه مشکلی را می‌خواهید حل کنید.</p>
+                                </div>
+
+                                <div class="request-field">
+                                    <label for="project-description">توضیح پروژه</label>
+                                    <textarea id="project-description" name="project_description" rows="6" placeholder="ایده، هدف یا نیاز اصلی پروژه‌تان را در چند جمله توضیح دهید..." required></textarea>
+                                    <small class="request-field__hint">هرچه توضیح دقیق‌تری ارائه کنید، بهتر می‌توانیم درخواست شما را بررسی کنیم.</small>
+                                    <small class="request-field__error">لطفاً توضیح پروژه را وارد کنید.</small>
+                                </div>
+
+                                <div class="request-field request-field--group request-field--stacked">
+                                    <legend>پروژه در چه مرحله‌ای قرار دارد؟</legend>
+                                    <div class="request-option-grid request-option-grid--sparse">
+                                        <label class="request-card request-card--radio">
+                                            <input type="radio" name="project_stage" value="هنوز ایده است">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>هنوز ایده است</span>
+                                        </label>
+                                        <label class="request-card request-card--radio">
+                                            <input type="radio" name="project_stage" value="در حال برنامه‌ریزی هستم">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>در حال برنامه‌ریزی هستم</span>
+                                        </label>
+                                        <label class="request-card request-card--radio">
+                                            <input type="radio" name="project_stage" value="سایت یا محصول فعلی دارم">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>سایت یا محصول فعلی دارم</span>
+                                        </label>
+                                        <label class="request-card request-card--radio">
+                                            <input type="radio" name="project_stage" value="نیاز به بازطراحی دارم">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>نیاز به بازطراحی دارم</span>
+                                        </label>
+                                        <label class="request-card request-card--radio">
+                                            <input type="radio" name="project_stage" value="پروژه در حال توسعه است">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>پروژه در حال توسعه است</span>
+                                        </label>
+                                        <label class="request-card request-card--radio">
+                                            <input type="radio" name="project_stage" value="پروژه اجرا شده و نیاز به بهبود دارد">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>پروژه اجرا شده و نیاز به بهبود دارد</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="request-step" data-step="2" hidden>
+                                <div class="request-step__header">
+                                    <h3>پروژه به چه چیزهایی نیاز دارد؟</h3>
+                                    <p>مواردی را که برای پروژه شما اهمیت دارند انتخاب کنید.</p>
+                                </div>
+
+                                <div class="request-field request-field--group request-field--stacked">
+                                    <legend>خدمات موردنیاز</legend>
+                                    <div class="request-option-grid request-option-grid--compact">
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="طراحی UI/UX">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>طراحی UI/UX</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="طراحی سایت">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>طراحی سایت</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="توسعه Front-end">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>توسعه Front-end</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="توسعه Back-end">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>توسعه Back-end</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="CMS">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>CMS</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="سئو">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>سئو</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="بهینه‌سازی عملکرد">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>بهینه‌سازی عملکرد</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="پشتیبانی و توسعه">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>پشتیبانی و توسعه</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="services" value="مشاوره دیجیتال">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>مشاوره دیجیتال</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="request-field request-field--group request-field--stacked">
+                                    <legend>چه امکاناتی برای پروژه در نظر دارید؟</legend>
+                                    <div class="request-option-grid request-option-grid--compact">
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="فروشگاه اینترنتی">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>فروشگاه اینترنتی</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="ثبت‌نام و ورود کاربران">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>ثبت‌نام و ورود کاربران</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="پنل کاربری">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>پنل کاربری</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="پنل مدیریت">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>پنل مدیریت</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="پرداخت آنلاین">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>پرداخت آنلاین</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="رزرو آنلاین">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>رزرو آنلاین</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="وبلاگ">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>وبلاگ</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="چندزبانه">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>چندزبانه</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="جستجوی پیشرفته">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>جستجوی پیشرفته</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="API">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>API</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="اتصال به سرویس‌های خارجی">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>اتصال به سرویس‌های خارجی</span>
+                                        </label>
+                                        <label class="request-card request-card--check">
+                                            <input type="checkbox" name="features" value="سایر">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>سایر</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="request-grid request-grid--two request-grid--compact">
+                                    <div class="request-field request-field--group">
+                                        <legend>بودجه تقریبی پروژه چقدر است؟</legend>
+                                        <div class="request-option-grid request-option-grid--stacked">
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="budget" value="هنوز مشخص نیست">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>هنوز مشخص نیست</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="budget" value="کمتر از ۵۰ میلیون تومان">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>کمتر از ۵۰ میلیون تومان</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="budget" value="۵۰ تا ۱۰۰ میلیون تومان">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>۵۰ تا ۱۰۰ میلیون تومان</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="budget" value="۱۰۰ تا ۲۰۰ میلیون تومان">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>۱۰۰ تا ۲۰۰ میلیون تومان</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="budget" value="۲۰۰ تا ۵۰۰ میلیون تومان">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>۲۰۰ تا ۵۰۰ میلیون تومان</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="budget" value="بیشتر از ۵۰۰ میلیون تومان">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>بیشتر از ۵۰۰ میلیون تومان</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="request-field request-field--group">
+                                        <legend>چه زمانی می‌خواهید پروژه را شروع کنید؟</legend>
+                                        <div class="request-option-grid request-option-grid--stacked">
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="timeline" value="در اسرع وقت">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>در اسرع وقت</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="timeline" value="طی یک ماه آینده">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>طی یک ماه آینده</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="timeline" value="۱ تا ۳ ماه آینده">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>۱ تا ۳ ماه آینده</span>
+                                            </label>
+                                            <label class="request-card request-card--radio compact">
+                                                <input type="radio" name="timeline" value="هنوز مشخص نیست">
+                                                <span class="request-card__box" aria-hidden="true"></span>
+                                                <span>هنوز مشخص نیست</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="request-grid request-grid--two">
+                                    <div class="request-field">
+                                        <label for="current-website">آیا سایت فعلی دارید؟</label>
+                                        <input id="current-website" name="current_website" type="url" placeholder="https://example.com">
+                                    </div>
+
+                                    <div class="request-field">
+                                        <label for="reference-link">لینک نمونه یا Reference</label>
+                                        <input id="reference-link" name="reference_link" type="url" placeholder="https://example.com">
+                                    </div>
+                                </div>
+
+                                <div class="request-field request-field--upload">
+                                    <label for="project-file">فایل مرتبط با پروژه دارید؟</label>
+                                    <div class="request-upload" data-upload-area>
+                                        <input id="project-file" name="project_file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.rar" data-upload-input>
+                                        <div class="request-upload__content">
+                                            <div class="request-upload__icon" aria-hidden="true">⇪</div>
+                                            <div>
+                                                <strong>فایل خود را اینجا رها کنید یا انتخاب کنید</strong>
+                                                <span>حداکثر حجم: 10MB • PDF, Word, Image, ZIP</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="request-upload__selected" data-file-preview hidden>
+                                        <span>فایل انتخاب‌شده:</span>
+                                        <strong data-file-name>—</strong>
+                                        <button type="button" data-remove-file aria-label="حذف فایل انتخاب‌شده">حذف</button>
+                                    </div>
+                                </div>
+
+                                <div class="request-field request-field--additional-notes">
+                                    <label for="additional-notes">هر توضیحی که فکر می‌کنید لازم است <span class="request-field__optional">اختیاری</span></label>
+                                    <small class="request-field__hint">اگر نکته، نیاز، محدودیت یا توضیح دیگری درباره پروژه دارید که در بخش‌های قبل به آن اشاره نکردید، اینجا برای ما بنویسید.</small>
+                                    <textarea id="additional-notes" name="additional_notes" rows="6" maxlength="3000" placeholder="مثلاً اگر ویژگی خاصی مدنظر دارید، محدودیت زمانی دارید، نمونه خاصی دیده‌اید یا نکته‌ای هست که می‌خواهید قبل از تماس بدانیم، اینجا بنویسید..." data-additional-notes></textarea>
+                                    <small class="request-field__counter" data-notes-counter aria-live="polite">۰ / ۳۰۰۰</small>
+                                    <small class="request-field__error" data-notes-error>توضیحات بیشتر نمی‌تواند بیشتر از ۳۰۰۰ کاراکتر باشد.</small>
+                                </div>
+                            </div>
+
+                            <div class="request-step" data-step="3" hidden>
+                                <div class="request-step__header">
+                                    <h3>چطور با شما در تماس باشیم؟</h3>
+                                    <p>اطلاعات تماس را وارد کنید تا بعد از بررسی درخواست، برای ادامه گفتگو با شما ارتباط بگیریم.</p>
+                                </div>
+
+                                <div class="request-grid request-grid--two">
+                                    <div class="request-field">
+                                        <label for="phone-number">شماره موبایل</label>
+                                        <input id="phone-number" name="phone_number" type="tel" inputmode="numeric" placeholder="۰۹xxxxxxxxx" required aria-invalid="false">
+                                        <small class="request-field__error">لطفاً شماره تماس معتبر وارد کنید.</small>
+                                    </div>
+
+                                    <div class="request-field">
+                                        <label for="email-address">ایمیل</label>
+                                        <input id="email-address" name="email_address" type="email" placeholder="example@domain.com">
+                                    </div>
+                                </div>
+
+                                <div class="request-field request-field--group request-field--stacked">
+                                    <legend>روش ترجیحی تماس</legend>
+                                    <div class="request-option-grid request-option-grid--compact">
+                                        <label class="request-card request-card--radio compact">
+                                            <input type="radio" name="preferred_contact" value="تماس تلفنی">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>تماس تلفنی</span>
+                                        </label>
+                                        <label class="request-card request-card--radio compact">
+                                            <input type="radio" name="preferred_contact" value="WhatsApp">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>WhatsApp</span>
+                                        </label>
+                                        <label class="request-card request-card--radio compact">
+                                            <input type="radio" name="preferred_contact" value="Telegram">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>Telegram</span>
+                                        </label>
+                                        <label class="request-card request-card--radio compact">
+                                            <input type="radio" name="preferred_contact" value="ایمیل">
+                                            <span class="request-card__box" aria-hidden="true"></span>
+                                            <span>ایمیل</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <label class="request-consent" for="consent">
+                                    <input id="consent" name="consent" type="checkbox" required>
+                                    <span>با ثبت این درخواست، اطلاعات واردشده برای بررسی پروژه و ارتباط با شما استفاده خواهد شد.</span>
+                                </label>
+                                <small class="request-field__error request-field__error--consent">برای ارسال درخواست باید با شرایط استفاده موافقت کنید.</small>
+                            </div>
+
+                            <div class="request-actions">
+                                <button type="button" class="request-button request-button--secondary" data-prev-step hidden>مرحله قبل</button>
+                                <button type="button" class="request-button" data-next-step>ادامه</button>
+                                <button type="submit" class="request-button request-button--submit" hidden>ارسال درخواست پروژه</button>
+                            </div>
+                        </form>
+
+                        <div class="request-success" data-success-state hidden>
+                            <div class="request-success__icon" aria-hidden="true">✓</div>
+                            <h3>درخواست شما با موفقیت ثبت شد.</h3>
+                            <p>اطلاعات پروژه شما دریافت شد. تیم CodeAction درخواست شما را بررسی می‌کند و برای ادامه گفتگو با شما تماس خواهد گرفت.</p>
+                            <div class="request-success__actions">
+                                <a href="index.html" class="request-button request-button--inline">بازگشت به صفحه اصلی</a>
+                                <a href="portfolio.html" class="request-button request-button--secondary request-button--inline">مشاهده پروژه‌ها</a>
+                            </div>
+                        </div>
+
+                        <div class="request-error" data-error-state hidden>
+                            <h3>ارسال درخواست انجام نشد.</h3>
+                            <p>در ارسال اطلاعات مشکلی پیش آمد. لطفاً دوباره تلاش کنید.</p>
+                            <button type="button" class="request-button request-button--inline" data-retry-submit>تلاش دوباره</button>
+                        </div>
+                    </div>
+
+                    <aside class="request-sidebar" aria-labelledby="request-trust-title">
+                        <div class="request-sidebar__card">
+                            <h3 id="request-trust-title">بعد از ثبت درخواست چه اتفاقی می‌افتد؟</h3>
+                            <ol class="request-steps-list">
+                                <li>
+                                    <span class="request-steps-list__index">01</span>
+                                    <div>
+                                        <strong>بررسی درخواست</strong>
+                                        <p>اطلاعات پروژه شما توسط تیم CodeAction بررسی می‌شود.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="request-steps-list__index">02</span>
+                                    <div>
+                                        <strong>گفتگو</strong>
+                                        <p>برای شناخت بهتر نیازها و شرایط پروژه با شما تماس می‌گیریم.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="request-steps-list__index">03</span>
+                                    <div>
+                                        <strong>شروع همکاری</strong>
+                                        <p>پس از توافق، مسیر اجرای پروژه با برنامه مشخص آغاز می‌شود.</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="request-sidebar__note">
+                            <h4>لازم نیست از همین حالا همه جزئیات را بدانید</h4>
+                            <p>برای ثبت درخواست، نیازی نیست پاسخ همه پرسش‌های فنی را بدانید؛ کافی است نیاز، ایده یا مسئله کسب‌وکارتان را با ما در میان بگذارید.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="request-process" aria-labelledby="request-process-title">
+            <div class="request-shell">
+                <div class="request-process__header">
+                    <span class="request-process__eyebrow">مسیر همکاری</span>
+                    <h2 id="request-process-title">مسیر همکاری با CodeAction</h2>
+                </div>
+
+                <div class="request-process__grid" aria-label="سه مرحله مسیر همکاری">
+                    <article class="request-process__item">
+                        <span class="request-process__number">01</span>
+                        <h3>ثبت درخواست</h3>
+                        <p>اطلاعات اولیه پروژه و نیازها را با ما به اشتراک بگذارید.</p>
+                    </article>
+                    <article class="request-process__item">
+                        <span class="request-process__number">02</span>
+                        <h3>بررسی و گفتگو</h3>
+                        <p>تیم ما درخواست شما را بررسی می‌کند و درباره مسیر مناسب با شما تماس می‌گیرد.</p>
+                    </article>
+                    <article class="request-process__item">
+                        <span class="request-process__number">03</span>
+                        <h3>شروع پروژه</h3>
+                        <p>پس از توافق، برنامه‌ریزی و اجرای پروژه با ساختار شفاف آغاز می‌شود.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="request-faq" aria-labelledby="request-faq-title">
+            <div class="request-shell">
+                <div class="request-faq__header">
+                    <span class="request-faq__eyebrow">سؤالات متداول</span>
+                    <h2 id="request-faq-title">پاسخ سوال‌های رایج درباره ثبت درخواست</h2>
+                </div>
+
+                <div class="request-faq__list">
+                    <div class="request-faq__item">
+                        <button type="button" class="request-faq__question" aria-expanded="false" aria-controls="faq-answer-1">
+                            بعد از ثبت درخواست چه زمانی با من تماس می‌گیرید؟
+                        </button>
+                        <div id="faq-answer-1" class="request-faq__answer" hidden>
+                            <p>بسته به زمان و پیچیدگی پروژه، معمولاً تیم ما در عرض ۲۴ تا ۷۲ ساعت برای بررسی درخواست با شما تماس می‌گیرد.</p>
+                        </div>
+                    </div>
+
+                    <div class="request-faq__item">
+                        <button type="button" class="request-faq__question" aria-expanded="false" aria-controls="faq-answer-2">
+                            آیا برای ثبت درخواست باید اطلاعات فنی کامل داشته باشم؟
+                        </button>
+                        <div id="faq-answer-2" class="request-faq__answer" hidden>
+                            <p>نه، کافی است ایده، هدف و نیاز اصلی پروژه را به زبان ساده و روشن با ما در میان بگذارید. در مرحله بعدی، تیم ما کمک می‌کند جزئیات فنی و مسیر اجرای پروژه را مشخص کند.</p>
+                        </div>
+                    </div>
+
+                    <div class="request-faq__item">
+                        <button type="button" class="request-faq__question" aria-expanded="false" aria-controls="faq-answer-3">
+                            آیا ثبت درخواست هزینه‌ای دارد؟
+                        </button>
+                        <div id="faq-answer-3" class="request-faq__answer" hidden>
+                            <p>ثبت درخواست پروژه کاملاً رایگان است و فقط به‌منظور بررسی اولیه نیازهای شما و شروع یک گفتگو سازنده انجام می‌شود.</p>
+                        </div>
+                    </div>
+
+                    <div class="request-faq__item">
+                        <button type="button" class="request-faq__question" aria-expanded="false" aria-controls="faq-answer-4">
+                            اگر هنوز بودجه مشخصی نداشته باشم چه؟
+                        </button>
+                        <div id="faq-answer-4" class="request-faq__answer" hidden>
+                            <p>هیچ مشکلی ندارد. در مرحله بررسی، با شما درباره محدودیت بودجه، زمان‌بندی و اولویت‌های پروژه صحبت می‌کنیم تا مسیر مناسب پروژه مشخص شود.</p>
+                        </div>
+                    </div>
+
+                    <div class="request-faq__item">
+                        <button type="button" class="request-faq__question" aria-expanded="false" aria-controls="faq-answer-5">
+                            آیا می‌توانم قبل از شروع پروژه مشاوره بگیرم؟
+                        </button>
+                        <div id="faq-answer-5" class="request-faq__answer" hidden>
+                            <p>بله، در صورت نیاز می‌توانید قبل از شروع پروژه، درباره ایده، اهداف و راهکارهای مناسب با تیم ما مشاوره بگیرید.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="request-cta" aria-labelledby="request-cta-title">
+            <div class="request-shell">
+                <div class="request-cta__inner">
+                    <div>
+                        <span class="request-cta__eyebrow">ایده‌ای دارید؟</span>
+                        <h2 id="request-cta-title">ایده‌ای دارید که آماده شروعش هستید؟</h2>
+                    </div>
+
+                    <p>جزئیات پروژه را با ما در میان بگذارید و مسیر مناسب اجرای آن را با هم مشخص کنیم.</p>
+                    <a href="project-request.html" class="request-button request-button--inline">ثبت درخواست پروژه</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="codeaction-footer" dir="rtl" aria-labelledby="codeaction-footer-title">
+        <div class="codeaction-footer__ambient" aria-hidden="true"></div>
+        <div class="codeaction-footer__signature" aria-hidden="true">CODEACTION</div>
+        <div class="codeaction-footer__container">
+            <section class="codeaction-footer__cta" aria-labelledby="codeaction-footer-title">
+                <div class="codeaction-footer__cta-copy">
+                    <span class="codeaction-footer__eyebrow"><span></span> شروع یک همکاری تازه</span>
+                    <h2 id="codeaction-footer-title">آماده‌اید ایده‌تان را به یک محصول دیجیتال واقعی تبدیل کنید؟</h2>
+                    <p>از طراحی یک وب‌سایت اختصاصی تا ساخت مسیر رشد دیجیتال، CodeAction کنار شماست تا ایده‌تان را به یک تجربه دیجیتال حرفه‌ای و نتیجه‌محور تبدیل کند.</p>
+                </div>
+                <a class="codeaction-footer__cta-button" href="project-request.html"><span>شروع یک پروژه</span><span aria-hidden="true">←</span></a>
+            </section>
+            <div class="codeaction-footer__divider" aria-hidden="true"></div>
+            <div class="codeaction-footer__main">
+                <div class="codeaction-footer__brand">
+                    <a href="index.html" class="codeaction-footer__logo-link" aria-label="CodeAction، بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="لوگوی CodeAction" class="codeaction-footer__logo" loading="lazy"></a>
+                    <p>استودیو طراحی و توسعه محصولات دیجیتال با تمرکز بر طراحی اختصاصی، توسعه حرفه‌ای و رشد دیجیتال.</p>
+                </div>
+                <nav class="codeaction-footer__nav" aria-label="دسترسی سریع">
+                    <h3>دسترسی سریع</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="portfolio.html">پروژه‌ها</a></li>
+                        <li><a href="index.html#process-heading">فرآیند همکاری</a></li>
+                        <li><a href="index.html#faq">سؤالات متداول</a></li>
+                    </ul>
+                </nav>
+                <nav class="codeaction-footer__nav" aria-label="خدمات CodeAction">
+                    <h3>خدمات</h3>
+                    <ul>
+                        <li><a href="index.html#service-custom-title">طراحی سایت اختصاصی</a></li>
+                        <li><a href="index.html#service-growth-title">سئو و رشد دیجیتال</a></li>
+                    </ul>
+                </nav>
+                <div class="codeaction-footer__contact">
+                    <h3>در ارتباط باشیم</h3>
+                    <p>برای شروع یک پروژه جدید یا گفتگو درباره ایده‌تان، با ما در ارتباط باشید.</p>
+                    <div class="codeaction-footer__socials" aria-label="شبکه‌های اجتماعی CodeAction">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام CodeAction">Instagram</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="لینکدین CodeAction">LinkedIn</a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب CodeAction">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="codeaction-footer__divider" aria-hidden="true"></div>
+            <div class="codeaction-footer__bottom">
+                <p>© ۱۴۰۵ CodeAction — تمامی حقوق محفوظ است.</p>
+                <span>طراحی و توسعه با CodeAction</span>
+                <button type="button" class="codeaction-footer__top" data-back-to-top aria-label="بازگشت به بالای صفحه">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 8v9"></path></svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/project-request.js"></script>
+</body>
+</html>

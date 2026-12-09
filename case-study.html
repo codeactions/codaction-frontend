@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مطالعه موردی فروشگاه آنلاین مدرن CodeAction؛ طراحی و توسعه یک تجربه خرید حرفه‌ای با تمرکز بر سرعت، سادگی و تبدیل کاربران.">
+    <meta name="theme-color" content="#F7F8FF">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="مطالعه موردی فروشگاه آنلاین مدرن | CodeAction">
+    <meta property="og:description" content="طراحی و توسعه یک فروشگاه آنلاین مدرن با تمرکز بر تجربه کاربری، عملکرد و افزایش نرخ تبدیل.">
+    <meta property="og:image" content="src/img/hero.png">
+    <link rel="canonical" href="case-study.html">
+    <link rel="stylesheet" href="src/output.css">
+    <title>مطالعه موردی فروشگاه آنلاین مدرن | CodeAction</title>
+</head>
+<body class="case-study-page antialiased">
+    <header data-header class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out">
+        <div class="mobile-header-row mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:h-[82px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8 xl:px-10">
+            <button type="button" class="mobile-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors duration-200 ease-out hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24] lg:hidden" aria-label="باز کردن منو" aria-expanded="false" aria-controls="case-study-mobile-menu" data-mobile-toggle>
+                <span class="sr-only">باز کردن منو</span>
+                <span class="relative block h-[18px] w-[22px]" aria-hidden="true">
+                    <span class="menu-line absolute right-0 h-[2px] w-full rounded-full bg-current transition-all duration-250 ease-out"></span>
+                    <span class="menu-line absolute right-0 top-[8px] h-[2px] w-full rounded-full bg-current transition-all duration-250 ease-out"></span>
+                    <span class="menu-line absolute right-0 top-[16px] h-[2px] w-full rounded-full bg-current transition-all duration-250 ease-out"></span>
+                </span>
+            </button>
+            <a href="index.html" aria-label="بازگشت به خانه"><img src="src/img/logo2.png" alt="CodeAction" class="brand-wordmark h-4 w-auto object-contain sm:h-[18px]"></a>
+            <nav class="hidden items-center gap-8 lg:flex" aria-label="منو اصلی">
+                <a href="index.html" class="header-link nav-link">خانه</a>
+                <a href="portfolio.html" class="header-link nav-link active" aria-current="page">پروژه‌ها</a>
+                <a href="#" class="header-link nav-link">درباره ما</a>
+                <a href="articles.html" class="header-link nav-link">مقالات</a>
+            </nav>
+            <div class="hidden items-center justify-self-end gap-3 lg:flex">
+                <a href="login.html" class="auth-link">ورود</a>
+                <a href="register.html" class="auth-register">ثبت‌نام</a>
+                <a href="index.html#contact" class="project-cta group"><span>شروع یک پروژه</span><span aria-hidden="true" class="project-arrow">←</span></a>
+            </div>
+        </div>
+    </header>
+
+    <div id="case-study-mobile-menu" class="mobile-menu" aria-hidden="true" data-mobile-menu>
+        <div class="mobile-menu-panel">
+            <div class="flex items-center justify-between border-b border-white/10 px-5 pb-4 pt-5">
+                <a href="index.html"><img src="src/img/logo2.png" alt="CodeAction" class="mobile-brand-wordmark h-4 w-auto object-contain"></a>
+                <button type="button" class="close-menu-button inline-flex h-11 w-11 items-center justify-center text-white/80" aria-label="بستن منو" data-mobile-close>
+                    <span aria-hidden="true" class="relative block h-5 w-5">
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 rotate-45 rounded-full bg-current"></span>
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 -rotate-45 rounded-full bg-current"></span>
+                    </span>
+                </button>
+            </div>
+            <nav class="px-6 pb-5 pt-12" aria-label="منو موبایل">
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="mobile-nav-link" data-mobile-link>خانه</a></li>
+                    <li><a href="portfolio.html" class="mobile-nav-link active" data-mobile-link aria-current="page">پروژه‌ها</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-mobile-link>درباره ما</a></li>
+                    <li><a href="articles.html" class="mobile-nav-link" data-mobile-link>مقالات</a></li>
+                </ul>
+            </nav>
+            <div class="mt-auto px-6 pb-8 pt-4">
+                <a href="index.html#contact" class="mobile-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-3 text-[14px] font-medium text-white" data-mobile-link>
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true">←</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="case-study-main">
+        <section class="case-study-hero" aria-labelledby="case-study-title">
+            <div class="case-study-shell">
+                <p class="case-study-kicker">PROJECT / CASE STUDY</p>
+                <div class="case-study-hero__content">
+                    <div class="case-study-hero__copy">
+                        <h1 id="case-study-title">فروشگاه آنلاین مدرن</h1>
+                        <p>یک تجربه خرید دیجیتال برای برندهایی که می‌خواهند فروش و اعتماد را با هم بالا ببرند؛ طراحی دقیق، اجرای سریع و مسیر تصمیم‌گیری ساده‌تر برای مشتری.</p>
+                    </div>
+                    <div class="case-study-meta" aria-label="اطلاعات پروژه">
+                        <div>
+                            <span>نوع پروژه</span>
+                            <strong>فروشگاه آنلاین</strong>
+                        </div>
+                        <div>
+                            <span>خدمات</span>
+                            <strong>طراحی و توسعه</strong>
+                        </div>
+                        <div>
+                            <span>سال</span>
+                            <strong>۱۴۰۵</strong>
+                        </div>
+                        <div>
+                            <span>مدت پروژه</span>
+                            <strong>۶ هفته</strong>
+                        </div>
+                        <div>
+                            <span>تکنولوژی‌ها</span>
+                            <strong>HTML / CSS / JS / PHP</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <figure class="case-study-featured" aria-label="تصویر اصلی پروژه فروشگاه آنلاین مدرن">
+            <img src="src/img/hero.png" alt="تصویر اصلی فروشگاه آنلاین مدرن با تمرکز بر تجربه خرید و سبد محصولات" loading="eager" decoding="async" width="1600" height="980">
+        </figure>
+
+        <section class="case-study-shell case-study-section" aria-labelledby="overview-title">
+            <div class="case-study-split">
+                <div class="case-study-section-label">
+                    <p class="case-study-kicker case-study-kicker--dark">درباره پروژه</p>
+                </div>
+                <div class="case-study-copy">
+                    <h2 id="overview-title">یک فروشگاه آنلاین که مفهوم «فروش آرام و قابل اعتماد» را رسیده‌به‌ریشه تجربه کاربر منتقل می‌کند.</h2>
+                    <p>در این پروژه، هدف اصلی ایجاد یک تجربه خرید شفاف و مطمئن بود؛ جایی که کاربر در چند ثانیه بتواند ارزش محصول، جزئیات فنی و مسیر اقدام را درک کند و بدون سردرگمی به خرید برسد. طراحی کلی با تمرکز بر ساختار بصری ساده، تعامل نرم و ظاهر لوکس ساخته شد تا رویه خرید احساس حرفه‌ای و بدون اصطکاک داشته باشد.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section case-study-section--challenge" aria-labelledby="challenge-title">
+            <div class="case-study-split case-study-split--tight">
+                <div class="case-study-section-label">
+                    <p class="case-study-kicker case-study-kicker--dark">چالش پروژه</p>
+                </div>
+                <div class="case-study-copy">
+                    <h2 id="challenge-title">بخش اصلی مشکل، نبود سازوکار واضح برای هدایت کاربر از نگاه به محصول تا تصمیم خرید بود.</h2>
+                    <p>محصولات به‌صورت مناسب در سایت نمایش داده می‌شدند، اما ساختار کلی تجربه، به اندازه کافی مسیر تصمیم‌گیری را ساده نمی‌کرد. کاربر باید در صفحه محصول، اطلاعات اصلی، ارزش پیشنهادی و احساس اعتماد را به‌صورت هم‌زمان دریافت می‌کرد. نبود یک نظم بصری و رفتاری مشخص باعث می‌شد اطلاعات اضافی، تمرکز را از تصمیم اصلی دور کنند.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section case-study-section--strategy" aria-labelledby="solution-title">
+            <div class="case-study-section-header">
+                <div>
+                    <p class="case-study-kicker case-study-kicker--dark">راهکار / رویکرد ما</p>
+                    <h2 id="solution-title">ساخت یک مسیر خرید روان، بدون شلوغی و با تمرکز بر تصمیم نهایی.</h2>
+                </div>
+            </div>
+            <div class="case-study-strategy">
+                <div class="case-study-strategy__content">
+                    <p>رویکرد طراحی بر پایه سه اصل شکل گرفت: ساختار بلندمدت محصول، خوانایی سریع و اعتمادسازی. ما با بازسازی سلسله‌مراتب اطلاعات، تمرکز روی بخش‌های مهم مثل عنوان محصول، مزیت اصلی، جزئیات فنی و CTA، مدل نمایش تصاویر را ساده‌تر و حرفه‌ای‌تر ساختیم. همچنین برای کاهش اصطکاک خرید، مسیر اصلی از سبد خرید و انتخاب‌ها تا سفارش‌گذاری با وضوح بیشتری تعریف شد.</p>
+                    <ul>
+                        <li>بازطراحی سلسله‌مراتب اطلاعات برای افزایش درک سریع کاربر</li>
+                        <li>تمرکز بر CTAهای حرفه‌ای و قابل‌فهم در نقاط تصمیم‌گیری</li>
+                        <li>کاهش اطلاعات غیرضروری و افزایش خوانایی صفحه محصول</li>
+                    </ul>
+                </div>
+                <div class="case-study-strategy__media">
+                    <img src="src/img/hero-architecture.svg" alt="نمایش ساختار حرفه‌ای و مدرن صفحه فروشگاه" loading="lazy" decoding="async" width="1200" height="760">
+                </div>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section" aria-labelledby="ux-title">
+            <div class="case-study-ux">
+                <div class="case-study-ux__intro">
+                    <p class="case-study-kicker case-study-kicker--dark">طراحی تجربه کاربری</p>
+                    <h2 id="ux-title">تجربه‌ای که ارزش محصول را به‌سرعت نشان می‌دهد.</h2>
+                </div>
+                <ul class="case-study-ux__list">
+                    <li>
+                        <strong>ساختار تجربه</strong>
+                        <span>ترتیب محتوا و مسیر خرید به‌صورت منطقی و کوتاه تنظیم شد تا کاربر در کمترین زمان به تصمیم برسد.</span>
+                    </li>
+                    <li>
+                        <strong>سلسله‌مراتب بصری</strong>
+                        <span>عنوان محصول، مزیت اصلی، تصاویر و اقدام نهایی در یک نظم هماهنگ قرار گرفتند.</span>
+                    </li>
+                    <li>
+                        <strong>طراحی پاسخ‌گو</strong>
+                        <span>از دستگاه‌های مختلف، تجربه خرید همواره یک‌دست و بدون شکست در عملکرد حفظ شد.</span>
+                    </li>
+                    <li>
+                        <strong>سادگی در تعاملات</strong>
+                        <span>مدل‌های انتخاب و CTAها ساده، واضح و قابل لمس بودند تا احساس برند را حرفه‌ای‌تر کنند.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section" aria-labelledby="development-title">
+            <div class="case-study-development">
+                <div class="case-study-development__intro">
+                    <p class="case-study-kicker case-study-kicker--dark">توسعه اختصاصی</p>
+                    <h2 id="development-title">ساختار فنی متناسب با نیاز سرعت، کیفیت و توسعه‌پذیری.</h2>
+                </div>
+                <div class="case-study-development__grid">
+                    <div>
+                        <h3>Architecture</h3>
+                        <p>ساختار صفحه با تمرکز بر خوانایی سریع و دسترسی آسان برای کاربران، بدون ریزکاری‌های غیرضروری طراحی شد.</p>
+                    </div>
+                    <div>
+                        <h3>Performance</h3>
+                        <p>بهینه‌سازی تصویر، کاهش بارهای غیرضروری و کنترل ساختار برای تجربه سبک‌تر و سریع‌تر انجام شد.</p>
+                    </div>
+                    <div>
+                        <h3>Responsive Development</h3>
+                        <p>تمامی بخش‌ها برای رزولوشن‌های مختلف به‌صورت یک‌دست و بدون قطعی در نمایش بهینه شدند.</p>
+                    </div>
+                    <div>
+                        <h3>SEO & Structure</h3>
+                        <p>پیام و ساختار محتوایی به‌صورت دقیق برای درک بهتر موتورهای جستجو و هم‌زمان برای کاربران تنظیم شد.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section" aria-labelledby="stack-title">
+            <div class="case-study-stack">
+                <p class="case-study-kicker case-study-kicker--dark">Technology Stack</p>
+                <h2 id="stack-title">ابزارهایی که نتیجه نهایی را ممکن ساختند.</h2>
+                <ul class="case-study-stack__list" aria-label="تکنولوژی‌های پروژه">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>PHP</li>
+                    <li>Tailwind</li>
+                    <li>MySQL</li>
+                    <li>Responsive Design</li>
+                    <li>UX Research</li>
+                    <li>SEO</li>
+                    <li>Accessibility</li>
+                    <li>Design System</li>
+                    <li>Performance Optimization</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section" aria-labelledby="feature-title">
+            <div class="case-study-feature">
+                <div class="case-study-feature__copy">
+                    <p class="case-study-kicker case-study-kicker--dark">Feature Showcase</p>
+                    <h2 id="feature-title">مشخص‌ترین مزیت پروژه: تبدیل تجربه دیدن به تجربه تصمیم‌گیری.</h2>
+                    <p>در صفحه محصول، تمرکز اصلی روی سه بخش حیاتی بود: ارزش پیشنهادی، ساختار اعتماد و اقدام نهایی. با هم‌راستایی این سه بخش، مسیر خرید کوتاه‌تر، قابل‌درک‌تر و حرفه‌ای‌تر شد. این تحول باعث شد کاربر نه‌تنها محصول را بهتر درک کند، بلکه با اطمینان بیشتری اقدام به خرید کند.</p>
+                </div>
+                <div class="case-study-feature__visual">
+                    <img src="src/img/hero-architecture.svg" alt="نمایش یکپارچه بخش‌های اصلی فروشگاه و مسیر تصمیم‌گیری" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-section case-study-gallery-section" aria-labelledby="gallery-title">
+            <div class="case-study-gallery-header">
+                <p class="case-study-kicker case-study-kicker--dark">Project Gallery</p>
+                <h2 id="gallery-title">نمایش حرف‌های اصلی پروژه در ترکیب‌های متفاوت.</h2>
+            </div>
+            <div class="case-study-gallery">
+                <figure class="case-study-gallery__item case-study-gallery__item--large">
+                    <img src="src/img/hero.png" alt="نمایش بخش اصلی فروشگاه آنلاین در حالت صفحه اصلی" loading="lazy" decoding="async" width="1600" height="980">
+                </figure>
+                <figure class="case-study-gallery__item case-study-gallery__item--small">
+                    <img src="src/img/hero-architecture.svg" alt="نمایش ساختار ارگونومیک و مدرن طراحی فروشگاه" loading="lazy" decoding="async" width="1200" height="760">
+                </figure>
+                <figure class="case-study-gallery__item case-study-gallery__item--small">
+                    <img src="src/img/logo.jpg" alt="نمایش هویت تصویری و برندینگ پروژه" loading="lazy" decoding="async" width="1200" height="760">
+                </figure>
+            </div>
+        </section>
+
+        <figure class="case-study-final" aria-label="تصویر نهایی پروژه">
+            <img src="src/img/hero.png" alt="تصویر نهایی و حرفه‌ای از فروشگاه آنلاین مدرن" loading="lazy" decoding="async" width="1600" height="980">
+        </figure>
+
+        <section class="case-study-shell case-study-section" aria-labelledby="result-title">
+            <div class="case-study-result">
+                <div class="case-study-result__copy">
+                    <p class="case-study-kicker case-study-kicker--dark">نتیجه پروژه</p>
+                    <h2 id="result-title">یک فروشگاه آنلاین که هم از نظر تجربه و هم از نظر سازمان‌دهی اطلاعات، حرفه‌ای‌تر به نظر می‌رسد.</h2>
+                </div>
+                <p>این پروژه نشان داد که یک تجربه دیجیتال خوب فقط به ظاهر زیبا وابسته نیست. موفقیت در فروش و افزایش اعتماد با نظم اطلاعات، وضوح، اجرای دقیق و تعامل نرم به‌وجود می‌آید. نتیجه، ساخت یک تجربه کاربری استاندارد و مدرن بود که با هویت برند هم‌راستا بود و به مسیر حرکت کاربر در صفحه کمک می‌کرد.</p>
+            </div>
+        </section>
+
+        <section class="case-study-shell case-study-cta-wrap" aria-labelledby="next-project-title">
+            <div class="case-study-cta">
+                <div>
+                    <p class="case-study-kicker">NEXT PROJECT</p>
+                    <h2 id="next-project-title">یک پروژه مشابه دارید؟</h2>
+                </div>
+                <a href="index.html#contact" class="case-study-cta__button">
+                    <span>بیایید روی پروژه بعدی شما کار کنیم</span>
+                    <span aria-hidden="true">←</span>
+                </a>
+            </div>
+        </section>
+
+        <nav class="case-study-shell case-study-nav" aria-label="ناوبری پروژه‌ها">
+            <a href="portfolio.html" class="case-study-nav__item">
+                <span>پروژه قبلی</span>
+                <strong>نمونه‌کارها</strong>
+            </a>
+            <a href="index.html#contact" class="case-study-nav__item case-study-nav__item--primary">
+                <span>پروژه بعدی</span>
+                <strong>شروع یک پروژه</strong>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="codeaction-footer" dir="rtl" aria-labelledby="codeaction-footer-title">
+        <div class="codeaction-footer__ambient" aria-hidden="true"></div>
+        <div class="codeaction-footer__signature" aria-hidden="true">CODEACTION</div>
+        <div class="codeaction-footer__container">
+            <section class="codeaction-footer__cta" aria-labelledby="codeaction-footer-title">
+                <div class="codeaction-footer__cta-copy">
+                    <span class="codeaction-footer__eyebrow"><span></span> شروع یک همکاری تازه</span>
+                    <h2 id="codeaction-footer-title">آماده‌اید ایده‌تان را به یک محصول دیجیتال واقعی تبدیل کنید؟</h2>
+                    <p>از طراحی یک وب‌سایت اختصاصی تا ساخت مسیر رشد دیجیتال، CodeAction کنار شماست تا ایده‌تان را به یک تجربه دیجیتال حرفه‌ای و نتیجه‌محور تبدیل کند.</p>
+                </div>
+                <a class="codeaction-footer__cta-button" href="index.html#contact"><span>شروع یک پروژه</span><span aria-hidden="true">←</span></a>
+            </section>
+            <div class="codeaction-footer__divider" aria-hidden="true"></div>
+            <div class="codeaction-footer__main">
+                <div class="codeaction-footer__brand">
+                    <a href="index.html" class="codeaction-footer__logo-link" aria-label="CodeAction، بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="لوگوی CodeAction" class="codeaction-footer__logo" loading="lazy"></a>
+                    <p>استودیو طراحی و توسعه محصولات دیجیتال با تمرکز بر طراحی اختصاصی، توسعه حرفه‌ای و رشد دیجیتال.</p>
+                </div>
+                <nav class="codeaction-footer__nav" aria-label="دسترسی سریع">
+                    <h3>دسترسی سریع</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="portfolio.html">پروژه‌ها</a></li>
+                        <li><a href="index.html#process-heading">فرآیند همکاری</a></li>
+                        <li><a href="index.html#faq">سؤالات متداول</a></li>
+                    </ul>
+                </nav>
+                <nav class="codeaction-footer__nav" aria-label="خدمات CodeAction">
+                    <h3>خدمات</h3>
+                    <ul>
+                        <li><a href="index.html#service-custom-title">طراحی سایت اختصاصی</a></li>
+                        <li><a href="index.html#service-growth-title">سئو و رشد دیجیتال</a></li>
+                    </ul>
+                </nav>
+                <div class="codeaction-footer__contact">
+                    <h3>در ارتباط باشیم</h3>
+                    <p>برای شروع یک پروژه جدید یا گفتگو درباره ایده‌تان، با ما در ارتباط باشید.</p>
+                    <div class="codeaction-footer__socials" aria-label="شبکه‌های اجتماعی CodeAction">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام CodeAction">Instagram</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="لینکدین CodeAction">LinkedIn</a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب CodeAction">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="codeaction-footer__divider" aria-hidden="true"></div>
+            <div class="codeaction-footer__bottom">
+                <p>© ۱۴۰۵ CodeAction — تمامی حقوق محفوظ است.</p>
+                <span>طراحی و توسعه با CodeAction</span>
+                <button type="button" class="codeaction-footer__top" data-back-to-top aria-label="بازگشت به بالای صفحه">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m5 14 7-7 7 7M12 8v9"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/index.js"></script>
+</body>
+</html>

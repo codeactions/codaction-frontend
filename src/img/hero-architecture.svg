@@ -1,0 +1,42 @@
+<svg width="1600" height="1100" viewBox="0 0 1600 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1600" y2="1100" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#F8F9FF"/>
+    <stop offset="0.48" stop-color="#E9EEFF"/>
+    <stop offset="1" stop-color="#DCDFFF"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="500" y1="50" x2="1240" y2="920" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FFFFFF" stop-opacity="0.78"/>
+    <stop offset="0.52" stop-color="#637EE2" stop-opacity="0.2"/>
+    <stop offset="1" stop-color="#443DBF" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="violet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1110 560) rotate(130) scale(560 450)">
+    <stop stop-color="#5865D5" stop-opacity="0.4"/>
+    <stop offset="1" stop-color="#5865D5" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="blue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(730 235) rotate(140) scale(430 350)">
+    <stop stop-color="#637EE2" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#637EE2" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="skewY(-18)">
+    <path d="M52 0H0V52" stroke="#443DBF" stroke-opacity="0.1"/>
+  </pattern>
+  <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="28"/>
+  </filter>
+</defs>
+<rect width="1600" height="1100" fill="url(#base)"/>
+<rect width="1600" height="1100" fill="url(#grid)" opacity="0.62"/>
+<ellipse cx="1120" cy="570" rx="540" ry="420" fill="url(#violet)" filter="url(#blur)"/>
+<ellipse cx="710" cy="230" rx="420" ry="330" fill="url(#blue)" filter="url(#blur)"/>
+<path d="M490 0L1370 0L1030 1100H120L490 0Z" fill="url(#beam)" opacity="0.42"/>
+<path d="M1090 80L1540 310L1325 890L865 670L1090 80Z" stroke="#443DBF" stroke-opacity="0.15" stroke-width="2"/>
+<path d="M1170 156L1462 320L1288 776L978 628L1170 156Z" stroke="#637EE2" stroke-opacity="0.2"/>
+<path d="M1100 282L1366 428L1247 700L980 572L1100 282Z" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-opacity="0.42"/>
+<path d="M780 190L1070 330L930 674L638 532L780 190Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.38"/>
+<path d="M760 190L1070 330M638 532L930 674M780 190L638 532M1070 330L930 674" stroke="#637EE2" stroke-opacity="0.25"/>
+<path d="M1190 120L1450 250M1142 216L1402 346M1092 314L1352 444M1044 412L1304 542M995 510L1255 640" stroke="#443DBF" stroke-opacity="0.12"/>
+<circle cx="1100" cy="282" r="7" fill="#443DBF" fill-opacity="0.4"/>
+<circle cx="930" cy="674" r="6" fill="#637EE2" fill-opacity="0.46"/>
+<circle cx="638" cy="532" r="5" fill="#443DBF" fill-opacity="0.3"/>
+</svg>

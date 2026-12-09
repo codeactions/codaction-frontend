@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تأیید کد | CodeAction. کد ۵ رقمی ارسال‌شده به شماره همراه شما را وارد کنید.">
+    <meta name="theme-color" content="#050B16">
+    <link rel="stylesheet" href="src/output.css">
+    <title>تأیید کد | CodeAction</title>
+</head>
+<body class="verification-page antialiased">
+    <header data-header class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out">
+        <div class="mobile-header-row mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:h-[82px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8 xl:px-10">
+            <button type="button" class="mobile-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors duration-200 ease-out hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24] lg:hidden" aria-label="باز کردن منو" aria-expanded="false" aria-controls="verification-mobile-menu" data-mobile-toggle>
+                <span class="sr-only">باز کردن منو</span>
+                <span class="relative block h-[18px] w-[22px]" aria-hidden="true">
+                    <span class="menu-line absolute right-0 h-[2px] w-full rounded-full bg-current"></span>
+                    <span class="menu-line absolute right-0 top-[8px] h-[2px] w-full rounded-full bg-current"></span>
+                    <span class="menu-line absolute right-0 top-[16px] h-[2px] w-full rounded-full bg-current"></span>
+                </span>
+            </button>
+
+            <a href="index.html" aria-label="بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="CodeAction" class="brand-wordmark h-4 w-auto object-contain sm:h-[18px]"></a>
+
+            <nav class="hidden items-center gap-8 lg:flex" aria-label="منو اصلی">
+                <a href="index.html" class="header-link nav-link">خانه</a>
+                <a href="portfolio.html" class="header-link nav-link">پروژه‌ها</a>
+                <a href="#" class="header-link nav-link">درباره ما</a>
+                <a href="articles.html" class="header-link nav-link">مقالات</a>
+            </nav>
+
+            <div class="hidden items-center justify-self-end gap-3 lg:flex">
+                <a href="login.html" class="auth-link">ورود</a>
+                <a href="register.html" class="auth-register">ثبت‌نام</a>
+                <a href="project-request.html" class="project-cta group">
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true" class="project-arrow">←</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div id="verification-mobile-menu" class="mobile-menu" aria-hidden="true" data-mobile-menu>
+        <div class="mobile-menu-panel">
+            <div class="flex items-center justify-between border-b border-white/10 px-5 pb-4 pt-5">
+                <a href="index.html"><img src="src/img/logo2.png" alt="CodeAction" class="mobile-brand-wordmark h-4 w-auto object-contain"></a>
+                <button type="button" class="close-menu-button inline-flex h-11 w-11 items-center justify-center text-white/80 transition-colors duration-200 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" aria-label="بستن منو" data-mobile-close>
+                    <span aria-hidden="true" class="relative block h-5 w-5">
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 rotate-45 rounded-full bg-current"></span>
+                        <span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 -rotate-45 rounded-full bg-current"></span>
+                    </span>
+                </button>
+            </div>
+
+            <nav class="px-6 pb-5 pt-12" aria-label="منوی موبایل">
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="mobile-nav-link" data-mobile-link>خانه</a></li>
+                    <li><a href="portfolio.html" class="mobile-nav-link" data-mobile-link>پروژه‌ها</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-mobile-link>درباره ما</a></li>
+                    <li><a href="articles.html" class="mobile-nav-link" data-mobile-link>مقالات</a></li>
+                </ul>
+            </nav>
+
+            <div class="px-6 pb-3">
+                <div class="flex items-center gap-3">
+                    <a href="login.html" class="mobile-auth-link" data-mobile-link>ورود</a>
+                    <a href="register.html" class="mobile-auth-register" data-mobile-link>ثبت‌نام</a>
+                </div>
+            </div>
+
+            <div class="mt-auto px-6 pb-8 pt-4">
+                <a href="project-request.html" class="mobile-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5146E5] to-[#6C63FF] px-5 py-3 text-[14px] font-medium text-white transition-all duration-250 ease-out hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" data-mobile-link>
+                    <span>شروع یک پروژه</span>
+                    <span aria-hidden="true" class="text-base transition-transform duration-200 ease-out">←</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="verification-main">
+        <section class="verification-shell" aria-labelledby="verification-title">
+            <div class="verification-visual" aria-hidden="true">
+                <div class="verification-visual__glow verification-visual__glow--primary"></div>
+                <div class="verification-visual__glow verification-visual__glow--secondary"></div>
+                <div class="verification-visual__orbital">
+                    <span class="verification-visual__ring verification-visual__ring--outer"></span>
+                    <span class="verification-visual__ring verification-visual__ring--middle"></span>
+                    <span class="verification-visual__ring verification-visual__ring--inner"></span>
+                    <span class="verification-visual__core"></span>
+                    <span class="verification-visual__node verification-visual__node--one"></span>
+                    <span class="verification-visual__node verification-visual__node--two"></span>
+                    <span class="verification-visual__node verification-visual__node--three"></span>
+                    <span class="verification-visual__node verification-visual__node--four"></span>
+                    <span class="verification-visual__node verification-visual__node--five"></span>
+                    <span class="verification-visual__line verification-visual__line--one"></span>
+                    <span class="verification-visual__line verification-visual__line--two"></span>
+                    <span class="verification-visual__line verification-visual__line--three"></span>
+                    <span class="verification-visual__line verification-visual__line--four"></span>
+                    <span class="verification-visual__line verification-visual__line--five"></span>
+                </div>
+                <div class="verification-visual__caption">
+                    <span>Verification</span>
+                    <strong>Secure digital flow</strong>
+                </div>
+            </div>
+
+            <div class="verification-panel">
+                <span class="verification-badge">CodeAction</span>
+                <h1 id="verification-title">کد تأیید را وارد کنید</h1>
+                <p class="verification-description">کد ۵ رقمی ارسال‌شده به شماره تماس شما را وارد کنید.</p>
+
+                <div class="verification-phone" aria-live="polite">
+                    <span class="verification-phone__label">کد به شماره</span>
+                    <strong id="masked-phone">۰۹۱۲ *** ۴۵۶۷</strong>
+                    <span class="verification-phone__meta">ارسال شد.</span>
+                </div>
+
+                <a href="register.html" class="verification-change">ویرایش شماره</a>
+
+                <form id="verification-form" class="verification-form" novalidate>
+                    <div class="verification-code" dir="ltr" role="group" aria-label="کد تأیید">
+                        <input class="verification-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="رقم اول کد تأیید" autocomplete="one-time-code">
+                        <input class="verification-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="رقم دوم کد تأیید" autocomplete="one-time-code">
+                        <input class="verification-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="رقم سوم کد تأیید" autocomplete="one-time-code">
+                        <input class="verification-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="رقم چهارم کد تأیید" autocomplete="one-time-code">
+                        <input class="verification-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="رقم پنجم کد تأیید" autocomplete="one-time-code">
+                    </div>
+
+                    <p id="verification-error" class="verification-error" aria-live="polite"></p>
+
+                    <button type="submit" id="verification-submit" class="verification-submit" disabled>
+                        تأیید کد
+                    </button>
+
+                    <div class="verification-actions">
+                        <button type="button" id="verification-resend" class="verification-resend" aria-live="polite">
+                            ارسال مجدد کد
+                        </button>
+                        <span id="verification-timer" class="verification-timer">ارسال مجدد کد تا 00:45</span>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const phoneValue = (() => {
+            try {
+                const raw = JSON.parse(localStorage.getItem('codeactionRegister') || '{}');
+                const digits = String(raw.phone || '').replace(/\D/g, '');
+                if (digits.length >= 10) {
+                    return digits.slice(0, 4) + ' *** ' + digits.slice(-4);
+                }
+            } catch (error) {
+                return '';
+            }
+            return '';
+        })();
+
+        const maskedPhone = document.getElementById('masked-phone');
+        if (maskedPhone) {
+            maskedPhone.textContent = phoneValue || 'شماره ثبت‌شده شما';
+        }
+
+        const inputs = Array.from(document.querySelectorAll('.verification-input'));
+        const form = document.getElementById('verification-form');
+        const submitButton = document.getElementById('verification-submit');
+        const resendButton = document.getElementById('verification-resend');
+        const timerText = document.getElementById('verification-timer');
+        const errorBox = document.getElementById('verification-error');
+
+        const persianDigits = { '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9' };
+
+        const normalizeDigit = (value) => {
+            const incoming = String(value ?? '').trim();
+            const normalized = incoming.replace(/[۰-۹]/g, (char) => persianDigits[char] || char);
+            return normalized.replace(/\D/g, '').slice(0, 1);
+        };
+
+        const setError = (message) => {
+            if (!errorBox) return;
+            errorBox.textContent = message;
+            errorBox.classList.toggle('is-visible', Boolean(message));
+        };
+
+        const updateSubmitState = () => {
+            const value = inputs.map((input) => input.value).join('');
+            const complete = value.length === 5;
+            submitButton.disabled = !complete;
+            submitButton.classList.toggle('is-ready', complete);
+            if (complete) setError('');
+        };
+
+        const focusInput = (index) => {
+            if (inputs[index]) {
+                inputs[index].focus();
+                inputs[index].select();
+            }
+        };
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (event) => {
+                const digit = normalizeDigit(event.target.value);
+                event.target.value = digit;
+                setError('');
+
+                if (digit && index < inputs.length - 1) {
+                    focusInput(index + 1);
+                }
+
+                updateSubmitState();
+            });
+
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Backspace' && !input.value && index > 0) {
+                    const previous = inputs[index - 1];
+                    previous.value = '';
+                    previous.focus();
+                    updateSubmitState();
+                    return;
+                }
+
+                if (event.key === 'ArrowLeft' && index > 0) {
+                    event.preventDefault();
+                    focusInput(index - 1);
+                }
+
+                if (event.key === 'ArrowRight' && index < inputs.length - 1) {
+                    event.preventDefault();
+                    focusInput(index + 1);
+                }
+            });
+
+            input.addEventListener('paste', (event) => {
+                event.preventDefault();
+                const paste = normalizeDigit(event.clipboardData.getData('text'));
+                const digits = paste.replace(/\D/g, '');
+                if (!digits) return;
+
+                const sequence = digits.slice(0, 5).split('');
+                sequence.forEach((char, position) => {
+                    if (inputs[position]) inputs[position].value = char;
+                });
+
+                const nextCursor = Math.min(sequence.length, inputs.length - 1);
+                focusInput(nextCursor);
+                updateSubmitState();
+            });
+        });
+
+        let resendTimeLeft = 45;
+        const updateTimer = () => {
+            const minutes = String(Math.floor(resendTimeLeft / 60)).padStart(2, '0');
+            const seconds = String(resendTimeLeft % 60).padStart(2, '0');
+            if (timerText) {
+                timerText.textContent = `ارسال مجدد کد تا ${minutes}:${seconds}`;
+            }
+
+            if (resendTimeLeft <= 0) {
+                if (resendButton) {
+                    resendButton.disabled = false;
+                    resendButton.textContent = 'ارسال مجدد کد';
+                }
+                if (timerText) {
+                    timerText.textContent = 'همین حالا می‌توانید مجدداً کد ارسال کنید.';
+                }
+                return;
+            }
+
+            resendTimeLeft -= 1;
+            window.setTimeout(updateTimer, 1000);
+        };
+
+        if (resendButton) {
+            resendButton.disabled = true;
+            resendButton.textContent = 'ارسال مجدد کد';
+            updateTimer();
+
+            resendButton.addEventListener('click', () => {
+                if (resendButton.disabled) return;
+                resendButton.disabled = true;
+                resendButton.textContent = 'در حال ارسال...';
+                setError('');
+
+                window.setTimeout(() => {
+                    resendButton.textContent = 'ارسال مجدد کد';
+                    resendTimeLeft = 45;
+                    updateTimer();
+                    setError('کد جدید ارسال شد.');
+                    setError('');
+                    inputs.forEach((input) => { input.value = ''; });
+                    focusInput(0);
+                    updateSubmitState();
+                }, 700);
+            });
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const code = inputs.map((input) => input.value).join('');
+
+            if (code.length !== 5) {
+                setError('کد واردشده صحیح نیست.');
+                focusInput(0);
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'در حال بررسی...';
+            setError('');
+
+            window.setTimeout(() => {
+                window.location.href = 'create-password.html';
+            }, 900);
+        });
+
+        window.addEventListener('load', () => {
+            focusInput(0);
+            updateSubmitState();
+        });
+    </script>
+</body>
+</html>
