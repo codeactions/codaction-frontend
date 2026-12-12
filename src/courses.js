@@ -145,17 +145,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const levelClass = course.level === "مبتدی" ? "bg-emerald-50 text-emerald-700" : course.level === "متوسط" ? "bg-blue-50 text-blue-700" : "bg-violet-50 text-violet-700";
         return `
             <article class="course-card group overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-white shadow-[0_14px_45px_rgba(15,23,42,.055)] transition duration-300 hover:-translate-y-1.5 hover:border-[#A78BFA]/60 hover:shadow-[0_22px_55px_rgba(79,70,229,.13)]" data-course-id="${course.id}">
-                <a href="#" class="relative block aspect-[16/9] overflow-hidden bg-[#080B24]" aria-label="مشاهده دوره ${course.title}">
+                <a href="course-detail.html?course=${course.id}" class="relative block aspect-[16/9] overflow-hidden bg-[#080B24]" aria-label="مشاهده دوره ${course.title}">
                     <img src="${course.image}" alt="پیش‌نمایش دوره ${course.title}" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-[1.045]">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#080B24]/55 via-transparent to-transparent"></div>
                     <span class="absolute right-3 top-3 rounded-full ${course.free ? "bg-emerald-400 text-emerald-950" : "bg-white/95 text-[#080B24]"} px-3 py-1.5 text-[11px] font-bold">${course.free ? "رایگان" : "نمونه دوره"}</span>
                 </a>
                 <div class="p-5">
                     <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-[#4F46E5]">${course.categoryLabel}</span><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${levelClass}">${course.level}</span></div>
-                    <h3 class="mt-3 min-h-[3.4rem] font-[Morabba] text-xl font-bold leading-[1.35] text-[#0B1026]"><a href="#" class="transition hover:text-[#4F46E5]">${course.title}</a></h3>
+                    <h3 class="mt-3 min-h-[3.4rem] font-[Morabba] text-xl font-bold leading-[1.35] text-[#0B1026]"><a href="course-detail.html?course=${course.id}" class="transition hover:text-[#4F46E5]">${course.title}</a></h3>
                     <p class="mt-2 text-xs text-slate-500">مدرس: ${course.instructor}</p>
                     <div class="mt-4 flex items-center gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500"><span>${course.duration}</span><span class="h-1 w-1 rounded-full bg-slate-300"></span><span>${faNumber.format(course.lessons)} درس</span><span class="mr-auto text-sm font-bold text-amber-500">★ ${faNumber.format(course.rating)}</span></div>
-                    <div class="mt-4 flex items-center justify-between gap-3"><strong class="text-sm ${course.free ? "text-emerald-600" : "text-[#0B1026]"}">${formatPrice(course)}</strong><a href="#" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EEF2FF] px-3 text-xs font-bold text-[#4F46E5] transition group-hover:bg-[#4F46E5] group-hover:text-white" aria-label="مشاهده دوره ${course.title}">مشاهده <span aria-hidden="true" class="transition group-hover:-translate-x-1">←</span></a></div>
+                    <div class="mt-4 flex items-center justify-between gap-3"><strong class="text-sm ${course.free ? "text-emerald-600" : "text-[#0B1026]"}">${formatPrice(course)}</strong><a href="course-detail.html?course=${course.id}" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EEF2FF] px-3 text-xs font-bold text-[#4F46E5] transition group-hover:bg-[#4F46E5] group-hover:text-white" aria-label="مشاهده دوره ${course.title}">مشاهده <span aria-hidden="true" class="transition group-hover:-translate-x-1">←</span></a></div>
                 </div>
             </article>`;
     };
