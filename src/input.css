@@ -2000,7 +2000,7 @@
         top: 18px;
         right: auto;
         left: 50%;
-        width: min(1120px, calc(100% - 32px));
+        width: min(1160px, calc(100% - 32px));
         transform: translateX(-50%);
         background: rgba(8, 11, 24, 0.72);
         backdrop-filter: blur(18px) saturate(140%);
