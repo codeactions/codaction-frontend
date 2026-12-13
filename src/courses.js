@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Handle the mobile menu, header, and sticky search
+    // Handle the mobile menu and header
     const header = document.querySelector("[data-header]");
     const mobileToggle = document.querySelector("[data-mobile-toggle]");
     const mobileMenu = document.querySelector("[data-mobile-menu]");
@@ -19,25 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
     closeButton?.addEventListener("click", () => setMenuState(false));
     mobileMenu?.addEventListener("click", (event) => { if (event.target === mobileMenu) setMenuState(false); });
     mobileLinks.forEach((link) => link.addEventListener("click", () => setMenuState(false)));
-    const stickySearch = document.querySelector("[data-course-sticky-search]");
-    const stickySearchInput = document.querySelector("[data-sticky-course-search]");
-    const clearStickySearch = document.querySelector("[data-clear-sticky-search]");
-    const updateStickySearch = () => {
-        if (!stickySearch) return;
-        const shouldShow = window.scrollY > 260;
-        stickySearch.classList.toggle("-translate-y-24", !shouldShow);
-        stickySearch.classList.toggle("translate-y-0", shouldShow);
-        stickySearch.classList.toggle("opacity-0", !shouldShow);
-        stickySearch.classList.toggle("opacity-100", shouldShow);
-        stickySearch.classList.toggle("pointer-events-none", !shouldShow);
-        stickySearch.classList.toggle("pointer-events-auto", shouldShow);
-        stickySearch.setAttribute("aria-hidden", String(!shouldShow));
-    };
     window.addEventListener("scroll", () => {
         header?.classList.toggle("site-header--scrolled", window.scrollY > 12);
-        updateStickySearch();
     }, { passive: true });
-    updateStickySearch();
     document.querySelector("[data-back-to-top]")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
@@ -117,14 +101,12 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     // Shared catalog state used by both desktop and mobile controls
-    const state = { category: "all", query: "", levels: [], price: "all", instructor: "all", sort: "newest", visibleCount: 6 };
+    const state = { category: "all", levels: [], price: "all", instructor: "all", sort: "newest", visibleCount: 6 };
     const grid = document.querySelector("[data-course-grid]");
     const resultCount = document.querySelector("[data-result-count]");
     const loadMoreButton = document.querySelector("[data-load-more]");
     const emptyState = document.querySelector("[data-empty-state]");
     const activeChips = document.querySelector("[data-active-chips]");
-    const searchInput = document.querySelector("[data-course-search]");
-    const clearSearch = document.querySelector("[data-clear-search]");
     const sortSelect = document.querySelector("[data-course-sort]");
     const faNumber = new Intl.NumberFormat("fa-IR");
     const faCurrency = new Intl.NumberFormat("fa-IR");
@@ -160,16 +142,14 @@ document.addEventListener("DOMContentLoaded", () => {
             </article>`;
     };
 
-    // Combine search and filter criteria, then apply the selected sort order
+    // Apply filter criteria and the selected sort order
     const getFilteredCourses = () => {
-        const query = state.query.trim().toLocaleLowerCase("fa");
         let filtered = courses.filter((course) => {
             const matchesCategory = state.category === "all" || course.category === state.category;
-            const matchesQuery = !query || `${course.title} ${course.instructor} ${course.categoryLabel}`.toLocaleLowerCase("fa").includes(query);
             const matchesLevel = !state.levels.length || state.levels.includes(course.level);
             const matchesPrice = state.price === "all" || (state.price === "free" ? course.free : !course.free);
             const matchesInstructor = state.instructor === "all" || course.instructor === state.instructor;
-            return matchesCategory && matchesQuery && matchesLevel && matchesPrice && matchesInstructor;
+            return matchesCategory && matchesLevel && matchesPrice && matchesInstructor;
         });
         filtered = [...filtered].sort((a, b) => {
             if (state.sort === "newest") return b.date.localeCompare(a.date);
@@ -223,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const categoryCount = document.querySelector("[data-category-count]");
         if (categoryCount) categoryCount.textContent = faNumber.format(new Set(courses.map((course) => course.category)).size);
-        const activeFilterCount = (state.category !== "all" ? 1 : 0) + state.levels.length + (state.price !== "all" ? 1 : 0) + (state.instructor !== "all" ? 1 : 0) + (state.query ? 1 : 0);
+        const activeFilterCount = (state.category !== "all" ? 1 : 0) + state.levels.length + (state.price !== "all" ? 1 : 0) + (state.instructor !== "all" ? 1 : 0);
         document.querySelectorAll("[data-active-filter-count], [data-mobile-active-count]").forEach((element) => { element.textContent = faNumber.format(activeFilterCount); });
         const mobileResultLabel = document.querySelector("[data-mobile-result-label]");
         if (mobileResultLabel) mobileResultLabel.textContent = `نمایش ${faNumber.format(filtered.length)} دوره`;
@@ -252,19 +232,8 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCourses();
     };
 
-    // Handle search, category selection, sorting, and pagination events
+    // Handle category selection, sorting, and pagination events
     document.querySelectorAll("[data-category]").forEach((button) => button.addEventListener("click", () => setCategory(button.dataset.category)));
-    const syncSearchInputs = (value) => {
-        if (searchInput) searchInput.value = value;
-        if (stickySearchInput) stickySearchInput.value = value;
-        if (clearSearch) clearSearch.classList.toggle("hidden", !value);
-        if (clearStickySearch) clearStickySearch.classList.toggle("hidden", !value);
-    };
-    searchInput?.addEventListener("input", () => { state.query = searchInput.value; state.visibleCount = 6; syncSearchInputs(searchInput.value); updateCourses(); });
-    stickySearchInput?.addEventListener("input", () => { state.query = stickySearchInput.value; state.visibleCount = 6; syncSearchInputs(stickySearchInput.value); updateCourses(); });
-    clearSearch?.addEventListener("click", () => { syncSearchInputs(""); state.query = ""; searchInput?.focus(); updateCourses(); });
-    clearStickySearch?.addEventListener("click", () => { syncSearchInputs(""); state.query = ""; stickySearchInput?.focus(); updateCourses(); });
-    document.querySelectorAll("[data-search-suggestion]").forEach((button) => button.addEventListener("click", () => { const value = button.dataset.searchSuggestion || ""; syncSearchInputs(value); state.query = value; updateCourses(); document.querySelector("#catalog")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }));
     sortSelect?.addEventListener("change", () => { state.sort = sortSelect.value; state.visibleCount = 6; updateCourses(); });
     loadMoreButton?.addEventListener("click", () => { state.visibleCount += 6; updateCourses(); });
 
@@ -294,15 +263,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // Reset all controls and catalog state to their defaults
     const clearAll = () => {
         state.category = "all";
-        state.query = "";
         state.levels = [];
         state.price = "all";
         state.instructor = "all";
         state.sort = "newest";
         state.visibleCount = 6;
-        if (searchInput) searchInput.value = "";
-        syncSearchInputs("");
-        clearSearch?.classList.add("hidden");
         if (sortSelect) sortSelect.value = "newest";
         setCategory("all");
         syncFilterInputs();
