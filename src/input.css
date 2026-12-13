@@ -2085,6 +2085,90 @@
         z-index: 1;
     }
 
+    .site-header__spotlight {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            210px circle at var(--header-x, 50%) var(--header-y, 50%),
+            rgba(167, 139, 250, 0.14),
+            rgba(79, 70, 229, 0.055) 35%,
+            transparent 72%
+        );
+        opacity: 0;
+        transition: opacity 280ms ease-out;
+    }
+
+    .site-header.is-pointer-active .site-header__spotlight {
+        opacity: 1;
+    }
+
+    .mobile-header-row {
+        transform: perspective(900px)
+            rotateX(var(--header-tilt-x, 0deg))
+            rotateY(var(--header-tilt-y, 0deg))
+            translate3d(var(--header-move-x, 0px), var(--header-move-y, 0px), 0);
+        transform-style: preserve-3d;
+        transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .header-nav-wrap,
+    nav[aria-label="منو اصلی"] {
+        position: relative;
+    }
+
+    .header-nav-tracker {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        z-index: 0;
+        height: 38px;
+        border: 1px solid rgba(167, 139, 250, 0.18);
+        border-radius: 12px;
+        background:
+            linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(167, 139, 250, 0.09)),
+            rgba(255, 255, 255, 0.02);
+        box-shadow:
+            0 8px 24px rgba(79, 70, 229, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(var(--tracker-x, 0), -50%, 0) scaleX(var(--tracker-scale, 1));
+        transition:
+            transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
+            width 480ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 180ms ease-out,
+            background 280ms ease-out;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .header-nav-tracker.is-visible {
+        opacity: 1;
+    }
+
+    nav[aria-label="منو اصلی"] > .header-link {
+        z-index: 1;
+        transition:
+            color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+            background 280ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 280ms ease-out,
+            filter 280ms ease-out,
+            box-shadow 280ms ease-out;
+    }
+
+    nav[aria-label="منو اصلی"].is-nav-hovering > .header-link:not(.is-nav-hover) {
+        opacity: 0.58;
+        transform: translateY(0) scale(0.94);
+        filter: blur(0.15px);
+    }
+
+    nav[aria-label="منو اصلی"] > .header-link.is-nav-hover {
+        transform: translate3d(var(--link-x, 0), var(--link-y, 0), 12px) scale(1.055);
+    }
+
     .site-header--scrolled {
         background: rgba(8, 11, 24, 0.82);
         border-color: rgba(167, 139, 250, 0.22);
@@ -2115,75 +2199,46 @@
 
     .header-link::before,
     .nav-link::before {
-        content: "";
-        position: absolute;
-        inset: 2px;
-        z-index: -1;
-        border: 1px solid transparent;
-        border-radius: inherit;
-        background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(167, 139, 250, 0.05));
-        opacity: 0;
-        transform: scale(0.72);
-        transition: opacity 260ms ease-out,
-            transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 260ms ease-out;
+        content: none;
     }
 
     .header-link::after,
     .nav-link::after {
-        content: "";
-        position: absolute;
-        right: 50%;
-        bottom: -0.3rem;
-        height: 1.5px;
-        width: 18px;
-        background: #5146E5;
-        transform-origin: center;
-        transform: translateX(50%) scaleX(0);
-        transition: transform 220ms ease-out;
-    }
-
-    .header-link:hover,
-    .header-link:focus-visible,
-    .nav-link:hover,
-    .nav-link:focus-visible,
-    .header-link.active,
-    .nav-link.active {
-        color: #A78BFA;
-        background: rgba(81, 70, 229, 0.1);
-        transform: translateY(-1px);
-    }
-
-    .header-link:hover::after,
-    .header-link:focus-visible::after,
-    .nav-link:hover::after,
-    .nav-link:focus-visible::after,
-    .header-link.active::after,
-    .nav-link.active::after {
-        width: 24px;
-        height: 2px;
-        border-radius: 999px;
-        transform: translateX(50%) scaleX(1);
-        box-shadow: 0 0 12px rgba(167, 139, 250, 0.72);
-        animation: nav-dot-pulse 2.4s ease-in-out infinite;
-    }
-
-    .header-link:hover::before,
-    .header-link:focus-visible::before,
-    .nav-link:hover::before,
-    .nav-link:focus-visible::before,
-    .header-link.active::before,
-    .nav-link.active::before {
-        opacity: 1;
-        transform: scale(1);
-        border-color: rgba(167, 139, 250, 0.16);
+        content: none;
     }
 
     .header-link:hover,
     .header-link:focus-visible,
     .nav-link:hover,
     .nav-link:focus-visible {
-        box-shadow: 0 8px 24px rgba(79, 70, 229, 0.12);
+        color: #A78BFA;
+        background: transparent;
+        transform: translateY(-1px);
+    }
+
+    .header-link.active,
+    .nav-link.active {
+        color: #A78BFA;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(167, 139, 250, 0.09));
+        border: 1px solid rgba(167, 139, 250, 0.18);
+        box-shadow:
+            0 8px 24px rgba(79, 70, 229, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transform: none;
+    }
+
+    nav[aria-label="منو اصلی"].is-nav-hovering > .header-link.active,
+    nav[aria-label="منو اصلی"].is-nav-hovering > .nav-link.active {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    .header-link:hover,
+    .header-link:focus-visible,
+    .nav-link:hover,
+    .nav-link:focus-visible {
+        box-shadow: none;
     }
 
     .brand-wordmark {
@@ -8211,6 +8266,9 @@
 @media (prefers-reduced-motion: reduce) {
     .site-header,
     .site-header::before,
+    .mobile-header-row,
+    .site-header__spotlight,
+    .header-nav-tracker,
     .header-link,
     .nav-link,
     .header-link::before,
