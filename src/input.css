@@ -2353,7 +2353,7 @@
 .portfolio-project-category { color: #4f46e5; font-size: .72rem; font-weight: 700; }
 .portfolio-archive-project h3 { margin-top: .55rem; font-family: "Morabba", sans-serif; font-size: clamp(1.35rem, 1.7vw, 1.6rem); line-height: 1.45; }
 .portfolio-project-description { display: -webkit-box; overflow: hidden; margin-top: .55rem; color: #64748b; font-size: .84rem; line-height: 1.9; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-.portfolio-project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.portfolio-project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; margin-bottom: 1.25rem; }
 .portfolio-project-tags span { padding: .32rem .55rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8faff; color: #64748b; font-size: .65rem; }
 .portfolio-project-link, .portfolio-cta-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.65rem; margin-top: 1.35rem; padding: .5rem .85rem; border: 1px solid #c7d2fe; border-radius: .65rem; background: #eef2ff; color: #3730a3; font-size: .78rem; font-weight: 700; transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease; }
 .portfolio-project-link { margin-top: auto; }
