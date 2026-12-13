@@ -8170,4 +8170,27 @@
     .mobile-header-row {
         direction: ltr;
     }
+
+    .brand-wordmark {
+        width: clamp(7rem, 32vw, 9rem);
+    }
+
+    .header-actions {
+        display: flex;
+        flex: 0 0 auto;
+    }
+
+    .dashboard-link {
+        width: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+        gap: 0;
+        padding: 4px;
+        border-radius: 50%;
+    }
+
+    .dashboard-link > span:last-child {
+        display: none;
+    }
 }
