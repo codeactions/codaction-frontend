@@ -6,117 +6,155 @@
     <meta name="theme-color" content="#080B24">
     <meta name="description" content="پنل یادگیری شخصی CodeAction">
     <link rel="stylesheet" href="src/output.css">
-    <title>پنل کاربری | CodeAction</title>
+    <title>نمای کلی | پنل کاربری CodeAction</title>
 </head>
-<body class="dashboard-page">
+<body class="dashboard-page" data-dashboard-page="overview">
     <div class="dashboard-shell" data-dashboard>
         <aside class="dashboard-sidebar" data-sidebar>
             <div class="dashboard-sidebar__brand">
-                <a href="index.html" aria-label="بازگشت به صفحه اصلی">
-                    <img src="src/img/logo2.png" alt="CodeAction">
-                </a>
-                <button type="button" class="sidebar-collapse" data-sidebar-collapse aria-label="جمع کردن منوی کناری" title="جمع کردن منو">
+                <a href="index.html" aria-label="بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="CodeAction"></a>
+                <button type="button" class="sidebar-collapse" data-sidebar-collapse aria-expanded="true" aria-label="جمع کردن منوی کناری" title="جمع کردن منو">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 7-5 5 5 5"></path></svg>
                 </button>
             </div>
-
             <nav class="dashboard-nav" aria-label="منوی پنل کاربری">
                 <div class="dashboard-nav__group">
                     <span class="dashboard-nav__label">یادگیری</span>
-                    <button type="button" class="dashboard-nav__item is-active" data-view="overview" title="نمای کلی">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
-                        <span>نمای کلی</span>
-                    </button>
-                    <button type="button" class="dashboard-nav__item" data-view="courses" title="دوره‌های من">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 8h8M8 12h5M8 16h7"></path></svg>
-                        <span>دوره‌های من</span><b data-course-count>۳</b>
-                    </button>
-                    <button type="button" class="dashboard-nav__item" data-view="progress" title="ادامه یادگیری">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-                        <span>ادامه یادگیری</span>
-                    </button>
-                    <button type="button" class="dashboard-nav__item" data-view="favorites" title="دوره‌های علاقه‌مندی">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.35-7-10.5A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7 3.1C19 16.65 12 21 12 21Z"></path></svg>
-                        <span>دوره‌های علاقه‌مندی</span>
-                    </button>
+                    <a class="dashboard-nav__item is-active" href="dashboard.html" aria-current="page" title="نمای کلی">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>نمای کلی</span>
+                    </a>
+                    <a class="dashboard-nav__item" href="dashboard/my-courses.html" title="دوره‌های من">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 8h8M8 12h5M8 16h7"></path></svg><span>دوره‌های من</span><b>۳</b>
+                    </a>
+                    <a class="dashboard-nav__item" href="dashboard/learning-progress.html" title="ادامه یادگیری">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>ادامه یادگیری</span>
+                    </a>
+                    <a class="dashboard-nav__item" href="dashboard/favorites.html" title="دوره‌های علاقه‌مندی">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.35-7-10.5A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7 3.1C19 16.65 12 21 12 21Z"></path></svg><span>دوره‌های علاقه‌مندی</span>
+                    </a>
                 </div>
-
                 <div class="dashboard-nav__group">
                     <span class="dashboard-nav__label">مالی</span>
-                    <button type="button" class="dashboard-nav__item" data-view="orders" title="سفارش‌ها و خریدها">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
-                        <span>سفارش‌ها و خریدها</span>
-                    </button>
-                    <button type="button" class="dashboard-nav__item" data-view="transactions" title="تراکنش‌ها">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16M7 4 4 7l3 3M17 14l3 3-3 3"></path></svg>
-                        <span>تراکنش‌ها</span>
-                    </button>
+                    <a class="dashboard-nav__item" href="dashboard/orders.html" title="سفارش‌ها و خریدها">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>سفارش‌ها و خریدها</span>
+                    </a>
+                    <a class="dashboard-nav__item" href="dashboard/transactions.html" title="تراکنش‌ها">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16M7 4 4 7l3 3M17 14l3 3-3 3"></path></svg><span>تراکنش‌ها</span>
+                    </a>
                 </div>
-
                 <div class="dashboard-nav__group">
                     <span class="dashboard-nav__label">ارتباط و حساب</span>
-                    <button type="button" class="dashboard-nav__item" data-view="notifications" title="اعلان‌ها">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg>
-                        <span>اعلان‌ها</span><b data-unread-nav>۳</b>
-                    </button>
-                    <button type="button" class="dashboard-nav__item" data-view="support" title="پشتیبانی">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.35-.9 1.1-.9 1.6M12 16.5h.01"></path></svg>
-                        <span>پشتیبانی</span>
-                    </button>
-                    <button type="button" class="dashboard-nav__item" data-view="profile" title="پروفایل و تنظیمات">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
-                        <span>پروفایل و تنظیمات</span>
-                    </button>
+                    <a class="dashboard-nav__item" href="dashboard/notifications.html" title="اعلان‌ها">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg><span>اعلان‌ها</span><b data-unread-count>۳</b>
+                    </a>
+                    <a class="dashboard-nav__item" href="dashboard/support.html" title="پشتیبانی">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.35-.9 1.1-.9 1.6M12 16.5h.01"></path></svg><span>پشتیبانی</span>
+                    </a>
+                    <a class="dashboard-nav__item" href="dashboard/profile.html" title="پروفایل و تنظیمات">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>پروفایل و تنظیمات</span>
+                    </a>
                 </div>
             </nav>
-
-            <button type="button" class="dashboard-user" data-user-menu-button>
-                <span class="dashboard-avatar">م</span>
-                <span class="dashboard-user__copy"><strong>محمد رضایی</strong><small>کاربر #۲۸۴۱</small></span>
+            <a class="dashboard-user" href="dashboard/profile.html">
+                <span class="dashboard-avatar">م</span><span class="dashboard-user__copy"><strong>محمد رضایی</strong><small>کاربر #۲۸۴۱</small></span>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 10 4 4 4-4"></path></svg>
-            </button>
+            </a>
         </aside>
 
         <div class="dashboard-main">
             <header class="dashboard-topbar">
-                <button type="button" class="dashboard-mobile-menu" data-mobile-sidebar aria-label="باز کردن منوی پنل"><span></span><span></span><span></span></button>
-                <div class="dashboard-topbar__title">
-                    <span data-section-kicker>پنل یادگیری</span>
-                    <strong data-section-title>نمای کلی</strong>
-                </div>
+                <button type="button" class="dashboard-mobile-menu" data-mobile-sidebar aria-expanded="false" aria-label="باز کردن منوی پنل"><span></span><span></span><span></span></button>
+                <div class="dashboard-topbar__title"><span>پنل یادگیری</span><strong>نمای کلی</strong></div>
                 <div class="dashboard-topbar__actions">
-                    <button type="button" class="dashboard-icon-button" data-notification-button aria-label="اعلان‌ها">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg>
-                        <b data-unread-top>۳</b>
+                    <button type="button" class="dashboard-icon-button" data-notification-button aria-expanded="false" aria-label="اعلان‌ها">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg><b data-unread-count>۳</b>
                     </button>
-                    <button type="button" class="dashboard-header-profile" data-user-menu-button aria-label="منوی حساب">
-                        <span class="dashboard-header-profile__copy"><strong>محمد رضایی</strong><small>کاربر #۲۸۴۱</small></span>
-                        <span class="dashboard-header-avatar">م</span>
+                    <button type="button" class="dashboard-header-profile" data-user-menu-button aria-expanded="false" aria-label="منوی حساب">
+                        <span class="dashboard-header-profile__copy"><strong>محمد رضایی</strong><small>کاربر #۲۸۴۱</small></span><span class="dashboard-header-avatar">م</span>
                     </button>
                 </div>
             </header>
-
             <div class="dashboard-popover notification-popover" data-notification-popover hidden>
-                <div class="dashboard-popover__header"><div><span>اعلان‌ها</span><b data-unread-popover>۳ خوانده‌نشده</b></div><button type="button" data-mark-all>خواندن همه</button></div>
-                <div data-notification-list></div>
+                <div class="dashboard-popover__header"><div><span>اعلان‌ها</span><b data-unread-summary>۳ خوانده‌نشده</b></div><button type="button" data-mark-all>خواندن همه</button></div>
+                <div data-notification-list>
+                    <a href="dashboard/notifications.html" data-notification-popover-item data-notification-id="1" data-read="false"><span>دسترسی تلگرام</span><strong>دسترسی تلگرام آماده شد</strong><small>۱۰ دقیقه پیش</small></a>
+                    <a href="dashboard/notifications.html" data-notification-popover-item data-notification-id="2" data-read="false"><span>وضعیت پرداخت</span><strong>پرداخت سفارش شما تایید شد</strong><small>دیروز</small></a>
+                    <a href="dashboard/notifications.html" data-notification-popover-item data-notification-id="3" data-read="false"><span>اطلاعیه آموزشی</span><strong>جلسه جدید منتشر شد</strong><small>۲ روز پیش</small></a>
+                    <a href="dashboard/notifications.html" data-notification-popover-item data-notification-id="4" data-read="true"><span>اطلاعیه کداکشن</span><strong>خوش آمدی به CodeAction</strong><small>۲۰ مهر ۱۴۰۵</small></a>
+                </div>
             </div>
             <div class="dashboard-popover user-popover" data-user-popover hidden>
-                <button type="button" data-view-link="profile">مشاهده پروفایل</button>
-                <button type="button" data-view-link="profile">تنظیمات حساب</button>
-                <button type="button" data-view-link="overview">خروج از حساب</button>
+                <a href="dashboard/profile.html">مشاهده پروفایل</a><a href="dashboard/profile.html#settings">تنظیمات حساب</a>
             </div>
 
-            <main class="dashboard-content" data-dashboard-content></main>
+            <main class="dashboard-content" data-dashboard-content>
+                <section class="dashboard-welcome">
+                    <div><p>سلام محمد، خوش اومدی! 👋</p><span>همه‌چیز برای ادامه مسیر یادگیریت آماده است.</span></div>
+                    <time datetime="2026-12-14">دوشنبه، ۲۳ آذر ۱۴۰۵</time>
+                </section>
+                <section class="dashboard-stats" aria-label="خلاصه وضعیت">
+                    <article class="dashboard-stat dashboard-stat--indigo"><span class="dashboard-stat__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 8h8M8 12h5M8 16h7"></path></svg></span><span><strong data-count-up="3">۳</strong><small>دوره‌های خریداری‌شده</small></span></article>
+                    <article class="dashboard-stat dashboard-stat--blue"><span class="dashboard-stat__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span><strong data-count-up="2">۲</strong><small>در حال یادگیری</small></span></article>
+                    <article class="dashboard-stat dashboard-stat--emerald"><span class="dashboard-stat__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg></span><span><strong data-count-up="1">۱</strong><small>دوره‌های تکمیل‌شده</small></span></article>
+                    <article class="dashboard-stat dashboard-stat--amber"><span class="dashboard-stat__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span><strong data-count-up="48">۴۸</strong><small>ساعت یادگیری</small></span></article>
+                    <article class="dashboard-stat dashboard-stat--rose"><span class="dashboard-stat__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg></span><span><strong data-count-up="3" data-unread-count>۳</strong><small>اعلان خوانده‌نشده</small></span></article>
+                </section>
+                <section class="dashboard-overview-grid">
+                    <article class="dashboard-continue">
+                        <div class="dashboard-section-heading"><div><span>اولویت امروز</span><h2>ادامه یادگیری</h2></div><a href="dashboard/learning-progress.html">همه دوره‌ها</a></div>
+                        <div class="dashboard-continue__body">
+                            <img src="src/img/hero-architecture.svg" alt="پیش‌نمایش دوره طراحی رابط کاربری حرفه‌ای">
+                            <div class="dashboard-continue__copy">
+                                <div class="dashboard-badges"><span class="is-success">دسترسی تلگرام فعال</span><span>آخرین فعالیت: امروز، ۱۰:۴۰</span></div>
+                                <h3>طراحی رابط کاربری حرفه‌ای</h3><p>مدرس: سارا احمدی</p>
+                                <div class="dashboard-progress-row"><span>پیشرفت یادگیری</span><strong data-count-up="65" data-count-suffix="٪">۶۵٪</strong></div>
+                                <div class="dashboard-progress"><span data-progress-bar data-progress-target="65" style="width:65%"></span></div>
+                                <small>۱۳ جلسه از ۲۰ جلسه تکمیل‌شده</small>
+                                <a class="dashboard-primary" href="dashboard/my-courses.html">ادامه دوره <b>←</b></a>
+                            </div>
+                        </div>
+                    </article>
+                    <aside class="dashboard-side-card">
+                        <div class="dashboard-section-heading"><div><span>وضعیت حساب</span><h2>دسترسی سریع</h2></div></div>
+                        <a class="dashboard-action-row" href="dashboard/my-courses.html"><span class="dashboard-action-row__icon">۳</span><span><strong>دوره‌های من</strong><small>همه دوره‌ها یک‌جا</small></span><b>←</b></a>
+                        <a class="dashboard-action-row" href="dashboard/orders.html"><span class="dashboard-action-row__icon">۰</span><span><strong>پرداخت در انتظار</strong><small>همه پرداخت‌ها بررسی شدند</small></span><b>←</b></a>
+                        <a class="dashboard-action-row" href="dashboard/support.html"><span class="dashboard-action-row__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.35-.9 1.1-.9 1.6M12 16.5h.01"></path></svg></span><span><strong>ارتباط با پشتیبانی</strong><small>راهنمایی و ثبت درخواست</small></span><b>←</b></a>
+                    </aside>
+                </section>
+                <section class="dashboard-courses-preview">
+                    <div class="dashboard-section-heading"><div><span>کتابخانه آموزشی</span><h2>دوره‌های من</h2></div><a href="dashboard/my-courses.html">مشاهده همه</a></div>
+                    <div class="dashboard-course-grid">
+                        <article class="dashboard-course-card" data-course-card data-course-status="active" data-telegram="active" data-progress="65" data-activity-order="1" data-name="طراحی رابط کاربری حرفه‌ای">
+                            <div class="dashboard-course-card__cover"><img src="src/img/hero-architecture.svg" alt="تصویر دوره طراحی رابط کاربری حرفه‌ای"><span>در حال یادگیری</span></div>
+                            <div class="dashboard-course-card__body"><h3>طراحی رابط کاربری حرفه‌ای</h3><p>سارا احمدی</p><div class="dashboard-progress-row"><span>دسترسی فعال</span><strong data-count-up="65" data-count-suffix="٪">۶۵٪</strong></div><div class="dashboard-progress"><span data-progress-bar data-progress-target="65" style="width:65%"></span></div><small>۱۳ از ۲۰ جلسه</small><a class="dashboard-course-card__action" href="dashboard/learning-progress.html">ادامه یادگیری <b>←</b></a></div>
+                        </article>
+                        <article class="dashboard-course-card" data-course-card data-course-status="active" data-telegram="active" data-progress="42" data-activity-order="2" data-name="توسعه فرانت‌اند با React">
+                            <div class="dashboard-course-card__cover"><img src="src/img/hero.png" alt="تصویر دوره توسعه فرانت‌اند با React"><span>در حال یادگیری</span></div>
+                            <div class="dashboard-course-card__body"><h3>توسعه فرانت‌اند با React</h3><p>علی رضایی</p><div class="dashboard-progress-row"><span>دسترسی فعال</span><strong data-count-up="42" data-count-suffix="٪">۴۲٪</strong></div><div class="dashboard-progress"><span data-progress-bar data-progress-target="42" style="width:42%"></span></div><small>۱۲ از ۳۲ جلسه</small><a class="dashboard-course-card__action" href="dashboard/learning-progress.html">ادامه یادگیری <b>←</b></a></div>
+                        </article>
+                        <article class="dashboard-course-card" data-course-card data-course-status="completed" data-telegram="active" data-progress="100" data-activity-order="3" data-name="جاوااسکریپت کاربردی و مدرن">
+                            <div class="dashboard-course-card__cover"><img src="src/img/hero-architecture.svg" alt="تصویر دوره جاوااسکریپت کاربردی و مدرن"><span class="is-complete">تکمیل‌شده</span></div>
+                            <div class="dashboard-course-card__body"><h3>جاوااسکریپت کاربردی و مدرن</h3><p>علی رضایی</p><div class="dashboard-progress-row"><span>دسترسی فعال</span><strong data-count-up="100" data-count-suffix="٪">۱۰۰٪</strong></div><div class="dashboard-progress"><span data-progress-bar data-progress-target="100" style="width:100%"></span></div><small>۲۸ از ۲۸ جلسه</small><a class="dashboard-course-card__action" href="dashboard/learning-progress.html">مشاهده پیشرفت <b>←</b></a></div>
+                        </article>
+                    </div>
+                </section>
+                <section class="dashboard-recent-grid">
+                    <article class="dashboard-recent-card"><div class="dashboard-section-heading"><div><span>تازه‌ترین خرید</span><h2>سفارش‌های اخیر</h2></div><a href="dashboard/orders.html">همه سفارش‌ها</a></div>
+                        <div class="dashboard-recent-row"><span class="dashboard-recent-icon">✓</span><div><strong>طراحی رابط کاربری حرفه‌ای</strong><small>سفارش CA-2841 · ۲۸ مهر ۱۴۰۵</small></div><b>۱٬۸۵۰٬۰۰۰ تومان</b></div>
+                        <div class="dashboard-recent-row"><span class="dashboard-recent-icon">✓</span><div><strong>توسعه فرانت‌اند با React</strong><small>سفارش CA-2764 · ۵ آبان ۱۴۰۵</small></div><b>۲٬۴۹۰٬۰۰۰ تومان</b></div>
+                    </article>
+                    <article class="dashboard-recent-card"><div class="dashboard-section-heading"><div><span>فعالیت یادگیری</span><h2>آخرین فعالیت‌ها</h2></div><a href="dashboard/learning-progress.html">مشاهده پیشرفت</a></div>
+                        <div class="dashboard-recent-row"><span class="dashboard-recent-icon">▶</span><div><strong>ادامه جلسه طراحی رابط کاربری</strong><small>امروز، ساعت ۱۰:۴۰</small></div><span class="dashboard-status is-success">فعال</span></div>
+                        <div class="dashboard-recent-row"><span class="dashboard-recent-icon">✓</span><div><strong>تکمیل دوره جاوااسکریپت کاربردی</strong><small>۱۰ روز پیش</small></div><span class="dashboard-status is-success">تکمیل‌شده</span></div>
+                    </article>
+                </section>
+            </main>
         </div>
     </div>
-
     <div class="dashboard-overlay" data-dashboard-overlay hidden></div>
-
-    <button type="button" class="dashboard-support-fab" data-view-link="support" aria-label="ارتباط با پشتیبانی">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.35-.9 1.1-.9 1.6M12 16.5h.01"></path></svg>
-        <span>پشتیبانی</span>
-    </button>
-
-    <script src="src/dashboard.js"></script>
+    <a class="dashboard-support-fab" href="dashboard/support.html" aria-label="ارتباط با پشتیبانی">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.35-.9 1.1-.9 1.6M12 16.5h.01"></path></svg><span>پشتیبانی</span>
+    </a>
+    <script src="src/dashboard.js" defer></script>
 </body>
 </html>
