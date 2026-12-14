@@ -241,6 +241,7 @@
 }
 .dashboard-topbar__actions {
     gap:10px;
+    margin-left:180px;
 }
 .dashboard-header-profile {
     height:48px;
@@ -485,6 +486,7 @@
 @media (max-width:760px){
     .dashboard-sidebar{background:#080B24}
     .dashboard-topbar{height:68px}
+    .dashboard-topbar__actions{margin-left:16px}
     .dashboard-header-profile{padding:4px;border:0}
     .dashboard-header-profile__copy{display:none}
     .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
