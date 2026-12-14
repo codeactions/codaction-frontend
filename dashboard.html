@@ -39,10 +39,6 @@
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.35-7-10.5A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7 3.1C19 16.65 12 21 12 21Z"></path></svg>
                         <span>دوره‌های علاقه‌مندی</span>
                     </button>
-                    <button type="button" class="dashboard-nav__item" data-view="certificates" title="گواهینامه‌های من">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="m8.5 13-1 8 4.5-2.5 4.5 2.5-1-8"></path></svg>
-                        <span>گواهینامه‌ها</span>
-                    </button>
                 </div>
 
                 <div class="dashboard-nav__group">
@@ -89,15 +85,14 @@
                     <strong data-section-title>نمای کلی</strong>
                 </div>
                 <div class="dashboard-topbar__actions">
-                    <button type="button" class="dashboard-search-button" data-search-open aria-label="جستجو">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
-                        <span>جستجو</span><kbd>⌘ K</kbd>
-                    </button>
                     <button type="button" class="dashboard-icon-button" data-notification-button aria-label="اعلان‌ها">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg>
                         <b data-unread-top>۳</b>
                     </button>
-                    <button type="button" class="dashboard-header-avatar" data-user-menu-button aria-label="منوی حساب">م</button>
+                    <button type="button" class="dashboard-header-profile" data-user-menu-button aria-label="منوی حساب">
+                        <span class="dashboard-header-profile__copy"><strong>محمد رضایی</strong><small>کاربر #۲۸۴۱</small></span>
+                        <span class="dashboard-header-avatar">م</span>
+                    </button>
                 </div>
             </header>
 
@@ -116,17 +111,6 @@
     </div>
 
     <div class="dashboard-overlay" data-dashboard-overlay hidden></div>
-
-    <dialog class="dashboard-search-dialog" data-search-dialog>
-        <div class="dashboard-search-dialog__box">
-            <div class="dashboard-search-dialog__head">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
-                <input type="search" placeholder="جست‌وجو در دوره، خرید، تراکنش یا اعلان…" data-search-input autocomplete="off">
-                <button type="button" data-search-close aria-label="بستن جستجو">ESC</button>
-            </div>
-            <div class="dashboard-search-results" data-search-results><span>دنبال چه چیزی هستی؟</span></div>
-        </div>
-    </dialog>
 
     <button type="button" class="dashboard-support-fab" data-view-link="support" aria-label="ارتباط با پشتیبانی">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.35-.9 1.1-.9 1.6M12 16.5h.01"></path></svg>

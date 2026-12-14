@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const titles = {
         overview: ["نمای کلی", "پنل یادگیری"], courses: ["دوره‌های من", "کتابخانه آموزشی"],
         progress: ["ادامه یادگیری", "پیشرفت یادگیری"], favorites: ["دوره‌های علاقه‌مندی", "ذخیره‌های من"],
-        certificates: ["گواهینامه‌های من", "دستاوردهای آموزشی"], orders: ["سفارش‌ها و خریدها", "مرکز مالی"],
+        orders: ["سفارش‌ها و خریدها", "مرکز مالی"],
         transactions: ["تراکنش‌ها", "مرکز مالی"], notifications: ["اعلان‌ها", "مرکز ارتباطات"],
         support: ["پشتیبانی", "کمک و راهنمایی"], profile: ["پروفایل و تنظیمات", "حساب کاربری"]
     };
@@ -37,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
         progress: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
         complete: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>',
         clock: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
-        certificate: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="5"></circle><path d="m8.5 13-1 8 4.5-2.5 4.5 2.5-1-8"></path></svg>',
         bell: '<svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 20h4"></path></svg>'
     }[name]);
 
@@ -46,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ["progress", "در حال یادگیری", "۲", "blue"],
         ["complete", "دوره‌های تکمیل‌شده", "۱", "emerald"],
         ["clock", "ساعت یادگیری", "۴۸", "amber"],
-        ["certificate", "گواهینامه‌ها", "—", "violet"],
         ["bell", "اعلان خوانده‌نشده", "۳", "rose"]
     ].map(([sym, label, value, color]) =>
         `<button type="button" class="dashboard-stat dashboard-stat--${color}" data-stat="${label}" aria-label="${label}: ${value}">
@@ -56,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function courseCard(course) {
         const telegramLabel = course.telegram === "active" ? "دسترسی فعال" : "در انتظار فعال‌سازی";
-        const action = course.status === "completed" ? "مشاهده گواهینامه" : "ادامه یادگیری";
+        const action = "ادامه یادگیری";
         return `<article class="dashboard-course-card">
             <div class="dashboard-course-card__cover"><img src="${course.image}" alt="${course.title}"><span class="${course.status === "completed" ? "is-complete" : ""}">${course.status === "completed" ? "تکمیل‌شده" : "در حال یادگیری"}</span></div>
             <div class="dashboard-course-card__body">
@@ -64,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="dashboard-progress-row"><span>${telegramLabel}</span><strong>${course.progress}٪</strong></div>
                 <div class="dashboard-progress"><span style="width:${course.progress}%"></span></div>
                 <small>${course.completed} از ${course.total} جلسه</small>
-                <button type="button" class="dashboard-course-card__action" data-view-link="${course.status === "completed" ? "certificates" : "progress"}">${action}<b>←</b></button>
+                <button type="button" class="dashboard-course-card__action" data-view-link="progress">${action}<b>←</b></button>
             </div>
         </article>`;
     }
@@ -112,15 +110,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderOrders() {
-        content.innerHTML = `<section class="dashboard-table-toolbar"><input type="search" placeholder="جست‌وجو در شماره یا نام دوره…" data-order-search><select class="dashboard-select" data-order-filter aria-label="وضعیت پرداخت"><option value="all">همه پرداخت‌ها</option><option value="موفق">پرداخت موفق</option><option value="pending">در انتظار پرداخت</option></select></section><div class="dashboard-orders" data-order-list>${orders.map(orderRow).join("")}</div>`;
-        const search = content.querySelector("[data-order-search]");
+        content.innerHTML = `<section class="dashboard-table-toolbar"><span>نمایش خریدهای ثبت‌شده</span><select class="dashboard-select" data-order-filter aria-label="وضعیت پرداخت"><option value="all">همه پرداخت‌ها</option><option value="موفق">پرداخت موفق</option><option value="pending">در انتظار پرداخت</option></select></section><div class="dashboard-orders" data-order-list>${orders.map(orderRow).join("")}</div>`;
         const filter = content.querySelector("[data-order-filter]");
         const refresh = () => {
-            const term = search.value.trim();
-            const filtered = orders.filter((order) => (!term || `${order.id} ${order.course}`.includes(term)) && (filter.value === "all" || order.status === filter.value));
+            const filtered = orders.filter((order) => filter.value === "all" || order.status === filter.value);
             content.querySelector("[data-order-list]").innerHTML = filtered.length ? filtered.map(orderRow).join("") : '<div class="dashboard-empty">سفارشی با این مشخصات پیدا نشد.</div>';
         };
-        search.addEventListener("input", refresh);
         filter.addEventListener("change", refresh);
     }
     function orderRow(order) {
@@ -130,11 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderFavorites() {
         content.innerHTML = `<section class="dashboard-favorites">${favorites.map((course, index) => `<article><img src="${course.image}" alt="${course.title}"><div><span>${course.category}</span><h3>${course.title}</h3><p>${course.instructor}</p><strong>${course.price}</strong></div><button type="button" data-remove-favorite="${index}" aria-label="حذف ${course.title} از علاقه‌مندی‌ها">حذف از علاقه‌مندی</button></article>`).join("")}</section>`;
         content.querySelectorAll("[data-remove-favorite]").forEach((button) => button.addEventListener("click", () => { favorites.splice(Number(button.dataset.removeFavorite), 1); renderFavorites(); }));
-    }
-
-    function renderCertificates() {
-        content.innerHTML = `<section class="dashboard-empty-state"><span class="dashboard-empty-state__icon">${icon("certificate")}</span><h2>هنوز گواهینامه‌ای دریافت نکردی</h2><p>بعد از تکمیل دوره‌های واجد شرایط، گواهینامه‌ها اینجا نمایش داده می‌شوند.</p><button type="button" class="dashboard-primary" data-view-link="courses">بازگشت به دوره‌ها</button></section>`;
-        bindViewLinks();
     }
 
     function renderNotifications() {
@@ -175,8 +165,20 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!titles[view]) view = "overview";
         title.textContent = titles[view][0];
         kicker.textContent = titles[view][1];
-        const renderers = { overview: renderOverview, courses: renderCourses, progress: renderProgress, favorites: renderFavorites, certificates: renderCertificates, orders: renderOrders, transactions: renderTransactions, notifications: renderNotifications, support: renderSupport, profile: renderProfile };
+        const renderers = { overview: renderOverview, courses: renderCourses, progress: renderProgress, favorites: renderFavorites, orders: renderOrders, transactions: renderTransactions, notifications: renderNotifications, support: renderSupport, profile: renderProfile };
         renderers[view]();
+        content.classList.remove("is-entering");
+        void content.offsetWidth;
+        content.classList.add("is-entering");
+        content.querySelectorAll(".dashboard-progress span").forEach((bar) => {
+            const target = bar.style.width;
+            bar.style.width = "0";
+            requestAnimationFrame(() => {
+                bar.style.transition = "width 900ms cubic-bezier(.22,1,.36,1)";
+                bar.style.width = target;
+            });
+        });
+        window.setTimeout(() => content.classList.remove("is-entering"), 560);
         closePopovers();
         closeMobileSidebar();
         history.replaceState(null, "", `#${view}`);
@@ -196,24 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector("[data-mobile-sidebar]").addEventListener("click", () => { document.querySelector("[data-sidebar]").classList.add("is-open"); document.querySelector("[data-dashboard-overlay]").hidden = false; document.body.classList.add("dashboard-menu-open"); });
     document.querySelector("[data-dashboard-overlay]").addEventListener("click", closeMobileSidebar);
 
-    const searchDialog = document.querySelector("[data-search-dialog]");
-    const searchInput = document.querySelector("[data-search-input]");
-    const searchResults = document.querySelector("[data-search-results]");
-    const openSearch = () => { searchDialog.showModal(); requestAnimationFrame(() => searchInput.focus()); };
-    document.querySelector("[data-search-open]").addEventListener("click", openSearch);
-    document.querySelector("[data-search-close]").addEventListener("click", () => searchDialog.close());
-    document.addEventListener("keydown", (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); openSearch(); } if (event.key === "Escape") closeMobileSidebar(); });
-    searchInput.addEventListener("input", () => {
-        const term = searchInput.value.trim();
-        if (!term) { searchResults.innerHTML = "<span>دنبال چه چیزی هستی؟</span>"; return; }
-        const matches = [
-            ...courses.filter((course) => `${course.title} ${course.instructor}`.includes(term)).map((course) => ({ title: course.title, meta: "دوره", view: "courses" })),
-            ...orders.filter((order) => `${order.id} ${order.course}`.includes(term)).map((order) => ({ title: `${order.course} — ${order.id}`, meta: "سفارش", view: "orders" })),
-            ...notifications.filter((item) => `${item.title} ${item.text}`.includes(term)).map((item) => ({ title: item.title, meta: item.category, view: "notifications" }))
-        ].slice(0, 7);
-        searchResults.innerHTML = matches.length ? matches.map((match) => `<button type="button" data-search-view="${match.view}"><span><strong>${match.title}</strong><small>${match.meta}</small></span><b>←</b></button>`).join("") : '<div class="dashboard-empty">نتیجه‌ای پیدا نشد.</div>';
-        searchResults.querySelectorAll("[data-search-view]").forEach((button) => button.addEventListener("click", () => { searchDialog.close(); setView(button.dataset.searchView); }));
-    });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMobileSidebar(); });
 
     const notificationList = document.querySelector("[data-notification-list]");
     const renderPopover = () => {
