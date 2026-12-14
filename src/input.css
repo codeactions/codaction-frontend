@@ -10230,3 +10230,84 @@ body.terms-page {
 .dashboard-page a.dashboard-primary {
     color:#fff;
 }
+
+.dashboard-page[data-dashboard-page="progress"] .dashboard-topbar {
+    justify-content:space-between;
+    gap:12px;
+}
+
+.dashboard-page[data-dashboard-page="progress"] .dashboard-topbar__title,
+.dashboard-page[data-dashboard-page="progress"] .dashboard-topbar__actions {
+    margin:0;
+}
+
+.dashboard-page[data-dashboard-page="progress"] .dashboard-header-profile__copy {
+    display:grid;
+}
+
+.dashboard-page[data-dashboard-page="progress"] .dashboard-page-heading {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:12px;
+}
+
+.dashboard-page[data-dashboard-page="progress"] .dashboard-page-heading__metric {
+    width:clamp(88px,12vw,132px);
+    min-width:0;
+    grid-template-columns:minmax(0,1fr);
+    align-items:center;
+    justify-items:center;
+    text-align:center;
+}
+
+@media (max-width:760px) {
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-topbar {
+        gap:7px;
+        padding-inline:12px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-topbar__title {
+        min-width:0;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-topbar__title span {
+        font-size:8px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-topbar__title strong {
+        font-size:13px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-topbar__actions {
+        gap:4px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-header-profile {
+        gap:5px;
+        padding-inline:2px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-header-profile__copy strong {
+        font-size:9px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-header-profile__copy small {
+        font-size:8px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-header-avatar {
+        width:30px;
+        height:30px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-page-heading {
+        flex-direction:row;
+        align-items:center;
+        gap:8px;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-page-heading__metric {
+        padding:8px 5px;
+    }
+}
