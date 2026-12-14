@@ -10310,4 +10310,21 @@ body.terms-page {
     .dashboard-page[data-dashboard-page="progress"] .dashboard-page-heading__metric {
         padding:8px 5px;
     }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-progress-hero {
+        flex-direction:column;
+        align-items:center;
+        gap:14px;
+        text-align:center;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-progress-ring {
+        width:112px;
+        height:112px;
+        flex:none;
+    }
+
+    .dashboard-page[data-dashboard-page="progress"] .dashboard-progress-hero>div:last-child {
+        width:100%;
+    }
 }
