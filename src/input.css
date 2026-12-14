@@ -238,6 +238,7 @@
 }
 .dashboard-topbar__title {
     padding-inline:0;
+    margin-right:195px;
 }
 .dashboard-topbar__actions {
     gap:10px;
