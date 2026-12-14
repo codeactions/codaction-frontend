@@ -348,6 +348,86 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function initializeDashboardMotion() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        document.body.classList.add("dashboard-motion-ready");
+
+        const revealItems = [...document.querySelectorAll([
+            ".dashboard-content > *",
+            ".dashboard-stats > *",
+            ".dashboard-overview-grid > *",
+            ".dashboard-course-grid > *",
+            ".dashboard-progress-grid > *",
+            ".dashboard-page-heading__metric",
+            ".dashboard-notification-list > article",
+            ".dashboard-orders > article",
+            ".dashboard-transactions > article",
+            ".dashboard-favorites > article",
+            ".dashboard-support-grid > *",
+            ".dashboard-profile > *",
+            ".dashboard-recent-grid > *",
+            ".dashboard-action-row",
+            ".dashboard-recent-row",
+        ].join(","))];
+
+        revealItems.forEach((item, index) => {
+            item.classList.add("dashboard-reveal");
+            item.style.setProperty("--dashboard-reveal-order", String(index % 5));
+        });
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+            revealItems.forEach((item) => observer.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add("is-visible"));
+        }
+
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+        const glowItems = document.querySelectorAll([
+            ".dashboard-stat",
+            ".dashboard-continue",
+            ".dashboard-side-card",
+            ".dashboard-course-card",
+            ".dashboard-progress-hero",
+            ".dashboard-progress-card",
+            ".dashboard-favorites > article",
+            ".dashboard-orders > article",
+            ".dashboard-transactions > article",
+            ".dashboard-notification-list > article",
+            ".dashboard-support-form",
+            ".dashboard-support-faq",
+            ".dashboard-profile > aside",
+            ".dashboard-profile > form",
+        ].join(","));
+
+        glowItems.forEach((item) => {
+            item.classList.add("dashboard-glow-card");
+            item.addEventListener("pointermove", (event) => {
+                if (event.pointerType === "touch") return;
+                const bounds = item.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width;
+                const y = (event.clientY - bounds.top) / bounds.height;
+                item.style.setProperty("--dashboard-glow-x", `${Math.round(x * 100)}%`);
+                item.style.setProperty("--dashboard-glow-y", `${Math.round(y * 100)}%`);
+                item.style.setProperty("--dashboard-tilt-x", `${((0.5 - y) * 2.4).toFixed(2)}deg`);
+                item.style.setProperty("--dashboard-tilt-y", `${((x - 0.5) * 2.4).toFixed(2)}deg`);
+            });
+            item.addEventListener("pointerleave", () => {
+                item.style.removeProperty("--dashboard-tilt-x");
+                item.style.removeProperty("--dashboard-tilt-y");
+            });
+        });
+    }
+
     function initializeProgressAnimations() {
         const counters = [...document.querySelectorAll("[data-count-up]")]
             .filter((counter) => !counter.hasAttribute("data-unread-count"));
@@ -405,5 +485,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeOrderFilters();
     initializeSupportForm();
     initializeProfileForm();
+    initializeDashboardMotion();
     initializeProgressAnimations();
 });
