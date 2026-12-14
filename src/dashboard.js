@@ -24,6 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const navItems = [...document.querySelectorAll("[data-view]")];
     const title = document.querySelector("[data-section-title]");
     const kicker = document.querySelector("[data-section-kicker]");
+    const faNumber = new Intl.NumberFormat("fa-IR");
+    const toAsciiDigits = (value) => value.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
     const titles = {
         overview: ["نمای کلی", "پنل یادگیری"], courses: ["دوره‌های من", "کتابخانه آموزشی"],
         progress: ["ادامه یادگیری", "پیشرفت یادگیری"], favorites: ["دوره‌های علاقه‌مندی", "ذخیره‌های من"],
@@ -49,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ].map(([sym, label, value, color]) =>
         `<button type="button" class="dashboard-stat dashboard-stat--${color}" data-stat="${label}" aria-label="${label}: ${value}">
             <span class="dashboard-stat__icon">${icon(sym)}</span>
-            <span><strong>${value}</strong><small>${label}</small></span>
+            <span><strong data-count-up="${Number(toAsciiDigits(value))}">${value}</strong><small>${label}</small></span>
         </button>`).join("");
 
     function courseCard(course) {
@@ -59,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="dashboard-course-card__cover"><img src="${course.image}" alt="${course.title}"><span class="${course.status === "completed" ? "is-complete" : ""}">${course.status === "completed" ? "تکمیل‌شده" : "در حال یادگیری"}</span></div>
             <div class="dashboard-course-card__body">
                 <h3>${course.title}</h3><p>${course.instructor}</p>
-                <div class="dashboard-progress-row"><span>${telegramLabel}</span><strong>${course.progress}٪</strong></div>
+                <div class="dashboard-progress-row"><span>${telegramLabel}</span><strong data-count-up="${course.progress}" data-count-suffix="٪">${faNumber.format(course.progress)}٪</strong></div>
                 <div class="dashboard-progress"><span style="width:${course.progress}%"></span></div>
                 <small>${course.completed} از ${course.total} جلسه</small>
                 <button type="button" class="dashboard-course-card__action" data-view-link="progress">${action}<b>←</b></button>
@@ -77,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="dashboard-section-heading"><div><span>اولویت امروز</span><h2>ادامه یادگیری</h2></div><button type="button" data-view-link="progress">همه دوره‌ها</button></div>
                     <div class="dashboard-continue__body"><img src="${latest.image}" alt="پیش‌نمایش ${latest.title}">
                         <div class="dashboard-continue__copy"><div class="dashboard-badges"><span class="is-success">دسترسی فعال</span><span>آخرین فعالیت: ${latest.lastActivity}</span></div><h3>${latest.title}</h3><p>مدرس: ${latest.instructor}</p>
-                            <div class="dashboard-progress-row"><span>پیشرفت یادگیری</span><strong>${latest.progress}٪</strong></div><div class="dashboard-progress"><span style="width:${latest.progress}%"></span></div><small>${latest.completed} جلسه از ${latest.total} جلسه تکمیل‌شده</small>
+                            <div class="dashboard-progress-row"><span>پیشرفت یادگیری</span><strong data-count-up="${latest.progress}" data-count-suffix="٪">${faNumber.format(latest.progress)}٪</strong></div><div class="dashboard-progress"><span style="width:${latest.progress}%"></span></div><small>${latest.completed} جلسه از ${latest.total} جلسه تکمیل‌شده</small>
                             <button type="button" class="dashboard-primary" data-view-link="support">بررسی دسترسی تلگرام ←</button>
                         </div>
                     </div>
@@ -106,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderProgress() {
-        content.innerHTML = `<section class="dashboard-progress-hero"><div class="dashboard-progress-ring" style="--progress:58"><strong>٪۵۸</strong><span>پیشرفت کلی</span></div><div><span>وضعیت یادگیری</span><h2>۲ دوره فعال — مسیرت در حال پیشرفت است</h2><p>آخرین جلسه امروز، ۱۰:۴۰ در دوره طراحی رابط کاربری حرفه‌ای ثبت شد.</p></div></section><section class="dashboard-progress-grid">${courses.map((course) => `<article class="dashboard-progress-card"><div><span>${course.status === "completed" ? "تکمیل‌شده" : "در حال یادگیری"}</span><h3>${course.title}</h3></div><strong>${course.progress}٪</strong><div class="dashboard-progress"><span style="width:${course.progress}%"></span></div><small>${course.completed} از ${course.total} جلسه</small></article>`).join("")}</section><section class="dashboard-weekly"><div class="dashboard-section-heading"><div><span>فعالیت هفتگی</span><h2>۴۸ ساعت یادگیری ثبت‌شده</h2></div></div><div class="dashboard-week-chart">${[42,65,35,78,58,88,68].map((height, index) => `<div><span style="height:${height}%"></span><small>${["ش","ی","د","س","چ","پ","ج"][index]}</small></div>`).join("")}</div></section>`;
+        content.innerHTML = `<section class="dashboard-progress-hero"><div class="dashboard-progress-ring" data-progress-ring="58" style="--progress:0"><strong><bdi dir="ltr" data-count-up="58" data-count-suffix="٪">۵۸٪</bdi></strong><span>پیشرفت کلی</span></div><div><span>وضعیت یادگیری</span><h2>۲ دوره فعال — مسیرت در حال پیشرفت است</h2><p>آخرین جلسه امروز، ۱۰:۴۰ در دوره طراحی رابط کاربری حرفه‌ای ثبت شد.</p></div></section><section class="dashboard-progress-grid">${courses.map((course) => `<article class="dashboard-progress-card"><div><span>${course.status === "completed" ? "تکمیل‌شده" : "در حال یادگیری"}</span><h3>${course.title}</h3></div><strong data-count-up="${course.progress}" data-count-suffix="٪">${faNumber.format(course.progress)}٪</strong><div class="dashboard-progress"><span style="width:${course.progress}%"></span></div><small>${course.completed} از ${course.total} جلسه</small></article>`).join("")}</section>`;
     }
 
     function renderOrders() {
@@ -160,6 +162,59 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("[data-dashboard-overlay]").hidden = true;
         document.body.classList.remove("dashboard-menu-open");
     }
+    function animateDashboardMetrics() {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const counters = [...content.querySelectorAll("[data-count-up]")];
+        const progressBars = [...content.querySelectorAll(".dashboard-progress span")];
+
+        progressBars.forEach((bar, index) => {
+            const targetWidth = bar.style.width;
+            bar.style.transition = "none";
+            bar.style.width = prefersReducedMotion ? targetWidth : "0%";
+            if (prefersReducedMotion) return;
+            window.setTimeout(() => {
+                if (!bar.isConnected) return;
+                requestAnimationFrame(() => {
+                    bar.style.transition = "width 1500ms cubic-bezier(.22,1,.36,1)";
+                    bar.style.width = targetWidth;
+                });
+            }, 280 + index * 140);
+        });
+
+        counters.forEach((counter, index) => {
+            const target = Number(counter.dataset.countUp);
+            const suffix = counter.dataset.countSuffix || "";
+            const ring = counter.closest("[data-progress-ring]");
+            const formatted = (value) => `${faNumber.format(value)}${suffix}`;
+            if (!Number.isFinite(target)) return;
+            if (prefersReducedMotion) {
+                counter.textContent = formatted(target);
+                if (ring) ring.style.setProperty("--progress", target);
+                return;
+            }
+
+            counter.textContent = formatted(0);
+            if (ring) ring.style.setProperty("--progress", 0);
+
+            const delay = index * 115;
+            const duration = 1250;
+            const startAt = performance.now() + delay;
+            const tick = (now) => {
+                if (!counter.isConnected) return;
+                if (now < startAt) {
+                    requestAnimationFrame(tick);
+                    return;
+                }
+                const progress = Math.min((now - startAt) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                const current = Math.round(target * eased);
+                counter.textContent = formatted(current);
+                if (ring) ring.style.setProperty("--progress", current);
+                if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        });
+    }
     function setView(view) {
         navItems.forEach((item) => { item.classList.toggle("is-active", item.dataset.view === view); item.toggleAttribute("aria-current", item.dataset.view === view); });
         if (!titles[view]) view = "overview";
@@ -170,14 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
         content.classList.remove("is-entering");
         void content.offsetWidth;
         content.classList.add("is-entering");
-        content.querySelectorAll(".dashboard-progress span").forEach((bar) => {
-            const target = bar.style.width;
-            bar.style.width = "0";
-            requestAnimationFrame(() => {
-                bar.style.transition = "width 900ms cubic-bezier(.22,1,.36,1)";
-                bar.style.width = target;
-            });
-        });
+        animateDashboardMetrics();
         window.setTimeout(() => content.classList.remove("is-entering"), 560);
         closePopovers();
         closeMobileSidebar();
