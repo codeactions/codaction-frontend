@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F8FF">
+    <meta name="description" content="درباره کداکشن؛ شناخت داستان، تیم و نگاه مجموعه کداکشن در حوزه طراحی و توسعه وب.">
+    <link rel="stylesheet" href="src/output.css">
+    <title>درباره کداکشن | CodeAction</title>
+</head>
+<body class="about-page antialiased">
+    <header data-header class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out">
+        <div class="mobile-header-row mx-auto flex h-[66px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:h-[74px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8 xl:px-10">
+            <button type="button" class="mobile-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors duration-200 ease-out hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24] lg:hidden" aria-label="باز کردن منو" aria-expanded="false" aria-controls="about-mobile-menu" data-mobile-toggle>
+                <span class="sr-only">باز کردن منو</span>
+                <span class="relative block h-[18px] w-[22px]" aria-hidden="true">
+                    <span class="menu-line absolute right-0 h-[2px] w-full rounded-full bg-current"></span>
+                    <span class="menu-line absolute right-0 top-[8px] h-[2px] w-full rounded-full bg-current"></span>
+                    <span class="menu-line absolute right-0 top-[16px] h-[2px] w-full rounded-full bg-current"></span>
+                </span>
+            </button>
+            <a href="index.html" aria-label="بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="CodeAction" class="brand-wordmark h-4 w-auto object-contain sm:h-[18px]"></a>
+            <nav class="hidden items-center gap-8 lg:flex" aria-label="منو اصلی">
+                <a href="index.html" class="header-link nav-link">خانه</a>
+                <a href="portfolio.html" class="header-link nav-link">پروژه‌ها</a>
+                <a href="courses.html" class="header-link nav-link">دوره‌ها</a>
+                <a href="about.html" class="header-link nav-link active" aria-current="page">درباره ما</a>
+                <a href="articles.html" class="header-link nav-link">مقالات</a>
+            </nav>
+            <div class="header-actions flex items-center justify-self-end gap-3 lg:flex">
+                <a href="dashboard.html" class="dashboard-link" data-dashboard-link aria-label="ورود به داشبورد"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></span><span>داشبورد</span></a>
+            </div>
+        </div>
+    </header>
+
+    <div id="about-mobile-menu" class="mobile-menu" aria-hidden="true" data-mobile-menu>
+        <div class="mobile-menu-panel">
+            <div class="flex items-center justify-between border-b border-white/10 px-5 pb-4 pt-5">
+                <a href="index.html"><img src="src/img/logo2.png" alt="CodeAction" class="mobile-brand-wordmark h-4 w-auto object-contain"></a>
+                <button type="button" class="close-menu-button inline-flex h-11 w-11 items-center justify-center text-white/80 transition-colors duration-200 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B24]" aria-label="بستن منو" data-mobile-close>
+                    <span aria-hidden="true" class="relative block h-5 w-5"><span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 rotate-45 rounded-full bg-current"></span><span class="absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2 -rotate-45 rounded-full bg-current"></span></span>
+                </button>
+            </div>
+            <nav class="px-6 pb-5 pt-12" aria-label="منو موبایل">
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="mobile-nav-link" data-mobile-link>خانه</a></li>
+                    <li><a href="portfolio.html" class="mobile-nav-link" data-mobile-link>پروژه‌ها</a></li>
+                    <li><a href="courses.html" class="mobile-nav-link" data-mobile-link>دوره‌ها</a></li>
+                    <li><a href="about.html" class="mobile-nav-link active" data-mobile-link aria-current="page">درباره ما</a></li>
+                    <li><a href="articles.html" class="mobile-nav-link" data-mobile-link>مقالات</a></li>
+                </ul>
+            </nav>
+            <div class="mt-auto px-6 pb-8 pt-4">
+                <a href="dashboard.html" class="mobile-dashboard-link" data-mobile-link data-dashboard-link aria-label="ورود به داشبورد"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></span><span>داشبورد</span><span class="mobile-dashboard-arrow" aria-hidden="true">←</span></a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="about-intro" aria-labelledby="about-title">
+            <div class="about-intro__inner">
+                <div class="about-intro__copy" data-about-reveal>
+                    <span class="about-eyebrow">درباره کداکشن</span>
+                    <h1 id="about-title">ما کداکشن هستیم؛ تیمی برای ساخت تجربه‌های دیجیتال بهتر.</h1>
+                    <p>کداکشن مجموعه‌ای فعال در حوزه طراحی و توسعه وب است که با تکیه بر تخصص فنی، طراحی اصولی و همکاری تیمی، برای ساخت وب‌سایت‌ها و محصولات دیجیتال تلاش می‌کند. مسیر ما از اجرای پروژه‌های اختصاصی آغاز شد و امروز به توسعه محصولات و تجربه‌های آموزشی خودمان نیز گسترش پیدا کرده است.</p>
+                </div>
+                <div class="about-intro__mark" aria-hidden="true">
+                    <span class="about-intro__mark-line"></span>
+                    <strong>CA</strong>
+                    <span>CodeAction</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-story" aria-labelledby="story-title">
+            <div class="about-story__inner">
+                <div class="about-story__heading" data-about-reveal>
+                    <span>داستان کداکشن</span>
+                    <h2 id="story-title">داستان ما از کجا شروع شد؟</h2>
+                </div>
+                <div class="about-story__text" data-about-reveal>
+                    <p>کداکشن با یک هدف مشخص شکل گرفت؛ طراحی و توسعه وب‌سایت‌هایی که بتوانند نیاز واقعی کسب‌وکارها را برطرف کنند.</p>
+                    <p>در شروع مسیر، تمرکز ما روی پروژه‌های اختصاصی و همکاری با کارفرمایان بود. هر پروژه فرصتی برای یادگیری، تجربه بیشتر و بهتر کردن شیوه کارمان شد.</p>
+                    <p>به‌مرور متوجه شدیم می‌توانیم فراتر از اجرای سفارش‌ها حرکت کنیم؛ دانش و تجربه‌ای که به دست آورده‌ایم را به محصولات و آموزش‌هایی تبدیل کنیم که افراد بیشتری بتوانند از آن استفاده کنند.</p>
+                    <p>به همین دلیل امروز مسیر کداکشن ترکیبی از توسعه وب‌سایت، آموزش و ساخت محصولات دیجیتال است.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-values" aria-labelledby="values-title">
+            <div class="about-section-inner">
+                <div class="about-section-heading" data-about-reveal>
+                    <span>نگاه کاری</span>
+                    <h2 id="values-title">چیزی که در کارمان به آن پایبندیم</h2>
+                </div>
+                <ol class="about-values__list" data-about-reveal>
+                    <li><span>01</span><div><h3>کیفیت در اجرا</h3><p>برای ما کیفیت فقط به ظاهر کار محدود نیست. ساختار مناسب، عملکرد درست و توجه به جزئیات نیز اهمیت دارند.</p></div></li>
+                    <li><span>02</span><div><h3>توجه به تجربه کاربر</h3><p>یک وب‌سایت باید برای مخاطب قابل فهم، کاربردی و آسان باشد. طراحی خوب استفاده از محصول را ساده‌تر می‌کند.</p></div></li>
+                    <li><span>03</span><div><h3>همکاری و مسئولیت‌پذیری</h3><p>نتیجه خوب به همکاری درست، هماهنگی و مسئولیت‌پذیری اعضای تیم وابسته است.</p></div></li>
+                    <li><span>04</span><div><h3>یادگیری و پیشرفت</h3><p>در حوزه فناوری، یادگیری متوقف نمی‌شود. تلاش می‌کنیم دانش و روش‌های کاری خود را به‌روز نگه داریم و بهتر شویم.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="about-team" aria-labelledby="team-title">
+            <div class="about-section-inner">
+                <div class="about-section-heading" data-about-reveal>
+                    <span>تیم کداکشن</span>
+                    <h2 id="team-title">افرادی که پشت کداکشن هستند</h2>
+                    <p>کداکشن حاصل همکاری افرادی با تخصص‌های متفاوت در حوزه توسعه وب، طراحی فرانت‌اند و بهینه‌سازی برای موتورهای جست‌وجو است. هرکدام از ما بخشی از مسیر ساخت و توسعه محصولات را پیش می‌بریم.</p>
+                </div>
+                <div class="about-team__grid" data-about-reveal>
+                    <article class="about-member">
+                        <div class="about-member__initial" aria-hidden="true">م‌ن</div>
+                        <div class="about-member__body"><span>بنیان‌گذار کداکشن</span><h3>مجید نوری‌زاده</h3><p>توسعه‌دهنده بک‌اند Laravel</p><a href="https://pronourizadeh.ir/" target="_blank" rel="noopener noreferrer">وب‌سایت شخصی <b aria-hidden="true">↗</b></a></div>
+                    </article>
+                    <article class="about-member">
+                        <div class="about-member__initial" aria-hidden="true">م‌ن</div>
+                        <div class="about-member__body"><span>توسعه فرانت‌اند</span><h3>مهیار نوری‌زاده</h3><p>مسئول پیاده‌سازی رابط کاربری و بخش فرانت‌اند وب‌سایت‌ها</p><a href="http://mahyarnourizadeh.ir/" target="_blank" rel="noopener noreferrer">وب‌سایت شخصی <b aria-hidden="true">↗</b></a></div>
+                    </article>
+                    <article class="about-member">
+                        <div class="about-member__initial" aria-hidden="true">ع‌ا</div>
+                        <div class="about-member__body"><span>تخصص سئو و بک‌اند</span><h3>علی‌رضا ابراهیمی</h3><p>متخصص سئو و توسعه‌دهنده بک‌اند ASP.NET</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-future" aria-labelledby="future-title">
+            <div class="about-future__inner" data-about-reveal>
+                <div>
+                    <span>مسیر پیش رو</span>
+                    <h2 id="future-title">هنوز در ابتدای مسیر ساختن هستیم</h2>
+                </div>
+                <p>می‌خواهیم کداکشن را به مجموعه‌ای تبدیل کنیم که علاوه بر ارائه خدمات توسعه وب، محصولات دیجیتال و مسیرهای آموزشی ارزشمند خودش را نیز توسعه می‌دهد.</p>
+                <p>برای ما مهم است تجربه‌ای که در پروژه‌ها به دست می‌آوریم، در ساخت محصولات بهتر و کاربردی‌تر به کار گرفته شود. این مسیری است که برای آینده کداکشن در نظر داریم.</p>
+            </div>
+        </section>
+
+        <section class="about-contact" aria-labelledby="contact-title">
+            <div class="about-contact__inner" data-about-reveal>
+                <div><span>ارتباط با کداکشن</span><h2 id="contact-title">برای شروع یک همکاری آماده‌ایم.</h2><p>اگر برای توسعه وب‌سایت خود به یک تیم فنی نیاز دارید یا علاقه‌مند به همکاری با کداکشن هستید، خوشحال می‌شویم بیشتر با شما آشنا شویم.</p></div>
+                <a href="project-request.html">شروع همکاری <b aria-hidden="true">←</b></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="codeaction-footer" dir="rtl" aria-label="پایین صفحه">
+        <div class="codeaction-footer__ambient" aria-hidden="true"></div>
+        <div class="codeaction-footer__container">
+            <div class="codeaction-footer__main">
+                <div class="codeaction-footer__brand">
+                    <a href="index.html" class="codeaction-footer__logo-link" aria-label="بازگشت به صفحه اصلی"><img src="src/img/logo2.png" alt="لوگوی CodeAction" class="codeaction-footer__logo"></a>
+                    <p>استودیو طراحی و توسعه محصولات دیجیتال با تمرکز بر طراحی اختصاصی، توسعه حرفه‌ای و رشد دیجیتال.</p>
+                </div>
+                <nav class="codeaction-footer__nav" aria-label="دسترسی سریع"><h3>دسترسی سریع</h3><ul><li><a href="index.html">خانه</a></li><li><a href="portfolio.html">پروژه‌ها</a></li><li><a href="courses.html">دوره‌ها</a></li><li><a href="about.html">درباره ما</a></li><li><a href="articles.html">مقالات</a></li></ul></nav>
+                <nav class="codeaction-footer__nav" aria-label="ارتباط"><h3>ارتباط</h3><ul><li><a href="project-request.html">شروع همکاری</a></li><li><a href="terms.html">قوانین و مقررات</a></li></ul></nav>
+            </div>
+            <div class="codeaction-footer__divider" aria-hidden="true"></div>
+            <div class="codeaction-footer__bottom"><p>© ۱۴۰۵ CodeAction — تمامی حقوق محفوظ است.</p><button type="button" class="codeaction-footer__top" data-back-to-top aria-label="بازگشت به بالای صفحه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 8v9"></path></svg></button></div>
+        </div>
+    </footer>
+    <script src="src/header-motion.js"></script>
+    <script src="src/about.js"></script>
+</body>
+</html>
