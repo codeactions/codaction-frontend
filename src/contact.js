@@ -92,6 +92,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.style.transform = "";
             });
         });
+        document.querySelectorAll("[data-social-card]").forEach((card) => {
+            card.addEventListener("pointermove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(800px) rotateX(${y * -2.5}deg) rotateY(${x * 2.5}deg) translateY(-5px)`;
+            });
+            card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+        });
     }
 
     document.querySelector("[data-back-to-top]")?.addEventListener("click", () => {
