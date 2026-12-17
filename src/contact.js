@@ -49,10 +49,12 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 await copyText(text);
                 showToast("کپی شد");
+                button.classList.add("is-copied");
                 const textNode = button.querySelector("[data-copy-text]");
                 if (textNode) textNode.textContent = "کپی شد";
                 if (button.textContent.trim() === label) button.textContent = "کپی شد";
                 window.setTimeout(() => {
+                    button.classList.remove("is-copied");
                     if (textNode) textNode.textContent = label;
                     if (button.textContent.trim() === "کپی شد" && !textNode) button.textContent = label;
                 }, 1800);
@@ -77,6 +79,20 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileMenu?.addEventListener("click", (event) => { if (event.target === mobileMenu) setMenuState(false); });
     document.querySelectorAll("[data-mobile-link]").forEach((link) => link.addEventListener("click", () => setMenuState(false)));
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") setMenuState(false); });
+
+    if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll("[data-support-card]").forEach((card) => {
+            card.addEventListener("pointermove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(900px) rotateX(${y * -3.5}deg) rotateY(${x * 3.5}deg) translateY(-5px)`;
+            });
+            card.addEventListener("pointerleave", () => {
+                card.style.transform = "";
+            });
+        });
+    }
 
     document.querySelector("[data-back-to-top]")?.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
