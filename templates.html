@@ -14,6 +14,33 @@
     <title>قالب‌های HTML حرفه‌ای | کداکشن</title>
 </head>
 <body class="overflow-x-hidden bg-[#F7F8FF] font-[Dana] text-[#0B1026] antialiased">
+    <script>
+        window.setTimeout(() => {
+            const loader = document.querySelector("[data-marketplace-loader]");
+            if (loader) loader.hidden = true;
+            document.body.removeAttribute("data-loading");
+        }, 3500);
+    </script>
+    <div class="fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-[#080B24] text-white" role="status" aria-live="polite" aria-label="بارگذاری صفحه قالب‌های کداکشن" data-marketplace-loader>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(79,70,229,.30),transparent_23%),radial-gradient(circle_at_82%_18%,rgba(167,139,250,.12),transparent_18%),linear-gradient(rgba(148,163,184,.055)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.055)_1px,transparent_1px)] bg-[size:auto,auto,44px_44px,44px_44px]" aria-hidden="true" data-loader-light></div>
+        <div class="absolute right-[12%] top-[18%] h-px w-[22%] origin-right bg-gradient-to-l from-transparent to-[#A78BFA]/30" aria-hidden="true"></div>
+        <div class="absolute bottom-[20%] left-[10%] h-px w-[18%] origin-left bg-gradient-to-r from-transparent to-[#4F46E5]/30" aria-hidden="true"></div>
+        <div class="relative flex w-[min(86%,420px)] flex-col items-center text-center" data-loader-composition>
+            <div class="relative" data-loader-logo>
+                <div class="absolute -inset-8 rounded-full bg-[#4F46E5]/20 blur-2xl" aria-hidden="true"></div>
+                <img src="src/img/logo2.png" alt="کداکشن" class="relative h-7 w-[190px] object-contain sm:h-8" fetchpriority="high">
+            </div>
+            <p class="mt-7 font-[Morabba] text-xs font-bold tracking-[.32em] text-white" data-loader-name>CODEACTION</p>
+            <p class="mt-3 text-xs text-[#C7CBD9]" data-loader-subtitle>باز شدن دنیای قالب‌های حرفه‌ای</p>
+            <div class="mt-8 w-full">
+                <div class="mb-3 flex items-center justify-between text-[10px]"><span class="text-[#8B93AA]" data-loader-status>در حال آماده‌سازی محیط...</span><strong class="font-[Dana] text-sm text-[#C4B5FD]" data-loader-percent aria-hidden="true">۰٪</strong></div>
+                <div class="h-[3px] overflow-hidden rounded-full bg-white/8" aria-hidden="true"><div class="h-full w-0 rounded-full bg-gradient-to-l from-[#A78BFA] via-[#4F46E5] to-[#A78BFA] shadow-[0_0_16px_rgba(167,139,250,.75)]" data-loader-progress></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed inset-x-0 top-0 z-[180] h-[2px] origin-right bg-[#4F46E5] shadow-[0_0_12px_rgba(79,70,229,.75)]" data-scroll-progress aria-hidden="true"></div>
+
     <a href="#main-content" class="fixed right-4 top-4 z-[100] -translate-y-20 rounded-lg bg-white px-4 py-3 text-sm font-bold text-[#4F46E5] shadow-xl transition focus:translate-y-0">رفتن به محتوای اصلی</a>
 
     <div class="relative z-[70] flex min-h-10 items-center justify-center border-b border-white/10 bg-gradient-to-l from-[#3730A3] via-[#4F46E5] to-[#3730A3] px-4 py-2 text-[11px] text-white sm:text-xs" data-announcement>
@@ -289,6 +316,9 @@
         <button type="button" class="relative grid h-11 w-11 place-items-center rounded-xl bg-[#4F46E5]" aria-label="سبد خرید" data-cart-open><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path></svg></button>
         <a href="#main-content" class="grid h-11 w-11 place-items-center rounded-xl text-white/75" aria-label="بالای صفحه"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 15 7-7 7 7"></path></svg></a>
     </div>
+    <button type="button" class="fixed bottom-6 left-6 z-[75] hidden h-11 w-11 translate-y-4 place-items-center rounded-full border border-white/10 bg-[#080B24]/95 text-white opacity-0 shadow-[0_12px_35px_rgba(8,11,36,.25)] backdrop-blur-xl transition duration-300 lg:grid" aria-label="بازگشت به بالا" data-back-to-top>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 15 7-7 7 7"></path></svg>
+    </button>
     <div class="fixed bottom-5 right-5 z-[95] hidden max-w-[300px] translate-y-4 rounded-xl bg-[#080B24] px-4 py-3 text-xs text-white opacity-0 shadow-xl transition duration-300" role="status" aria-live="polite" data-toast></div>
 
     <script src="src/templates.js"></script>
