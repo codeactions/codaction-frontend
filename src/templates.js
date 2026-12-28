@@ -626,32 +626,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.remove("overflow-hidden");
     };
 
-    const megaCategories = $("[data-mega-categories]");
-    categories.forEach((category) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "flex min-h-14 items-center gap-3 rounded-xl border border-white/8 px-3 text-right text-xs text-white/80 transition hover:border-[#A78BFA]/30 hover:bg-white/[0.05]";
-        const icon = document.createElement("span");
-        icon.className = "grid h-8 w-8 place-items-center rounded-lg bg-[#A78BFA]/10 text-[#A78BFA]";
-        icon.textContent = categoryIcons[category];
-        const copy = document.createElement("span");
-        const title = document.createElement("strong");
-        title.className = "block";
-        title.textContent = category;
-        const description = document.createElement("small");
-        description.className = "mt-1 block text-[9px] text-white/40";
-        description.textContent = categoryDescriptions[category];
-        copy.append(title, description);
-        button.append(icon, copy);
-        button.addEventListener("click", () => {
-            setCategory(category);
-            const menu = $("[data-mega-menu]");
-            menu.classList.add("hidden");
-            $("[data-mega-toggle]").setAttribute("aria-expanded", "false");
-        });
-        megaCategories.appendChild(button);
-    });
-
     const mobileCategories = $("[data-mobile-categories]");
     ["all", ...categories].forEach((category) => {
         const button = document.createElement("button");
@@ -664,39 +638,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         mobileCategories.appendChild(button);
     });
-
-    $("[data-mega-toggle]").addEventListener("click", (event) => {
-        const menu = $("[data-mega-menu]");
-        const open = menu.classList.contains("hidden");
-        menu.classList.toggle("hidden", !open);
-        event.currentTarget.setAttribute("aria-expanded", String(open));
-        event.currentTarget.querySelector("svg")?.setAttribute("data-open", String(open));
-        if (open && !reduceMotion) {
-            animateElement(menu, [
-                { opacity: 0, transform: "translateY(-8px)" },
-                { opacity: 1, transform: "translateY(0)" }
-            ], { duration: 260, fill: "none" });
-            $$("[data-mega-categories] > *", menu).forEach((item, index) => animateElement(item, [
-                { opacity: 0, transform: "translateY(8px)" },
-                { opacity: 1, transform: "translateY(0)" }
-            ], { duration: 260, delay: 60 + index * 35, fill: "none" }));
-        }
-    });
-
-    let mobileOpen = false;
-    const setMobileMenu = (open) => {
-        mobileOpen = open;
-        const menu = $("[data-mobile-menu]");
-        const overlay = $("[data-mobile-overlay]");
-        menu.classList.toggle("translate-x-full", !open);
-        overlay.classList.toggle("hidden", !open);
-        menu.setAttribute("aria-hidden", String(!open));
-        $("[data-mobile-toggle]").setAttribute("aria-expanded", String(open));
-        document.body.classList.toggle("overflow-hidden", open);
-    };
-    $("[data-mobile-toggle]").addEventListener("click", () => setMobileMenu(!mobileOpen));
-    $("[data-mobile-close]").addEventListener("click", () => setMobileMenu(false));
-    $("[data-mobile-overlay]").addEventListener("click", () => setMobileMenu(false));
 
     $$("[data-favorites-open]").forEach((button) => button.addEventListener("click", openFavorites));
     $$("[data-cart-open]").forEach((button) => button.addEventListener("click", openCart));
@@ -769,7 +710,10 @@ document.addEventListener("DOMContentLoaded", () => {
     $("[data-announcement-close]").addEventListener("click", () => {
         const announcement = $("[data-announcement]");
         announcement.style.opacity = "0";
-        window.setTimeout(() => announcement.remove(), 300);
+        window.setTimeout(() => {
+            announcement.remove();
+            $("[data-header]").style.top = "";
+        }, 300);
     });
 
     document.addEventListener("keydown", (event) => {
@@ -780,7 +724,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setPanel($("[data-cart-panel]"), false);
         setPanel($("[data-favorites-panel]"), false);
         setPanel($("[data-filter-panel]"), false);
-        setMobileMenu(false);
     });
 
     const initializePageEntrance = () => {
@@ -790,8 +733,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const navItems = $$("nav[aria-label=\"منو اصلی\"] > *", header);
         const actions = $$("div.flex.items-center.gap-1\\.5", header);
         animateElement(header, [
-            { opacity: 0, transform: "translateY(-10px)" },
-            { opacity: 1, transform: "translateY(0)" }
+            { opacity: 0 },
+            { opacity: 1 }
         ], { duration: 520 });
         if (logo) animateElement(logo, [
             { opacity: 0, transform: "translateX(8px)" },
@@ -950,6 +893,10 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCart();
     renderFavorites();
     updateCounters();
+    const announcement = $("[data-announcement]");
+    if (announcement) {
+        $("[data-header]").style.top = `${announcement.offsetHeight + 18}px`;
+    }
     initializeCardMotion();
     initializeScrollSystem();
     initializeInteractionMotion();
