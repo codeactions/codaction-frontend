@@ -278,8 +278,8 @@ document.addEventListener("DOMContentLoaded", () => {
         favoriteButton.setAttribute("aria-pressed", String(active));
 
         favoriteButton.addEventListener("click", () => toggleFavorite(template.id));
-        $("[data-preview]", card).addEventListener("click", () => openPreview(template));
-        $("[data-details]", card).addEventListener("click", () => openPreview(template));
+        $("[data-details-overlay]", card).addEventListener("click", () => openTemplateDetails(template));
+        $("[data-details]", card).addEventListener("click", () => openTemplateDetails(template));
         $("[data-add-cart]", card).addEventListener("click", () => addToCart(template));
         return fragment;
     };
@@ -477,27 +477,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    const openPreview = (template) => {
-        const modal = $("[data-preview-modal]");
-        $("[data-preview-title]", modal).textContent = `${template.title} — پیش‌نمایش نمایشی`;
-        const stage = $("[data-preview-stage]", modal);
-        stage.replaceChildren();
-        stage.className = "h-full overflow-hidden rounded-xl border border-slate-200 bg-white";
-        const art = document.createElement("div");
-        art.className = "relative h-full";
-        paintPreview(art, template);
-        art.className = "relative h-full overflow-hidden";
-        stage.appendChild(art);
+    const openTemplateDetails = (template) => {
+        const modal = $("[data-details-modal]");
+        $("[data-details-modal-title]", modal).textContent = "مشاهده جزئیات قالب";
+        $("[data-details-category]", modal).textContent = template.category;
+        $("[data-details-title]", modal).textContent = template.title;
+        $("[data-details-description]", modal).textContent = template.description;
+        $("[data-details-price]", modal).textContent = formatPrice(template.price);
+        const addButton = $("[data-details-add-cart]", modal);
+        addButton.onclick = () => addToCart(template);
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         openModalMotion(modal);
         document.body.classList.add("overflow-hidden");
-        const close = $("[data-preview-close]", modal);
+        const close = $("[data-details-close]", modal);
         close.focus();
     };
 
-    const closePreview = () => {
-        const modal = $("[data-preview-modal]");
+    const closeTemplateDetails = () => {
+        const modal = $("[data-details-modal]");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
         document.body.classList.remove("overflow-hidden");
@@ -743,8 +741,8 @@ document.addEventListener("DOMContentLoaded", () => {
     $$("[data-finder-open]").forEach((button) => button.addEventListener("click", openFinder));
     $("[data-finder-close]").addEventListener("click", closeFinder);
     $("[data-finder-modal]").addEventListener("click", (event) => { if (event.target === event.currentTarget) closeFinder(); });
-    $("[data-preview-close]").addEventListener("click", closePreview);
-    $("[data-preview-modal]").addEventListener("click", (event) => { if (event.target === event.currentTarget) closePreview(); });
+    $("[data-details-close]").addEventListener("click", closeTemplateDetails);
+    $("[data-details-modal]").addEventListener("click", (event) => { if (event.target === event.currentTarget) closeTemplateDetails(); });
 
     $$("[data-category]").forEach((button) => button.addEventListener("click", () => setCategory(button.dataset.category)));
     $$("[data-clear-category]").forEach((button) => button.addEventListener("click", () => setCategory("all")));
@@ -778,7 +776,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.key !== "Escape") return;
         closeSearch();
         closeFinder();
-        closePreview();
+        closeTemplateDetails();
         setPanel($("[data-cart-panel]"), false);
         setPanel($("[data-favorites-panel]"), false);
         setPanel($("[data-filter-panel]"), false);
@@ -875,14 +873,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const initializeCardMotion = () => {
         if (reduceMotion) return;
         $$(".template-card").forEach((card) => {
-            const preview = $(".template-preview", card);
             card.addEventListener("pointerenter", () => {
                 if (window.innerWidth < 1024) return;
                 animateElement(card, [
                     { transform: "translateY(0)" },
                     { transform: "translateY(-5px)" }
                 ], { duration: 220 });
-                if (preview) animateElement(preview, [
+                const artwork = $(".template-preview", card);
+                if (artwork) animateElement(artwork, [
                     { transform: "scale(1)" },
                     { transform: "scale(1.025)" }
                 ], { duration: 420 });
@@ -892,7 +890,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     { transform: "translateY(-5px)" },
                     { transform: "translateY(0)" }
                 ], { duration: 220 });
-                if (preview) animateElement(preview, [
+                const artwork = $(".template-preview", card);
+                if (artwork) animateElement(artwork, [
                     { transform: "scale(1.025)" },
                     { transform: "scale(1)" }
                 ], { duration: 260 });
@@ -901,7 +900,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const initializeInteractionMotion = () => {
-        $$("button, .template-card [data-preview], .template-card [data-add-cart]").forEach((button) => {
+        $$("button, .template-card [data-details-overlay], .template-card [data-add-cart]").forEach((button) => {
             button.addEventListener("pointerdown", () => {
                 if (!reduceMotion) animateElement(button, [
                     { transform: "scale(1)" },
